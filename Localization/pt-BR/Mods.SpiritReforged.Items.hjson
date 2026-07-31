@@ -3339,3 +3339,13 @@ EnchantedWorkbenchItem: {
 	// DisplayName: Enchanted Workbench
 	// Tooltip: ""
 }
+
+ModularGun: {
+	// DisplayName: Modular Gun
+	// Tooltip: ""
+}
+
+ScrapPrinterItem: {
+	// DisplayName: Scrap Printer Item
+	// Tooltip: ""
+}

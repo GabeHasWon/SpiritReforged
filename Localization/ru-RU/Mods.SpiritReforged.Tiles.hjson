@@ -49,3 +49,4 @@ OganessonMoss.MapEntry: "{$Items.OganessonMossItem.DisplayName}"
 RadonMoss.MapEntry: "{$Items.RadonMossItem.DisplayName}"
 // EnchantedAnvil.MapEntry: Enchanted Anvil
 // EnchantedWorkbench.MapEntry: Enchanted Workbench
+// ScrapPrinter.MapEntry: Scrap Printer
