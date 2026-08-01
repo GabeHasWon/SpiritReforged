@@ -18,4 +18,8 @@ public class ScrapPrinter : ModTile, ILoadItem
 		DustType = -1;
 		AddMapEntry(new Color(66, 76, 85), CreateMapEntryName());
 	}
+
+	public override void MouseOver(int i, int j) => base.MouseOver(i, j);
+
+	public override bool RightClick(int i, int j) => base.RightClick(i, j);
 }

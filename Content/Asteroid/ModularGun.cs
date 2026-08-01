@@ -1,11 +1,14 @@
-﻿using SpiritReforged.Common.Visuals;
+﻿using SpiritReforged.Common.Easing;
+using SpiritReforged.Common.PrimitiveRendering;
+using SpiritReforged.Common.PrimitiveRendering.PrimitiveShape;
+using SpiritReforged.Common.Visuals;
 using System.IO;
 using Terraria.DataStructures;
 using Terraria.ModLoader.IO;
 
 namespace SpiritReforged.Content.Asteroid;
 
-public partial class ModularGun : ModItem
+public partial class ModularGun : ModItem, IDrawPixelated
 {
 	#region global
 	public static Dictionary<string, Texture2D> TextureByName { get; private set; }
@@ -82,7 +85,42 @@ public partial class ModularGun : ModItem
 
 	public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
 	{
-		return false;
+		return true;
+	}
+
+	public void DrawPixelated(SpriteBatch spriteBatch)
+	{
+		Texture2D texture = Main.Assets.Request<Texture2D>("Images/Misc/Ripples").Value;
+		Rectangle source = texture.Frame(1, 2);
+
+		Vector2 screenPos = Main.screenPosition;
+		screenPos = (screenPos / 2).ToPoint().ToVector2() * 2;
+
+		Vector2 position = Item.Center - screenPos;
+
+		//IDrawPixelated.PixelateDrawPosition(ref position); //Breaks prim drawing
+
+		//spriteBatch.Draw(texture, position, source, Color.White, (float)Main.timeForVisualEffects / 30f, source.Size() / 2, 0.5f, 0, 0);
+
+		Effect effect = AssetLoader.LoadedShaders["PulseCircle"].Value;
+		Color color = Color.White;
+		float rotation = (float)Main.timeForVisualEffects / 30f;
+
+		effect.Parameters["RingColor"].SetValue(color.ToVector4());
+		effect.Parameters["BloomColor"].SetValue(color.ToVector4());
+		effect.Parameters["RingWidth"].SetValue(0.2f);
+
+		SquarePrimitive square = new()
+		{
+			Color = color,
+			Height = 80,
+			Length = 80,
+			Position = position,
+			Rotation = rotation,
+			ColorXCoordMod = 0f
+		};
+
+		PrimitiveRenderer.DrawPrimitiveShape(square, effect, "GeometricStyle");
 	}
 
 	public override void NetSend(BinaryWriter writer)

@@ -37,9 +37,7 @@ namespace SpiritReforged.Common.PrimitiveRendering;
 
 	public static void GetWorldViewProjection(out Matrix view, out Matrix projection, bool useUiMatrix = false)
 	{
-		view = Main.GameViewMatrix.TransformationMatrix;
-		if (useUiMatrix)
-			view = Main.UIScaleMatrix;
+		view = Matrix.Identity; //useUiMatrix ? Main.UIScaleMatrix : Main.GameViewMatrix.TransformationMatrix;
 		GetProjection(out projection);
 	}
 
