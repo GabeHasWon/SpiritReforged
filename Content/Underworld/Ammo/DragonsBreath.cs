@@ -9,6 +9,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 
 namespace SpiritReforged.Content.Underworld.Ammo;
+
 public class DragonsBreath : ModItem, IShotgunAmmo
 {
 	public StatModifiers Modifiers => new(7, 0.6f);
@@ -19,7 +20,7 @@ public class DragonsBreath : ModItem, IShotgunAmmo
 	{
 		base.SetDefaults();
 
-		Item.shootSpeed = 15f;
+		Item.shootSpeed = 5;
 		Item.damage = 8;
 		Item.rare = ItemRarityID.Orange;
 		Item.value = Item.sellPrice(silver: 1);

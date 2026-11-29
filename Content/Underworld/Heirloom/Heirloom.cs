@@ -37,7 +37,7 @@ public class Heirloom : ReloadableItem
 
 	public override void SetDefaults()
 	{
-		Item.DefaultToShotgun(55, 1);
+		Item.DefaultToShotgun(55, 10);
 		Item.damage = 23;
 		Item.knockBack = 10f;
 		Item.width = 62;

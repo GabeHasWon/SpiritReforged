@@ -75,7 +75,7 @@ public class Pepperbox : ReloadableItem
 
 	public override void SetDefaults()
 	{
-		Item.DefaultToShotgun(25, 1);
+		Item.DefaultToShotgun(25, 10);
 		Item.UseSound = MiniFire;
 		Item.damage = 4;
 		Item.knockBack = 6;

@@ -25,7 +25,7 @@ public class Slug : ModItem, IShotgunAmmo
 		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;
 		Item.damage = 57;
-		Item.shootSpeed = 15;
+		Item.shootSpeed = 5;
 		Item.value = Item.buyPrice(copper: 50);
 	}
 

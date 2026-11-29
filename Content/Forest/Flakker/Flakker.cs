@@ -24,7 +24,7 @@ public class Flakker : ReloadableItem
 
 	public override void SetDefaults()
 	{
-		Item.DefaultToShotgun(75, 1);
+		Item.DefaultToShotgun(75, 10);
 		Item.damage = 25;
 		Item.knockBack = 2f;
 		Item.width = 66;

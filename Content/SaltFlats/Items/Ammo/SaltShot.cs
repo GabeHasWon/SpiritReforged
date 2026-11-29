@@ -19,7 +19,7 @@ public class SaltShot : ModItem, IShotgunAmmo
 		Item.ammo = ModContent.ItemType<Shot>();
 		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;
-		Item.shootSpeed = 18.5f;
+		Item.shootSpeed = 8.5f;
 		Item.rare = ItemRarityID.Blue;
 		Item.damage = 6;
 		Item.knockBack = 1f;

@@ -1,11 +1,8 @@
 ﻿using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.Visuals;
-using System;
-using Terraria;
 using Terraria.Audio;
 using Terraria.Graphics.Renderers;
-using static AssGen.Assets;
 
 namespace SpiritReforged.Common.ItemCommon.MagazineSystem;
 

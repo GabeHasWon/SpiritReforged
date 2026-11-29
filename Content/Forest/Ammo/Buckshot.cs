@@ -14,7 +14,7 @@ public class Buckshot : ModItem, IShotgunAmmo
 		Item.ammo = ModContent.ItemType<Shot>();
 		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;
-		Item.shootSpeed = 18;
+		Item.shootSpeed = 8;
 		Item.damage = 9;
 		Item.knockBack = 6f;
 	}

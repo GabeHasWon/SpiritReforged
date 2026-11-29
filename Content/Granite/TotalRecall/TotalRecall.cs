@@ -25,7 +25,7 @@ public class TotalRecall : ModItem
 
 	public override void SetDefaults()
 	{
-		Item.DefaultToShotgun(45, 1);
+		Item.DefaultToShotgun(45, 10);
 		Item.damage = 24;
 		Item.knockBack = 8f;
 		Item.value = Item.buyPrice(0, 1, 50, 0);
