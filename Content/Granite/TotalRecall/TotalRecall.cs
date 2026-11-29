@@ -24,9 +24,7 @@ public class TotalRecall() : ShotgunItem(new(shotMultiplier: -0.5f, spreadMultip
 	int _shootDirection;
 	float _shootRotation;
 
-	public const int MAX_COOLDOWN = 120;
-	int cooldown;
-	public override bool AltFunctionUse(Player player) => cooldown <= 0 && Main.projectile.Any(p => p.active && p.owner == player.whoAmI && p.TryGetGlobalProjectile<TotalRecallGlobalProjectile>(out var gp) && gp._active && gp._lingerTime > 0);
+	public override bool AltFunctionUse(Player player) => Main.projectile.Any(p => p.active && p.owner == player.whoAmI && p.TryGetGlobalProjectile<TotalRecallGlobalProjectile>(out var gp) && gp._active && gp._lingerTime > 0);
 	public override void SafeSetDefaults()
 	{
 		Item.damage = 24;
@@ -43,16 +41,6 @@ public class TotalRecall() : ShotgunItem(new(shotMultiplier: -0.5f, spreadMultip
 		Item.value = Item.buyPrice(0, 1, 50, 0);
 		Item.rare = ItemRarityID.Orange;
 		Item.autoReuse = true;
-	}
-
-	public override void UpdateInventory(Player player)
-	{
-		if (cooldown > 0)
-		{
-			cooldown--;
-			if (cooldown == 0)
-				SoundEngine.PlaySound(SoundID.MaxMana, player.Center);
-		}		
 	}
 
 	public override void UseItemFrame(Player player)
@@ -87,8 +75,6 @@ public class TotalRecall() : ShotgunItem(new(shotMultiplier: -0.5f, spreadMultip
 		if (player.altFunctionUse == 2)
 		{
 			TotalRecallGlobalProjectile.Pullback(player);
-
-			cooldown = MAX_COOLDOWN;
 
 			if (player.whoAmI == Main.myPlayer)
 				ScreenshakeHelper.Shake(player.Center, velocity * 2f, 0.66f, 2, 10);
@@ -157,8 +143,8 @@ public class TotalRecall() : ShotgunItem(new(shotMultiplier: -0.5f, spreadMultip
 
 public class TotalRecallGlobalProjectile : GlobalProjectile
 {
-	public const int MAX_LINGER_TIME = 500;
-	public const int MAX_LIFE_TIME = 30;
+	public const int MAX_LINGER_TIME = 300;
+	public const int MAX_LIFE_TIME = 15;
 
 	// all bullets that count as slugs
 	public readonly static List<int> slugIDs = [ModContent.ProjectileType<SlugProjectile>()];
