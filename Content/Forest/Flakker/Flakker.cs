@@ -14,15 +14,13 @@ namespace SpiritReforged.Content.Forest.Flakker;
 
 public class Flakker : ReloadableItem
 {
-	public static readonly Asset<Texture2D> Handle = DrawHelpers.RequestLocal<Flakker>("Flakker_Handle", false);
-	public static readonly Asset<Texture2D> Barrel = DrawHelpers.RequestLocal<Flakker>("Flakker_Barrel", false);
-	public static readonly Asset<Texture2D> Mag = DrawHelpers.RequestLocal<Flakker>("Flakker_Magazine", false);
-
 	private bool[] _reloadEffects;
 
 	public override IReloadable.MagazineInfo Magazine => new(9, 55);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Shell);
+
+	public override void SetStaticDefaults() => Main.RegisterItemAnimation(Type, new DrawAnimationVertical(2, 4) { NotActuallyAnimating = true });
 
 	public override void SetDefaults()
 	{
@@ -47,7 +45,7 @@ public class Flakker : ReloadableItem
 		if (ContentSamples.ItemsByType[source.AmmoItemIdUsed].ModItem is not IShotgunAmmo ammo)
 			return false;
 
-		Vector2 direction = Vector2.Normalize(velocity);
+		var direction = Vector2.Normalize(velocity);
 		Vector2 muzzlePosition = position + new Vector2(56, -2 * player.direction).RotatedBy(direction.ToRotation());
 		Vector2 shellPosition = position + new Vector2(12, -10 * player.direction).RotatedBy(direction.ToRotation());
 
@@ -189,9 +187,9 @@ public class Flakker : ReloadableItem
 		{
 			float progress = 1f - ReloadInfo.reloadTime / (float)Magazine.ReloadDuration;
 
-			Texture2D handle = Handle.Value;
-			Texture2D barrel = Barrel.Value;
-			Texture2D mag = Mag.Value;
+			Rectangle handleSource = drawData.texture.Frame(1, 3, 0, 1, 0, -2);
+			Rectangle barrelSource = drawData.texture.Frame(1, 3, 0, 2, 0, -2);
+			Rectangle magSource = drawData.texture.Frame(1, 3, 0, 3, 0, -2);
 			float barrelOffset;
 
 			if (progress < 0.2f)
@@ -201,12 +199,12 @@ public class Flakker : ReloadableItem
 			else
 				barrelOffset = MathHelper.Lerp(4, 0, EaseFunction.EaseOutBack(6).Ease((progress - 0.8f) / 0.2f));
 
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { texture = handle }, drawInfo.drawPlayer, origin, out float armRotation));
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { texture = barrel }, drawInfo.drawPlayer, origin, out _, offset: new Vector2(barrelOffset * -player.direction, 0).RotatedBy(drawData.rotation)));
+			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = handleSource }, drawInfo.drawPlayer, origin, out float armRotation));
+			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = barrelSource }, drawInfo.drawPlayer, origin, out _, offset: new Vector2(barrelOffset * -player.direction, 0).RotatedBy(drawData.rotation)));
 
 			if (progress is < 0.15f or > 0.65f)
 			{
-				drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { texture = mag }, drawInfo.drawPlayer, origin, out _));
+				drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = magSource }, drawInfo.drawPlayer, origin, out _));
 			}
 			else if (progress > 0.3f)
 			{
@@ -219,7 +217,7 @@ public class Flakker : ReloadableItem
 				Vector2 offset = new Vector2(-3 * drawInfo.drawPlayer.direction, 7).RotatedBy(drawData.rotation) * EaseFunction.EaseOutBack(4).Ease(1f - progress);
 				float rotationOffset = 0.2f * EaseFunction.EaseOutBack(5).Ease(1f - progress) * drawInfo.drawPlayer.direction;
 
-				drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { texture = mag, color = drawData.color * fadeIn, rotation = drawData.rotation + rotationOffset }, drawInfo.drawPlayer, origin, out float magArmRotation, offset: offset));
+				drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = magSource, color = drawData.color * fadeIn, rotation = drawData.rotation + rotationOffset }, drawInfo.drawPlayer, origin, out float magArmRotation, offset: offset));
 				player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, magArmRotation + MathHelper.PiOver4 * player.direction);
 			}
 

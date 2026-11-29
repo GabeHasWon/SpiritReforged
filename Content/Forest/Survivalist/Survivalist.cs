@@ -20,10 +20,6 @@ public class Survivalist : ReloadableItem
 	public static readonly SoundStyle BreakOpen = new("SpiritReforged/Assets/SFX/Item/ShotgunOpen");
 	public static readonly SoundStyle Eject = new("SpiritReforged/Assets/SFX/Item/Eject");
 
-	public static readonly Asset<Texture2D> Handle = DrawHelpers.RequestLocal<Survivalist>("Survivalist_Handle", false);
-	public static readonly Asset<Texture2D> Barrel = DrawHelpers.RequestLocal<Survivalist>("Survivalist_Barrel", false);
-	public static readonly Asset<Texture2D> Underbarrel = DrawHelpers.RequestLocal<Survivalist>("Survivalist_Underbarrel", false);
-
 	public IShotgunAmmo lastUsedAmmo;
 
 	private bool[] _reloadEffects;
@@ -33,6 +29,8 @@ public class Survivalist : ReloadableItem
 	public override IReloadable.MagazineInfo Magazine => new(5, 150, false);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Shell);
+
+	public override void SetStaticDefaults() => Main.RegisterItemAnimation(Type, new DrawAnimationVertical(2, 4) { NotActuallyAnimating = true });
 
 	public override void SetDefaults()
 	{
@@ -171,9 +169,9 @@ public class Survivalist : ReloadableItem
 		Player player = drawInfo.drawPlayer;
 		Vector2 origin = new(8, 18);
 
-		Texture2D handle = Handle.Value;
-		Texture2D barrel = Barrel.Value;
-		Texture2D underBarrel = Underbarrel.Value;
+		Rectangle handleSource = drawData.texture.Frame(1, 4, 0, 1, 0, -2);
+		Rectangle barrelSource = drawData.texture.Frame(1, 4, 0, 2, 0, -2);
+		Rectangle underbarrelSource = drawData.texture.Frame(1, 4, 0, 3, 0, -2);
 
 		float maxRotation = 0.6f * player.direction;
 		float barrelRot = drawData.rotation;
@@ -229,11 +227,11 @@ public class Survivalist : ReloadableItem
 			}
 		}
 
-		Vector2 centerOrigin = new(barrel.Width / 2, barrel.Height);
+		Vector2 bottomOrigin = new(barrelSource.Width / 2, barrelSource.Height);
 
-		drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { texture = handle }, player, origin, out _));
-		drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { texture = barrel, rotation = barrelRot }, player, centerOrigin, out _, offset: new Vector2(25 * player.direction, 6).RotatedBy(drawData.rotation)));
-		drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { texture = underBarrel, rotation = barrelRot }, player, centerOrigin, out _, offset: new Vector2((25 + underBarrelOffset) * player.direction, 6).RotatedBy(drawData.rotation)));
+		drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = handleSource }, player, origin, out _));
+		drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = barrelSource, rotation = barrelRot }, player, bottomOrigin, out _, offset: new Vector2(25 * player.direction, 6).RotatedBy(drawData.rotation)));
+		drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = underbarrelSource, rotation = barrelRot }, player, bottomOrigin, out _, offset: new Vector2((25 + underBarrelOffset) * player.direction, 6).RotatedBy(drawData.rotation)));
 
 		return false;
 	}

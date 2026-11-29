@@ -5,7 +5,6 @@ using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles;
 using SpiritReforged.Content.Underground.Items;
-using SpiritReforged.Content.Underground.Items.Pepperbox;
 using Terraria.Audio;
 using Terraria.DataStructures;
 

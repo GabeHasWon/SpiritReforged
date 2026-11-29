@@ -11,7 +11,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.Graphics.Renderers;
 
-namespace SpiritReforged.Content.Underground.Items.Pepperbox;
+namespace SpiritReforged.Content.Underground.Items;
 
 public class Pepperbox : ReloadableItem
 {
@@ -61,16 +61,17 @@ public class Pepperbox : ReloadableItem
 
 	public static readonly SoundStyle MiniFire = new("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunMini", 3);
 
-	public static readonly Asset<Texture2D> Handle = DrawHelpers.RequestLocal<Pepperbox>("Pepperbox_Handle", false);
-	public static readonly Asset<Texture2D> Barrel = DrawHelpers.RequestLocal<Pepperbox>("Pepperbox_Barrel", false);
-
 	public override IReloadable.MagazineInfo Magazine => new(3, 90);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Shell);
 
 	private bool _spawnedReloadDust = false;
 
-	public override void SetStaticDefaults() => NPCShopHelper.AddEntry(NPCShopHelper.ConditionalEntry.FromNPC(NPCID.ArmsDealer, new NPCShop.Entry(Type, Condition.DownedEyeOfCthulhu)));
+	public override void SetStaticDefaults()
+	{
+		Main.RegisterItemAnimation(Type, new DrawAnimationVertical(2, 3) { NotActuallyAnimating = true });
+		NPCShopHelper.AddEntry(NPCShopHelper.ConditionalEntry.FromNPC(NPCID.ArmsDealer, new NPCShop.Entry(Type, Condition.DownedEyeOfCthulhu)));
+	}
 
 	public override void SetDefaults()
 	{
@@ -163,10 +164,10 @@ public class Pepperbox : ReloadableItem
 
 		if (ReloadInfo.IsReloading(drawInfo.drawPlayer))
 		{
-			float progress = 1f - ReloadInfo.reloadTime / (float)Magazine.ReloadDuration;
+			Rectangle handleSource = drawData.texture.Frame(1, 3, 0, 1, 0, -2);
+			Rectangle barrelSource = drawData.texture.Frame(1, 3, 0, 2, 0, -2);
 
-			Texture2D handle = Handle.Value;
-			Texture2D barrel = Barrel.Value;
+			float progress = 1f - ReloadInfo.reloadTime / (float)Magazine.ReloadDuration;
 			float maxRotation = 0.9f * drawInfo.drawPlayer.direction;
 			float barrelRot = drawData.rotation;
 
@@ -187,8 +188,8 @@ public class Pepperbox : ReloadableItem
 
 			Vector2 offset = new Vector2(18 * player.direction, -7).RotatedBy(drawData.rotation);
 
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { texture = handle }, player, origin, out float armRotation));
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { texture = barrel, rotation = barrelRot }, player, barrel.Size() / 2, out _, offset: offset));
+			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = handleSource }, player, origin, out float armRotation));
+			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = barrelSource, rotation = barrelRot }, player, barrelSource.Size() / 2, out _, offset: offset));
 
 			player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRotation);
 
@@ -197,8 +198,9 @@ public class Pepperbox : ReloadableItem
 		else if (player.ItemAnimationActive)
 		{
 			float progress = 1f - player.itemAnimation / (float)player.itemAnimationMax;
+			Rectangle mainSource = drawData.texture.Frame(1, 3, 0, 0, 0, -2);
 
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData, player, origin, out float armRotation, new Recoil(EaseFunction.CompoundEase([EaseFunction.EaseCubicOut, EaseFunction.EaseSine]), 3, 1), new Vector2(10 * Math.Min(progress * 4, 1) - 10, 0).RotatedBy(drawData.rotation)));
+			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = mainSource }, player, origin, out float armRotation, new Recoil(EaseFunction.CompoundEase([EaseFunction.EaseCubicOut, EaseFunction.EaseSine]), 3, 1), new Vector2(10 * Math.Min(progress * 4, 1) - 10, 0).RotatedBy(drawData.rotation)));
 			player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRotation);
 		}
 
