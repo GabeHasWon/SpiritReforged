@@ -18,7 +18,6 @@ public class Survivalist : ReloadableItem
 	public static readonly SoundStyle GrenadeShot = new("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/SurvivalistGrenadeShot", 2);
 	public static readonly SoundStyle Pump = new("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunPump");
 	public static readonly SoundStyle BreakOpen = new("SpiritReforged/Assets/SFX/Item/ShotgunOpen");
-	public static readonly SoundStyle EmptyMagazine = new("SpiritReforged/Assets/SFX/Item/EmptyMagazine");
 	public static readonly SoundStyle Eject = new("SpiritReforged/Assets/SFX/Item/Eject");
 
 	public static readonly Asset<Texture2D> Handle = DrawHelpers.RequestLocal<Survivalist>("Survivalist_Handle", false);
@@ -70,8 +69,7 @@ public class Survivalist : ReloadableItem
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
-		Vector2 direction = Vector2.Normalize(velocity);
-
+		var direction = Vector2.Normalize(velocity);
 		if (player.altFunctionUse == 2)
 		{
 			_cooldown = MAX_COOLDOWN;

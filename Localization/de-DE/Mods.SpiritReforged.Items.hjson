@@ -15,7 +15,7 @@ CommonTooltips: {
 		Hold <left> to block incoming damage
 		Gains increased damage with defense
 		''' */
-	// Magazine: Can fire {0} shots before reloading
+	// Magazine: "{0} magazine capacity"
 }
 
 Kelp: {
