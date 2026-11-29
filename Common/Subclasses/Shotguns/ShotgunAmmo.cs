@@ -21,8 +21,8 @@ public readonly record struct StatModifiers
 	/// <summary> Creates a new instance designed for initializing base stats. </summary>
 	public StatModifiers(int ShotCount, float ShotSpread)
 	{
-		this.ShotCount = new StatModifier(1, 1, 0, ShotCount);
-		this.ShotSpread = new StatModifier(1, 1, 0, ShotSpread);
+		this.ShotCount = new StatModifier(ShotCount, 1);
+		this.ShotSpread = new StatModifier(ShotSpread, 1);
 	}
 
 	public readonly int GetShotCount(Player player, params StatModifiers[] additionalModifiers)
@@ -64,18 +64,21 @@ public interface IShotgunAmmo
 	public Projectile OnShoot(Item item, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int type, int damage, float knockback, int index);
 }
 
+/// <summary> See <see cref="Shotgun"/>. </summary>
 [ReinitializeDuringResizeArrays]
 public class ShotgunGlobalItem : GlobalItem
 {
-	/// <summary> The shotgun stats of this item.<para/>Only necessary for vanilla types to exhibit shotgun behaviour.<br/>Modded items may dynamically call <see cref="ShotgunShoot"/> instead.</summary>
-	public static readonly StatModifiers?[] Shotgun = SpiritSets.ItemFactory.CreateNamedSet(nameof(Shotgun)).Description("Whether this item will be considered a shotgun and use shotgun stats").RegisterCustomSet<StatModifiers?>(null);
+	/// <summary> The shotgun stats of this item.<para/>Only necessary for vanilla or other modded types to exhibit shotgun behaviour.<br/>Modded items may dynamically call <see cref="ShotgunShoot"/> instead.</summary>
+	public static readonly StatModifiers?[] Shotgun = SpiritSets.ItemFactory.CreateNamedSet(nameof(Shotgun)).Description("Whether this item will be considered a shotgun and uses shotgun stats").RegisterCustomSet<StatModifiers?>(null);
+
+	public override bool AppliesToEntity(Item entity, bool lateInstantiation) => Shotgun[entity.type] != null;
 
 	public override void SetStaticDefaults() //Set vanilla shotgun defaults
 	{
-		Shotgun[ItemID.Boomstick] = new();
+		Shotgun[ItemID.Boomstick] = new(StatModifier.Default, StatModifier.Default);
 		Shotgun[ItemID.QuadBarrelShotgun] = new(new StatModifier(1.5f, 1), new StatModifier(1.5f, 1));
 		Shotgun[ItemID.OnyxBlaster] = new(StatModifier.Default, new StatModifier(0.8f, 1)); //Projectile speed mult = +0.25f
-		Shotgun[ItemID.Shotgun] = new();
+		Shotgun[ItemID.Shotgun] = new(StatModifier.Default, StatModifier.Default);
 		Shotgun[ItemID.TacticalShotgun] = new(StatModifier.Default, new StatModifier(0.65f, 1));
 	}
 
@@ -85,15 +88,15 @@ public class ShotgunGlobalItem : GlobalItem
 		{
 			entity.DamageType = ModContent.GetInstance<ShotgunClass>();
 			entity.useAmmo = ModContent.ItemType<Shot>();
+			entity.shoot = ModContent.ProjectileType<ShotProjectile>();
 		}
 	}
 
 	public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
-		if (item.type < ItemID.Count && Shotgun[item.type] != null)
+		if (item.type < ItemID.Count && Shotgun[item.type] is StatModifiers modifiers)
 		{
-			StatModifiers itemStats = Shotgun[item.type].Value;
-			Projectile[] projectiles = ShotgunShoot(itemStats, source,  position, velocity, type, damage, knockback);
+			Projectile[] projectiles = ShotgunShoot(modifiers, source, position, velocity, type, damage, knockback);
 
 			if (projectiles.Length > 0 && ContentSamples.ItemsByType[source.AmmoItemIdUsed].ModItem is IShotgunAmmo ammo)
 			{
@@ -105,6 +108,8 @@ public class ShotgunGlobalItem : GlobalItem
 				for (int i = 0; i < 4; i++)
 					Dust.NewDustPerfect(shellPos, DustID.Torch, -normalized * Main.rand.NextFloat(3f, 5f) - Vector2.UnitY * Main.rand.NextFloat(2f), 0, default, Main.rand.NextFloat(2f));
 			}
+
+			return false;
 		}
 
 		return true;
