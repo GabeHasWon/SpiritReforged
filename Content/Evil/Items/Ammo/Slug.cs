@@ -160,12 +160,11 @@ public class SlugProjectile : ModProjectile
 		if (Projectile.timeLeft > MAX_TIMELEFT - 15)
 			return false;
 
-		BaseDraw();
-
+		BaseDraw(ref lightColor);
 		return false;
 	}
 
-	protected void BaseDraw()
+	protected void BaseDraw(ref Color lightColor)
 	{
 		var tex = BaseTexture.Value;
 		var texWhite = TextureColorCache.ColorSolid(tex, Color.White);
@@ -203,7 +202,6 @@ public class SlugProjectile : ModProjectile
 				Vector2 drawPosition = Projectile.oldPos[i] - Projectile.velocity * 1.5f - Projectile.velocity * (i / 2) + Projectile.Size / 2 - Main.screenPosition;
 
 				Main.spriteBatch.Draw(starAura, drawPosition, null, Color.Lerp(Color.DarkOrange, Color.Goldenrod, 1 - interpolant).Additive() * (1 - interpolant) * fade * fadeOut * 0.5f, Projectile.rotation, starAura.Size() / 2f, Projectile.scale * MathHelper.Lerp(1, 0.8f, interpolant) * MathHelper.Lerp(MAX_SCALE, MIN_SCALE, interpolant) * 0.38f, 0f, 0f);
-
 				Main.spriteBatch.Draw(texWhite, drawPosition, null, Color.Lerp(Color.Orange, Color.Yellow, 1 - interpolant).Additive() * (1 - interpolant) * fade * fadeOut, Projectile.rotation, texWhite.Size() / 2f, Projectile.scale * MathHelper.Lerp(1, 0.8f, interpolant) * MathHelper.Lerp(MAX_SCALE, MIN_SCALE, interpolant), 0f, 0f);
 			}
 
@@ -214,7 +212,7 @@ public class SlugProjectile : ModProjectile
 
 		if (Projectile.timeLeft > otherFadeTime)
 		{
-			float fade = EaseBuilder.EaseCircularInOut.Ease((Projectile.timeLeft - otherFadeTime) / (float)TIME_TILL_FIRE_FADEOUT);
+			float fade = EaseFunction.EaseCircularInOut.Ease((Projectile.timeLeft - otherFadeTime) / (float)TIME_TILL_FIRE_FADEOUT);
 
 			for (int i = 0; i < Projectile.oldPos.Length; i++)
 			{
@@ -223,7 +221,6 @@ public class SlugProjectile : ModProjectile
 				Vector2 drawPosition = Projectile.oldPos[i] - Projectile.velocity * i + Projectile.Size / 2 - Main.screenPosition;
 
 				Main.spriteBatch.Draw(glowLine, drawPosition, null, Color.Orange.Additive() * (1 - interpolant) * fade * fadeOut, Projectile.rotation, glowLine.Size() / 2f, Projectile.scale * MathHelper.Lerp(0.8f, 0.5f, interpolant), 0f, 0f);
-
 				Main.spriteBatch.Draw(texWhite, drawPosition, null, Color.Lerp(Color.Orange, Color.Yellow, 1 - interpolant).Additive() * (1 - interpolant) * fade * fadeOut, Projectile.rotation, texWhite.Size() / 2f, Projectile.scale * MathHelper.Lerp(1.3f, 0.5f, interpolant), 0f, 0f);
 			}
 		}
@@ -239,7 +236,7 @@ public class SlugProjectile : ModProjectile
 
 		if (Projectile.timeLeft > fadeTime)
 		{
-			float fade = EaseBuilder.EaseCircularOut.Ease((Projectile.timeLeft - fadeTime) / (float)TIME_TILL_GRAVITY);
+			float fade = EaseFunction.EaseCircularOut.Ease((Projectile.timeLeft - fadeTime) / (float)TIME_TILL_GRAVITY);
 
 			for (int i = 0; i < Projectile.oldPos.Length; i++)
 			{
@@ -252,7 +249,6 @@ public class SlugProjectile : ModProjectile
 
 			Main.spriteBatch.Draw(texWhite, Projectile.Center - Main.screenPosition, null, Color.White * fade * fadeOut, Projectile.rotation, texWhite.Size() / 2f, Projectile.scale, 0f, 0f);
 		}
-
 	}
 
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
