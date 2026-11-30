@@ -151,7 +151,6 @@ public class SlugProjectile : ModProjectile
 	/// </summary>
 	protected virtual void NoGravityUpdate()
 	{
-
 		if (Main.rand.NextBool(4))
 			Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(25, 25), DustID.Torch, -Projectile.velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(), 0, default, Main.rand.NextFloat(3f)).noGravity = true;
 	}
