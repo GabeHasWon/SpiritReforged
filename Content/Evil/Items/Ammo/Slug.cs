@@ -5,6 +5,7 @@ using SpiritReforged.Common.PrimitiveRendering.Trails;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Forest.Ammo;
+using SpiritReforged.Content.Jungle.Ammo;
 using SpiritReforged.Content.Particles;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -48,9 +49,13 @@ public class Slug : ModItem, IShotgunAmmo
 	public override void AddRecipes() => CreateRecipe(75).AddIngredient<Shot>(150).AddIngredient(ItemID.TissueSample, 3).AddTile(TileID.Anvils).Register();
 }
 
+/// <summary>
+/// Also acts as a base class for derivative slug projectiles, such as <see cref="SlagSlugProjectile"/>
+/// </summary>
 public class SlugProjectile : ModProjectile
 {
-	public static readonly Asset<Texture2D> BaseTexture = DrawHelpers.RequestLocal<SlugProjectile>("SlugProjectile", false);
+	public virtual Asset<Texture2D> BaseTexture => DrawHelpers.RequestLocal<SlugProjectile>("SlugProjectile", false);
+
 	public const int MAX_TIMELEFT = 720;
 	public const int TIME_TILL_GRAVITY = 60;
 	public const int TIME_TILL_FIRE_FADEOUT = 120;
@@ -59,9 +64,6 @@ public class SlugProjectile : ModProjectile
 	int fadeOutTimer;
 
 	public override string Texture => AssetLoader.EmptyTexture;
-	
-	private readonly ParticleRenderer _trailRenderer = new();
-	private VertexTrail[] _trails;
 
 	public override void SetStaticDefaults()
 	{
@@ -104,19 +106,7 @@ public class SlugProjectile : ModProjectile
 
 		if (Projectile.timeLeft < MAX_TIMELEFT - TIME_TILL_GRAVITY)
 		{
-			if (Main.rand.NextBool(5))
-			{
-				if (Main.rand.NextBool(3))
-				{
-					ParticleRenderers.UnderProjectiles.Add(new CompositeSmoke(Projectile.Center + Projectile.velocity, -Projectile.velocity.RotatedByRandom(0.2f) * Main.rand.NextFloat(0.4f), Color.Lerp(new(250, 250, 250), new(30, 30, 30), 1 - Projectile.timeLeft / (float)MAX_TIMELEFT) * 0.4f, 15 + Main.rand.Next(30)));
-					Dust.NewDustPerfect(Projectile.Center, DustID.Ash, Main.rand.NextVector2Circular(3f, 3f), 200, default, Main.rand.NextFloat(2.5f)).noGravity = true;
-				}
-
-				ParticleRenderers.UnderProjectiles.Add(new CompositeSmoke(Projectile.Center + Projectile.velocity, -Projectile.velocity.RotatedByRandom(0.2f) * Main.rand.NextFloat(0.2f), Color.Lerp(new(230, 230, 230), new(30, 30, 30), 1 - Projectile.timeLeft / (float)MAX_TIMELEFT) * 0.4f, 5 + Main.rand.Next(30))
-				{
-					Variant = CompositeSmoke.SmallVariant
-				});
-			}
+			GravityUpdate();
 
 			Projectile.velocity *= 0.99f;
 			Projectile.velocity.Y += 0.01f;
@@ -132,9 +122,38 @@ public class SlugProjectile : ModProjectile
 			Projectile.velocity.Y += 0.02f;
 			Projectile.velocity *= 0.975f;
 
-			if (Main.rand.NextBool(4))
-				Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(25, 25), DustID.Torch, -Projectile.velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(), 0, default, Main.rand.NextFloat(3f)).noGravity = true;
+			NoGravityUpdate();
 		}		
+	}
+
+	/// <summary>
+	/// Update method called when the projectile is effected by gravity
+	/// </summary>
+	protected virtual void GravityUpdate()
+	{
+		if (Main.rand.NextBool(5))
+		{
+			if (Main.rand.NextBool(3))
+			{
+				ParticleRenderers.UnderProjectiles.Add(new CompositeSmoke(Projectile.Center + Projectile.velocity, -Projectile.velocity.RotatedByRandom(0.2f) * Main.rand.NextFloat(0.4f), Color.Lerp(new(250, 250, 250), new(30, 30, 30), 1 - Projectile.timeLeft / (float)MAX_TIMELEFT) * 0.4f, 15 + Main.rand.Next(30)));
+				Dust.NewDustPerfect(Projectile.Center, DustID.Ash, Main.rand.NextVector2Circular(3f, 3f), 200, default, Main.rand.NextFloat(2.5f)).noGravity = true;
+			}
+
+			ParticleRenderers.UnderProjectiles.Add(new CompositeSmoke(Projectile.Center + Projectile.velocity, -Projectile.velocity.RotatedByRandom(0.2f) * Main.rand.NextFloat(0.2f), Color.Lerp(new(230, 230, 230), new(30, 30, 30), 1 - Projectile.timeLeft / (float)MAX_TIMELEFT) * 0.4f, 5 + Main.rand.Next(30))
+			{
+				Variant = CompositeSmoke.SmallVariant
+			});
+		}
+	}
+
+	/// <summary>
+	/// Called when the projectile is not effected by gravity, as denoted by <see cref="TIME_TILL_GRAVITY"/>
+	/// </summary>
+	protected virtual void NoGravityUpdate()
+	{
+
+		if (Main.rand.NextBool(4))
+			Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(25, 25), DustID.Torch, -Projectile.velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(), 0, default, Main.rand.NextFloat(3f)).noGravity = true;
 	}
 
 	public override bool PreDraw(ref Color lightColor)
@@ -142,6 +161,13 @@ public class SlugProjectile : ModProjectile
 		if (Projectile.timeLeft > MAX_TIMELEFT - 15)
 			return false;
 
+		BaseDraw();
+
+		return false;
+	}
+
+	protected void BaseDraw()
+	{
 		var tex = BaseTexture.Value;
 		var texWhite = TextureColorCache.ColorSolid(tex, Color.White);
 
@@ -204,7 +230,7 @@ public class SlugProjectile : ModProjectile
 		}
 
 		Main.spriteBatch.Draw(tex, Projectile.Center - Main.screenPosition, null, lightColor * fadeOut, Projectile.rotation, tex.Size() / 2f, Projectile.scale, 0f, 0f);
-		
+
 		if (Projectile.timeLeft > otherFadeTime)
 		{
 			float fade = (Projectile.timeLeft - otherFadeTime) / (float)TIME_TILL_FIRE_FADEOUT;
@@ -228,12 +254,11 @@ public class SlugProjectile : ModProjectile
 			Main.spriteBatch.Draw(texWhite, Projectile.Center - Main.screenPosition, null, Color.White * fade * fadeOut, Projectile.rotation, texWhite.Size() / 2f, Projectile.scale, 0f, 0f);
 		}
 
-		return false;
 	}
 
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
 	{
-		// 100-33% of damage based on distance
+		// 100-20% of damage based on distance
 		if (Projectile.timeLeft > MAX_TIMELEFT - TIME_TILL_FIRE_FADEOUT)
 		{
 			float interpolant = (Projectile.timeLeft - MAX_TIMELEFT + TIME_TILL_FIRE_FADEOUT) / (float)TIME_TILL_FIRE_FADEOUT;
@@ -261,7 +286,7 @@ public class SlugProjectile : ModProjectile
 		return false;
 	}
 
-	void HitEffects()
+	protected virtual void HitEffects()
 	{
 		// more dramatic hit
 		if (Projectile.timeLeft > MAX_TIMELEFT - TIME_TILL_FIRE_FADEOUT)
