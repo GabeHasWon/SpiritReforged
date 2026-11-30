@@ -4141,3 +4141,13 @@ SpectralShot: {
 	// DisplayName: Spectral Shot
 	// Tooltip: ""
 }
+
+RubberBullet: {
+	// DisplayName: Rubber Bullet
+	// Tooltip: ""
+}
+
+SlagSlug: {
+	// DisplayName: Slag Slug
+	// Tooltip: ""
+}
