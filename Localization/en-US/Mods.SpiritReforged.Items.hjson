@@ -1085,7 +1085,7 @@ PearlString: {
 	Tooltip:
 		'''
 		Slain enemies drop more coins
-		'You feel lucky'
+		You feel lucky
 		'''
 }
 
@@ -4011,4 +4011,14 @@ Trickaxe: {
 C4Item: {
 	DisplayName: C4
 	Tooltip: Destroys walls in a radius when interacted with
+}
+
+AvariceRing: {
+	DisplayName: Ring of Avarice
+	Tooltip: 
+		'''
+		{$ItemTooltip.GreedyRing}
+		{$Mods.SpiritReforged.Items.PearlString.Tooltip}...
+		'''
+
 }
