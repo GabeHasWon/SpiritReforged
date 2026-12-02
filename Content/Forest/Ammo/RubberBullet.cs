@@ -30,6 +30,8 @@ public class RubberBullet : ModItem
 			Projectile.penetrate = 2;
 			Projectile.extraUpdates = 1;
 			Projectile.Size = new(4);
+			Projectile.usesLocalNPCImmunity = true;
+			Projectile.localNPCHitCooldown = -1;
 		}
 
 		public override void AI()
@@ -48,7 +50,7 @@ public class RubberBullet : ModItem
 		{
 			if (!Main.dedServ)
 			{
-				_trail ??= new VertexTrail(new LightColorTrail(Color.LightCyan, Color.Transparent), new NoCap(), new ProjectileOffsetTrailPosition(Projectile, new Vector2(0, -8)), new DefaultShader(), 6, 70, -1);
+				_trail ??= new VertexTrail(new LightColorTrail(Color.LightCyan * 0.5f, Color.Transparent), new NoCap(), new ProjectileOffsetTrailPosition(Projectile, new Vector2(0, -8)), new DefaultShader(), 6, 70, -1);
 				_trail.Update();
 			}
 		}
@@ -62,6 +64,14 @@ public class RubberBullet : ModItem
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 		{
 			SoundEngine.PlaySound(SoundID.Item10, target.Center);
+
+			if (Projectile.penetrate > 1)
+			{
+				ParticleRenderers.OverNPCs.Add(new PulseCircle(Projectile.Center, Color.Cyan, 0.2f, 100, 15, Common.Easing.EaseFunction.EaseCubicOut).WithSkew(0.5f, Projectile.velocity.ToRotation()));
+
+				for (int i = 0; i < 3; i++)
+					ParticleRenderers.OverNPCs.Add(new EmberParticle(Projectile.Center + Main.rand.NextVector2Circular(14, 14), Vector2.Normalize(Projectile.velocity) * -Main.rand.NextFloat(), Color.DarkCyan, 0.3f, 10, 2));
+			}
 
 			Projectile.Bounce(Projectile.velocity);
 			Projectile.velocity *= Main.rand.NextFloat(0.1f, 0.3f);
@@ -116,8 +126,10 @@ public class RubberBullet : ModItem
 		Item.ammo = AmmoID.Bullet;
 		Item.consumable = true;
 		Item.shootSpeed = 5f;
-		Item.damage = 0;
-		Item.knockBack = 5;
+		Item.damage = 3;
+		Item.knockBack = 7;
 		Item.value = Item.buyPrice(copper: 15);
 	}
+
+	public override void AddRecipes() => CreateRecipe(20).AddIngredient(ItemID.Gel).AddTile(TileID.Solidifier).Register();
 }

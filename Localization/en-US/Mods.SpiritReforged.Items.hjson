@@ -4142,12 +4142,22 @@ SpectralShot: {
 	Tooltip: ""
 }
 
+SlagSlug: {
+	DisplayName: Slag Slug
+	Tooltip: ""
+}
+
 RubberBullet: {
 	DisplayName: Rubber Bullet
 	Tooltip: ""
 }
 
-SlagSlug: {
-	DisplayName: Slag Slug
+Flechette: {
+	DisplayName: Flechette
+	Tooltip: Breaks into multiple flechettes
+}
+
+Sabot: {
+	DisplayName: Sabot
 	Tooltip: ""
 }

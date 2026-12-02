@@ -4159,3 +4159,13 @@ SlagSlug: {
 	// DisplayName: Slag Slug
 	// Tooltip: ""
 }
+
+Flechette: {
+	// DisplayName: Flechette
+	// Tooltip: ""
+}
+
+Sabot: {
+	// DisplayName: Sabot
+	// Tooltip: ""
+}
