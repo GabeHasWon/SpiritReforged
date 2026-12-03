@@ -18,8 +18,10 @@ public class DragonsBreath : ModItem, IShotgunAmmo
 
 	public override void SetDefaults()
 	{
-		base.SetDefaults();
-
+		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
+		Item.ammo = ModContent.ItemType<Shot>();
+		Item.maxStack = Item.CommonMaxStack;
+		Item.consumable = true;
 		Item.shootSpeed = 5;
 		Item.damage = 8;
 		Item.rare = ItemRarityID.Orange;

@@ -4129,19 +4129,19 @@ SpectralShot: {
 	// Tooltip: ""
 }
 
-RubberBullet: {
-	// DisplayName: Rubber Bullet
-	// Tooltip: ""
-}
-
 SlagSlug: {
 	// DisplayName: Slag Slug
 	// Tooltip: ""
 }
 
+RubberBullet: {
+	// DisplayName: Rubber Bullet
+	// Tooltip: ""
+}
+
 Flechette: {
 	// DisplayName: Flechette
-	// Tooltip: ""
+	// Tooltip: Breaks into multiple flechettes
 }
 
 Sabot: {
