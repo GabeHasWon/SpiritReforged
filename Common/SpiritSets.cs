@@ -19,6 +19,9 @@ public class SpiritSets : ModSystem
 	public static readonly bool[] Gemstone = ItemFactory.CreateNamedSet(nameof(Gemstone)).Description("Whether this item is a gem").RegisterBoolSet(ItemID.Amethyst, ItemID.Topaz, ItemID.Sapphire, 
 		ItemID.Ruby, ItemID.Emerald, ItemID.Diamond, ItemID.Amber);
 
+	public static readonly bool[] Grenade = ItemFactory.CreateNamedSet(nameof(Grenade)).Description("Whether this item is a grenade").RegisterBoolSet(ItemID.Grenade, ItemID.StickyGrenade, 
+		ItemID.BouncyGrenade, ItemID.PartyGirlGrenade);
+
 	/// <summary> Whether this type should grant the "Timber" achievement. </summary>
 	public static readonly bool[] Timber = ItemFactory.CreateBoolSet();
 

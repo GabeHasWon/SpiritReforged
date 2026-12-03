@@ -4161,3 +4161,23 @@ Sabot: {
 	DisplayName: Sabot
 	Tooltip: ""
 }
+
+MortarTube: {
+	DisplayName: Mortar Tube
+	Tooltip: Fires grenades in an upward arc
+}
+
+SpikebombLauncher: {
+	DisplayName: Spikebomb Launcher
+	Tooltip: ""
+}
+
+Broadside: {
+	DisplayName: Broadside
+	Tooltip: ""
+}
+
+CannonnballPickup: {
+	DisplayName: Cannonball
+	Tooltip: ""
+}
