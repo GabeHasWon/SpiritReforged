@@ -1,43 +1,59 @@
 ﻿using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
+using SpiritReforged.Common.NPCCommon;
+using SpiritReforged.Common.Subclasses.Greatshields;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Forest.Ammo;
 using SpiritReforged.Content.Particles;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using static tModPorter.ProgressUpdate;
 
 namespace SpiritReforged.Content.Dungeon.Ammo;
 
-public class SpectralShot : ModItem, IShotgunAmmo
+public class SpectralShot : ShotgunAmmoItem
 {
-	public StatModifiers Modifiers => new(4, 0.95f);
-
-	public override void SetDefaults()
+	static List<Projectile> Behavior(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 direction, int shotCount, float spreadAmount, float speed, int damage, float knockback)
 	{
-		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
-		Item.ammo = ModContent.ItemType<Shot>();
-		Item.maxStack = Item.CommonMaxStack;
-		Item.consumable = true;
-		Item.shootSpeed = 6.6f;
+		var spawnedProjectiles = new List<Projectile>();
+
+		for (int i = 0; i < shotCount; i++)
+		{
+			Vector2 spreadDir = direction;
+
+			if (spreadAmount > 0f && i != 0) // no spread on first shot
+				spreadDir = direction.RotatedByRandom(spreadAmount);
+
+			var p = Projectile.NewProjectileDirect(source, position, spreadDir * speed * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<SpectralShotProjectile>(), damage, knockback, player.whoAmI);
+			spawnedProjectiles.Add(p);
+		}
+
+		return spawnedProjectiles;
+	}
+
+	public SpectralShot() : base(Behavior, 4, .95f, 16.5f) { }
+
+	public override void SafeSetDefaults()
+	{
 		Item.damage = 15;
 		Item.value = Item.sellPrice(silver: 1);
 		Item.rare = ItemRarityID.Lime;
 	}
 
-	public Projectile OnShoot(Item item, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int type, int damage, float knockback, int index)
+	public override void AddRecipes()
 	{
-		if (index == 0)
-			velocity = position.DirectionTo(Main.MouseWorld) * velocity.Length(); //Remove all spread from the first shot
-
-		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<SpectralShotProjectile>(), damage, knockback, player.whoAmI);
+		CreateRecipe(75).
+			AddIngredient<Shot>(75).
+			AddIngredient(ItemID.Ectoplasm).
+			AddTile(TileID.MythrilAnvil).
+			Register();
 	}
-
-	public override void AddRecipes() => CreateRecipe(75)
-		.AddIngredient<Shot>(75)
-		.AddIngredient(ItemID.Ectoplasm)
-		.AddTile(TileID.MythrilAnvil)
-		.Register();
 }
 
 public class SpectralShotProjectile : ModProjectile
@@ -68,6 +84,7 @@ public class SpectralShotProjectile : ModProjectile
 		if (++Projectile.ai[0] <= HOMING_TIME)
 		{
 			HomingAI();
+
 			return;
 		}
 
@@ -75,7 +92,7 @@ public class SpectralShotProjectile : ModProjectile
 		Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 	}
 
-	private void HomingAI()
+	void HomingAI()
 	{
 		Projectile.TryGetOwner(out var player);
 
@@ -84,9 +101,11 @@ public class SpectralShotProjectile : ModProjectile
 			mousePosition = Main.MouseWorld;
 
 		float progress = Projectile.ai[0] / HOMING_TIME;
+
 		float homingSpeed = MathHelper.Lerp(17f, 2f, progress);
 
 		Projectile.velocity = (Projectile.velocity * homingSpeed + (mousePosition - Projectile.Center).SafeNormalize(Vector2.UnitX) * 12f) / (homingSpeed + 1);
+
 		Projectile.rotation += Projectile.velocity.Length() * 0.025f;
 
 		ParticleRenderers.UnderSolids.Add(new CompositeSmoke(Projectile.Center + Main.rand.NextVector2Circular(5, 5), Vector2.Zero, Color.Lerp(Color.LightCyan, new Color(125, 255, 173), progress) * MathHelper.Lerp(0.3f, 0.15f, progress), 20, new(true, false, 0.09f), p => p.Velocity.Y -= 0.15f)
@@ -98,7 +117,6 @@ public class SpectralShotProjectile : ModProjectile
 		{
 			Vector2 velocity = Projectile.velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(0.5f);
 			float scale = Main.rand.NextFloat(0.66f);
-
 			ParticleRenderers.UnderProjectiles.Add(new GlowParticle(Projectile.Center, velocity, Color.Cyan * 0.5f, scale, 40, extraUpdateAction: p => p.Velocity *= 0.99f));
 			ParticleRenderers.UnderProjectiles.Add(new GlowParticle(Projectile.Center, velocity, Color.LightCyan, scale, 30, extraUpdateAction: p => p.Velocity *= 0.99f));
 		}
@@ -111,6 +129,7 @@ public class SpectralShotProjectile : ModProjectile
 			Projectile.velocity = Projectile.velocity.RotatedByRandom(0.25f) * Main.rand.NextFloat(1.75f, 2.65f);
 
 			SoundEngine.PlaySound(SoundID.DD2_MonkStaffSwing with { Pitch = 0.25f, Volume = 0.2f }, Projectile.Center);
+
 			ParticleRenderers.UnderSolids.Add(new SharpStarParticle(Projectile.Center, Vector2.Zero, Color.Lerp(Color.LightCyan, new Color(125, 255, 173), Main.rand.NextFloat()) * 0.35f, Projectile.scale * 0.5f, 20, 0));
 
 			for (int i = 0; i < 3; i++)

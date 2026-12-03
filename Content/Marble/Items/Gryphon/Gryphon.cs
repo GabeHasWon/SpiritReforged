@@ -1,68 +1,68 @@
-﻿using SpiritReforged.Common.Easing;
-using SpiritReforged.Common.ItemCommon;
-using SpiritReforged.Common.Misc;
-using SpiritReforged.Common.PrimitiveRendering;
-using SpiritReforged.Common.PrimitiveRendering.Trail_Components;
-using SpiritReforged.Common.PrimitiveRendering.Trails;
-using SpiritReforged.Common.Subclasses.Shotguns;
+﻿using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
-using SpiritReforged.Content.Forest.Ammo;
-using SpiritReforged.Content.Particles;
-using Terraria.Audio;
 using Terraria.DataStructures;
+using SpiritReforged.Common.Easing;
+using SpiritReforged.Common.PrimitiveRendering.Trails;
+using SpiritReforged.Common.Misc;
+using SpiritReforged.Common.PrimitiveRendering.Trail_Components;
+using SpiritReforged.Common.PrimitiveRendering;
+using Terraria.Audio;
+using SpiritReforged.Content.Particles;
 
 namespace SpiritReforged.Content.Marble.Items.Gryphon;
 
 // TODO: Obtainment
-public class Gryphon : ModItem
+// This equates to +150% spread, before any charging, works in favor of the weapon though.
+public class Gryphon() : ShotgunItem(new(spreadMultiplier: 1.5f))
 {
-	public override void SetDefaults()
+	public override bool CanUseItem(Player player) => player.ownedProjectileCounts[ModContent.ProjectileType<GryphonHoldout>()] <= 0;
+	public override void SafeSetDefaults()
 	{
-		Item.DefaultToShotgun(90, 10);
 		Item.damage = 19;
 		Item.knockBack = 8;
+		Item.width = 54;
+		Item.height = 26;
+		Item.useTime = Item.useAnimation = 90;
+		Item.useStyle = ItemUseStyleID.Shoot;
+		Item.noMelee = true;
 		Item.noUseGraphic = true;
 		Item.channel = true;
+
 		Item.value = Item.buyPrice(0, 1, 50, 0);
 		Item.rare = ItemRarityID.Green;
+		Item.autoReuse = true;
 	}
-
-	public override bool CanUseItem(Player player) => player.ownedProjectileCounts[ModContent.ProjectileType<GryphonHoldout>()] <= 0;
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
 		Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<GryphonHoldout>(), damage, knockback, player.whoAmI);
+
 		return false;
 	}
 }
 
-public class GryphonHoldout : ModProjectile, IDrawPixelated
+class GryphonHoldout : ModProjectile, IDrawPixelated
 {
 	public const int MAX_FLASH_TIMER = 20;
 	public const int MAX_POINTS = 5;
 
-	public static readonly SoundStyle StrongShot = new("SpiritReforged/Assets/SFX/Item/GryphonEmpoweredShot");
-
-	public override string Texture => ModContent.GetInstance<Gryphon>().Texture;
-
+	public static readonly Asset<Texture2D> BaseTexture = DrawHelpers.RequestLocal<Gryphon>("Gryphon", false);
+	public override string Texture => "SpiritReforged/Content/Marble/Items/Gryphon/Gryphon";
 	public bool Fired
 	{
 		get => Projectile.ai[0] == 1;
 		set => Projectile.ai[0] = value ? 1 : 0;
 	}
-
 	public int Timer
 	{
 		get => (int)Projectile.ai[1];
 		set => Projectile.ai[1] = value;
 	}
-
 	public int ChargeTime
 	{
 		get => (int)Projectile.ai[2];
 		set => Projectile.ai[2] = value;
 	}
-
 	public int _flashTimer;
 	public bool CanHold => Owner.HeldItem.ModItem is Gryphon && Owner.channel && !Owner.CCed && !Owner.noItems;
 	public float ChargeProgress => Timer / (float)ChargeTime;
@@ -140,6 +140,7 @@ public class GryphonHoldout : ModProjectile, IDrawPixelated
 			for (int i = 0; i < MAX_POINTS; i++)
 			{
 				float step = i / (float)MAX_POINTS;
+
 				cache2.Add(Vector2.Lerp(start, end, step));
 			}
 
@@ -168,7 +169,7 @@ public class GryphonHoldout : ModProjectile, IDrawPixelated
 
 		if (FullyCharged)
 		{
-			SoundEngine.PlaySound(StrongShot with { Volume = 0.66f }, Owner.Center);
+			SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/GryphonEmpoweredShot") with { Volume = 0.66f }, Owner.Center); //CACHE ME
 
 			ParticleRenderers.UnderProjectiles.Add(new TexturedPulseCircle(
 				muzzlePosition,
@@ -211,44 +212,57 @@ public class GryphonHoldout : ModProjectile, IDrawPixelated
 
 		SoundEngine.PlaySound(SoundID.Item36, Owner.Center);
 
-		Item item = Owner.HeldItem;
-		StatModifiers modifiers = new(
-			new StatModifier(FullyCharged ? 1.2f : 1f, 1f),
-			new StatModifier(MathHelper.Lerp(1.5f, 0.3f, ChargeProgress), 1));
-
-		Item ammoItem = Owner.ChooseAmmo(item);
-		if (ammoItem != null && ammoItem.ModItem is IShotgunAmmo ammo)
+		if (Owner.HeldItem.ModItem is Gryphon gryphon)
 		{
-			Vector2 shellPosition = ArmPosition + new Vector2(-16, -8 * Owner.direction).RotatedBy(Projectile.rotation);
-			ParticleRenderers.UnderProjectiles.Add(new ShotgunShellParticle(shellPosition, -Projectile.velocity.RotatedByRandom(0.4f) * Main.rand.NextFloat(2f, 6f) * ChargeProgress - Vector2.UnitY * Main.rand.NextFloat(3f), 1f, 120, ammo));
+			var shotgunStats = gryphon.shotgunStats;
 
-			for (int i = 0; i < 4; i++)
-				Dust.NewDustPerfect(shellPosition + Main.rand.NextVector2Circular(6f, 6f), DustID.Torch, -Projectile.velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(5f), 50, default, Main.rand.NextFloat(2f));
-
-			Vector2 position = ArmPosition;
-			Vector2 velocity = position.DirectionTo(Main.MouseWorld) * (FullyCharged ? 12.5f : 10f);
-			StatModifiers ammoModifiers = ammo.Modifiers;
-
-			for (int i = 0; i < ammoModifiers.GetShotCount(Owner, modifiers); i++)
+			if (FullyCharged)
 			{
-				Projectile newProjectile = ammo.OnShoot(item, Owner, new EntitySource_ItemUse_WithAmmo(Owner, item, ammoItem.type), position, velocity.RotatedByRandom(ammoModifiers.GetShotSpread(Owner, modifiers)), ammoItem.shoot, Projectile.damage, Projectile.knockBack, i);
-				if (FullyCharged)
-				{
-					newProjectile.usesLocalNPCImmunity = true;
-					newProjectile.localNPCHitCooldown = 20;
+				shotgunStats._shotMultiplier += 0.2f; // 20% more shots when fully charged
+				shotgunStats._speedMultiplier += 0.25f; // 25% more speed when fully charged
+			}
 
-					newProjectile.GetGlobalProjectile<GryphonGlobalProjectile>().active = true;
-				}
+			Item ammoItem = Owner.ChooseAmmo(gryphon.Item);
+
+			if (ammoItem != null && ammoItem.ModItem is ShotgunAmmoItem ammo)
+			{
+				Vector2 shellPosition = ArmPosition + new Vector2(-16, -8 * Owner.direction).RotatedBy(Projectile.rotation);
+
+				ParticleRenderers.UnderProjectiles.Add(new ShotgunShellParticle(shellPosition, -Projectile.velocity.RotatedByRandom(0.4f) * Main.rand.NextFloat(2f, 6f) * ChargeProgress - Vector2.UnitY * Main.rand.NextFloat(3f), 1f, 120, ammo));
+
+				for (int i = 0; i < 4; i++)
+					Dust.NewDustPerfect(shellPosition + Main.rand.NextVector2Circular(6f, 6f), DustID.Torch, -Projectile.velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(5f), 50, default, Main.rand.NextFloat(2f));
+
+				Vector2 position = ArmPosition;
+				Vector2 direction = Vector2.Zero;
+				if (Main.myPlayer == Owner.whoAmI)
+					direction = position.DirectionTo(Main.MouseWorld);
+
+				var shotgunPlayer = Owner.GetModPlayer<ShotgunPlayer>();
+
+				List<Projectile> spawnedProjectiles = ammo._behavior.Invoke(gryphon.Item, Owner, new Terraria.DataStructures.EntitySource_ItemUse_WithAmmo(Owner, gryphon.Item, ammoItem.type, "SpiritReforged: Gryphon Shoot"), position, direction,
+					shotgunPlayer.ModifyShotCount(ammo._shotCount, shotgunStats._additionalShots, shotgunStats._shotMultiplier),
+					shotgunPlayer.ModifySpread(MathHelper.Lerp(ammo._spreadAmount, ammo._spreadAmount * 0.2f, ChargeProgress), shotgunStats._additionalSpread, shotgunStats._spreadMultiplier),
+					shotgunPlayer.ModifySpeed(MathHelper.Lerp(ammo._speed, ammo._speed * 1.5f, ChargeProgress), shotgunStats._additionalSpeed, shotgunStats._speedMultiplier),	
+					Projectile.damage, Projectile.knockBack);
+
+				if (FullyCharged)
+					foreach (Projectile p in spawnedProjectiles)
+					{
+						p.usesLocalNPCImmunity = true;
+						p.localNPCHitCooldown = 20;
+
+						p.GetGlobalProjectile<GryphonGlobalProjectile>().active = true;
+					}
 			}
 		}
 	}
-
 	protected void FiredAI()
 	{
 		float progress = 1f - Projectile.timeLeft / 30f;
 
-		_armOffset = Vector2.Lerp(new(-16f, 0), Vector2.Zero, EaseFunction.EaseQuinticOut.Ease(progress));
-		_rotationOffset = MathHelper.Lerp(-0.5f, 0f, EaseFunction.EaseOutBack().Ease(progress));
+		_armOffset = Vector2.Lerp(new(-16f, 0), Vector2.Zero, EaseBuilder.EaseQuinticOut.Ease(progress));
+		_rotationOffset = MathHelper.Lerp(-0.5f, 0f, EaseBuilder.EaseOutBack().Ease(progress));
 		
 		UpdateHeldProjectile(false, false);
 	}
@@ -263,7 +277,8 @@ public class GryphonHoldout : ModProjectile, IDrawPixelated
 
 			if (Timer == ChargeTime)
 			{
-				SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/ClubReady") with { Pitch = 0.3f }, Owner.Center); //CACHE ME
+				SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/ClubReady") with { Pitch = 0.3f}, Owner.Center);
+
 				_flashTimer = MAX_FLASH_TIMER;
 			}
 		}		
@@ -305,33 +320,35 @@ public class GryphonHoldout : ModProjectile, IDrawPixelated
 
 	public override bool PreDraw(ref Color lightColor)
 	{
-		Texture2D tex = TextureAssets.Projectile[Type].Value;
-		Texture2D texWhite = TextureColorCache.ColorSolid(tex, Color.White);
-		Texture2D starTexture = AssetLoader.LoadedTextures["Star"].Value;
-		Texture2D bloomTexture = AssetLoader.LoadedTextures["Bloom"].Value;
+		var tex = BaseTexture.Value;
+		var texWhite = TextureColorCache.ColorSolid(tex, Color.White);
+		var starTexture = AssetLoader.LoadedTextures["Star"].Value;
+		var bloomTexture = AssetLoader.LoadedTextures["Bloom"].Value;
 
 		SpriteEffects spriteEffects = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+
 		Vector2 position = ArmPosition - Main.screenPosition;
 
 		float rotation = Projectile.rotation + (spriteEffects == SpriteEffects.FlipHorizontally ? MathHelper.Pi : 0f) * Projectile.spriteDirection;
+
 		float fadeIn = 1f;
 
 		if (Timer < 10f)
 			fadeIn = Timer / 10f;
 
-		Main.EntitySpriteDraw(tex, position, null, lightColor * fadeIn, rotation, tex.Size() / 2f, Projectile.scale, spriteEffects);
+		Main.spriteBatch.Draw(tex, position, null, lightColor * fadeIn, rotation, tex.Size() / 2f, Projectile.scale, spriteEffects, 0f);
 
 		if (_flashTimer > 0)
 		{
 			float progress = _flashTimer / (float)MAX_FLASH_TIMER;
-			Main.EntitySpriteDraw(texWhite, position, null, Color.White * progress, rotation, texWhite.Size() / 2f, Projectile.scale, spriteEffects);
+			Main.spriteBatch.Draw(texWhite, position, null, Color.White * progress, rotation, texWhite.Size() / 2f, Projectile.scale, spriteEffects, 0f);
 			
 			Vector2 starPosition = ArmPosition + new Vector2(16f, -8f * Owner.direction).RotatedBy(Projectile.rotation);
+			
+			Main.spriteBatch.Draw(bloomTexture, starPosition - Main.screenPosition, null, Color.Cyan.Additive() * progress * 0.33f, 0, bloomTexture.Size() / 2f, Projectile.scale * 0.15f, 0f, 0f);
 
-			Main.EntitySpriteDraw(bloomTexture, starPosition - Main.screenPosition, null, Color.Cyan.Additive() * progress * 0.33f, 0, bloomTexture.Size() / 2f, Projectile.scale * 0.15f, 0f);
-
-			Main.EntitySpriteDraw(starTexture, starPosition - Main.screenPosition, null, Color.Cyan.Additive() * progress, 0, starTexture.Size() / 2f, Projectile.scale * 0.1f, 0f);
-			Main.EntitySpriteDraw(starTexture, starPosition - Main.screenPosition, null, Color.White.Additive() * progress, 0, starTexture.Size() / 2f, Projectile.scale * 0.07f, 0f);
+			Main.spriteBatch.Draw(starTexture, starPosition - Main.screenPosition, null, Color.Cyan.Additive() * progress, 0, starTexture.Size() / 2f, Projectile.scale * 0.1f, 0f, 0f);
+			Main.spriteBatch.Draw(starTexture, starPosition - Main.screenPosition, null, Color.White.Additive() * progress, 0, starTexture.Size() / 2f, Projectile.scale * 0.07f, 0f, 0f);
 		}
 
 		return false;

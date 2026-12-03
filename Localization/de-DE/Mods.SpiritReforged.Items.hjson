@@ -15,7 +15,6 @@ CommonTooltips: {
 		Hold <left> to block incoming damage
 		Gains increased damage with defense
 		''' */
-	// Magazine: "{0} magazine capacity"
 }
 
 Kelp: {
@@ -4072,7 +4071,7 @@ TotalRecall: {
 
 LeatherSling: {
 	// DisplayName: Leather Sling
-	// Tooltip: Magazine weapons passively reload at a reduced rate
+	// Tooltip: ""
 }
 
 Lumberjack: {
@@ -4099,65 +4098,7 @@ Bandolier: {
 	// Tooltip: ""
 }
 
-Mac10: {
-	// DisplayName: Mac-10
-	// Tooltip: "'Stunningly inaccurate'"
-}
-
-Luger: {
-	// DisplayName: Luger
-	// Tooltip: ""
-}
-
-TwinMill: {
-	// DisplayName: Twin Mill
-	/* Tooltip:
-		'''
-		{0}% chance to save ammo
-		Fires two shots simultaneously
-		''' */
-}
-
-DuelingPistols: {
-	// DisplayName: Dueling Pistols
-	// Tooltip: "{0}% chance to save ammo"
-}
-
-MammothGun: {
-	// DisplayName: Mammoth Gun
-	// Tooltip: ""
-}
-
-HoloSight: {
-	// DisplayName: Holo-Sight
-	/* Tooltip:
-		'''
-		Increases gun accuracy and velocity
-		Increases ranged crit chance by 4%
-		''' */
-}
-
 SpectralShot: {
 	// DisplayName: Spectral Shot
-	// Tooltip: ""
-}
-
-SlagSlug: {
-	// DisplayName: Slag Slug
-	// Tooltip: ""
-}
-
-RubberBullet: {
-	// DisplayName: Rubber Bullet
-	// Tooltip: ""
-}
-
-Flechette: {
-	// DisplayName: Flechette
-	// Tooltip: Breaks into multiple flechettes
-}
-
-Sabot: {
-	// DisplayName: Sabot
 	// Tooltip: ""
 }

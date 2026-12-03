@@ -86,7 +86,7 @@ public class CompositeRenderer : ModSystem
 		{
 			SpriteBatch spriteBatch = Main.spriteBatch;
 
-			//spriteBatch.End(); //Restart the spritebatch for every layer
+			//spriteBatch.End();
 			//spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.Transform);
 
 			int index = Array.FindIndex(ParticleRenderers.Renderers, x => x == renderer);

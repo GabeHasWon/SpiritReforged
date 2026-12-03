@@ -1,39 +1,56 @@
 ﻿using SpiritReforged.Common.ProjectileCommon;
 using SpiritReforged.Common.Subclasses.Shotguns;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using Terraria.DataStructures;
 
 namespace SpiritReforged.Content.Forest.Ammo;
-
-public class Buckshot : ModItem, IShotgunAmmo
+public class Buckshot : ShotgunAmmoItem
 {
-	public StatModifiers Modifiers => new(4, 0.3f);
-
-	public override void SetDefaults()
+	static List<Projectile> Behavior(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 direction, int shotCount, float spreadAmount, float speed, int damage, float knockback)
 	{
-		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
-		Item.ammo = ModContent.ItemType<Shot>();
-		Item.maxStack = Item.CommonMaxStack;
-		Item.consumable = true;
-		Item.shootSpeed = 8;
+		var spawnedProjectiles = new List<Projectile>();
+
+		for (int i = 0; i < shotCount; i++)
+		{
+			Vector2 spreadDir = direction;
+
+			if (spreadAmount > 0f && i != 0) // no spread on first shot
+				spreadDir = direction.RotatedByRandom(spreadAmount);
+
+			PreNewProjectile.New(source, position, spreadDir * speed * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<ShotProjectile>(), damage, knockback, player.whoAmI, preSpawnAction: (projectile) =>
+			{
+				projectile.scale += 0.2f + Main.rand.NextFloat(0.5f);
+				(projectile.ModProjectile as ShotProjectile).BaseColor = new(255, 130, 0); // tint bullets slightly more red
+				spawnedProjectiles.Add(projectile);
+			});
+
+			for (int x = 0; x < 2; x++)
+				Dust.NewDustPerfect(position, DustID.Torch, direction.RotatedByRandom(spreadAmount * 1.25f) * Main.rand.NextFloat(speed, speed * 3f), 0, default, Main.rand.NextFloat(1.5f)).noGravity = true;
+
+			Dust.NewDustPerfect(position + direction * speed, DustID.Smoke, direction.RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
+		}
+
+		return spawnedProjectiles;
+	}
+
+	public Buckshot() : base(Behavior, 4, .3f, 18f) { }
+
+	public override void SafeSetDefaults()
+	{
 		Item.damage = 9;
 		Item.knockBack = 6f;
 	}
 
-	public Projectile OnShoot(Item item, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int type, int damage, float knockback, int index)
+	public override void AddRecipes()
 	{
-		if (index == 0)
-			velocity = position.DirectionTo(Main.MouseWorld) * velocity.Length(); //Remove all spread from the first shot
-
-		for (int x = 0; x < 2; x++)
-			Dust.NewDustPerfect(position, DustID.Torch, velocity.RotatedByRandom(Modifiers.GetShotSpread(player) * 1.25f) * Main.rand.NextFloat(1f, 3f), 0, default, Main.rand.NextFloat(1.5f)).noGravity = true;
-
-		Dust.NewDustPerfect(position + velocity, DustID.Smoke, Vector2.Normalize(velocity).RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
-		return PreNewProjectile.New(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<ShotProjectile>(), damage, knockback, player.whoAmI, preSpawnAction: (projectile) =>
-		{
-			projectile.scale += 0.2f + Main.rand.NextFloat(0.5f);
-			(projectile.ModProjectile as ShotProjectile).BaseColor = new(255, 130, 0); // tint bullets slightly more red
-		});
+		CreateRecipe(50).
+			AddIngredient<Shot>(50).
+			AddRecipeGroup(RecipeGroupID.IronBar, 2).
+			AddTile(TileID.Anvils).
+			Register();
 	}
-
-	public override void AddRecipes() => CreateRecipe(50).AddIngredient<Shot>(50).AddRecipeGroup(RecipeGroupID.IronBar, 2).AddTile(TileID.Anvils).Register();
 }

@@ -2,6 +2,7 @@
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.NPCCommon;
 using SpiritReforged.Common.PrimitiveRendering.Trails;
+using SpiritReforged.Common.Subclasses.Greatshields;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Forest.Ammo;
@@ -12,41 +13,46 @@ using Terraria.DataStructures;
 using Terraria.Graphics.Renderers;
 
 namespace SpiritReforged.Content.Evil.Items.Ammo;
-
-public class Slug : ModItem, IShotgunAmmo
+public class Slug : ShotgunAmmoItem
 {
-	public StatModifiers Modifiers => new(1, 0.05f);
-
 	public override void SetStaticDefaults() => NPCShopHelper.AddEntry(NPCShopHelper.ConditionalEntry.FromNPC(NPCID.ArmsDealer, new NPCShop.Entry(Type, Condition.DownedBrainOfCthulhu)));
 
-	public override void SetDefaults()
+	static List<Projectile> Behavior(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 direction, int shotCount, float spreadAmount, float speed, int damage, float knockback)
 	{
-		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
-		Item.ammo = ModContent.ItemType<Shot>();
-		Item.maxStack = Item.CommonMaxStack;
-		Item.consumable = true;
-		Item.damage = 57;
-		Item.shootSpeed = 5;
-		Item.value = Item.buyPrice(copper: 50);
-	}
+		float damageIncrease = 1f;
 
-	public Projectile OnShoot(Item item, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int type, int damage, float knockback, int index)
-	{
-		damage = (int)(damage * (1f + (Modifiers.GetShotCount(player) - 1) * 0.1f)); //Provide a 10% damage increase for every shot after the first
-		float spread = Modifiers.GetShotSpread(player);
+		// 10% damage increase per shot count after 1
+		// Only happens with accessories and such
+		for (int i = 1; i < shotCount; i++)
+			damageIncrease += 0.1f;
 
 		for (int i = 0; i < 5; i++)
 		{
 			for (int x = 0; x < 2; x++)
-				Dust.NewDustPerfect(position, DustID.Torch, velocity.RotatedByRandom(spread) * Main.rand.NextFloat(1, 2), 0, default, Main.rand.NextFloat(3.5f)).noGravity = true;
+				Dust.NewDustPerfect(position, DustID.Torch, direction.RotatedByRandom(spreadAmount) * Main.rand.NextFloat(speed, speed * 2f), 0, default, Main.rand.NextFloat(3.5f)).noGravity = true;
 
-			Dust.NewDustPerfect(position + velocity, DustID.Smoke, Vector2.Normalize(velocity).RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
+			Dust.NewDustPerfect(position + direction * speed, DustID.Smoke, direction.RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
 		}
 
-		return Projectile.NewProjectileDirect(source, position, velocity.RotatedByRandom(spread) * Main.rand.NextFloat(1.25f, 1.5f), ModContent.ProjectileType<SlugProjectile>(), damage, knockback, player.whoAmI);
+		return [Projectile.NewProjectileDirect(source, position, direction.RotatedByRandom(spreadAmount) * speed * Main.rand.NextFloat(1.25f, 1.5f), ModContent.ProjectileType<SlugProjectile>(), damage, knockback, player.whoAmI)];
 	}
 
-	public override void AddRecipes() => CreateRecipe(75).AddIngredient<Shot>(150).AddIngredient(ItemID.TissueSample, 3).AddTile(TileID.Anvils).Register();
+	public Slug() : base(Behavior, 1, .05f, 15f) { }
+
+	public override void SafeSetDefaults()
+	{
+		Item.damage = 57;
+		Item.value = Item.buyPrice(copper: 50);
+	}
+
+	public override void AddRecipes()
+	{
+		CreateRecipe(75).
+			AddIngredient<Shot>(150).
+			AddIngredient(ItemID.TissueSample, 3).
+			AddTile(TileID.Anvils).
+			Register();
+	}
 }
 
 /// <summary>
@@ -151,6 +157,7 @@ public class SlugProjectile : ModProjectile
 	/// </summary>
 	protected virtual void NoGravityUpdate()
 	{
+
 		if (Main.rand.NextBool(4))
 			Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(25, 25), DustID.Torch, -Projectile.velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(), 0, default, Main.rand.NextFloat(3f)).noGravity = true;
 	}
@@ -160,11 +167,12 @@ public class SlugProjectile : ModProjectile
 		if (Projectile.timeLeft > MAX_TIMELEFT - 15)
 			return false;
 
-		BaseDraw(ref lightColor);
+		BaseDraw();
+
 		return false;
 	}
 
-	protected void BaseDraw(ref Color lightColor)
+	protected void BaseDraw()
 	{
 		var tex = BaseTexture.Value;
 		var texWhite = TextureColorCache.ColorSolid(tex, Color.White);
@@ -202,6 +210,7 @@ public class SlugProjectile : ModProjectile
 				Vector2 drawPosition = Projectile.oldPos[i] - Projectile.velocity * 1.5f - Projectile.velocity * (i / 2) + Projectile.Size / 2 - Main.screenPosition;
 
 				Main.spriteBatch.Draw(starAura, drawPosition, null, Color.Lerp(Color.DarkOrange, Color.Goldenrod, 1 - interpolant).Additive() * (1 - interpolant) * fade * fadeOut * 0.5f, Projectile.rotation, starAura.Size() / 2f, Projectile.scale * MathHelper.Lerp(1, 0.8f, interpolant) * MathHelper.Lerp(MAX_SCALE, MIN_SCALE, interpolant) * 0.38f, 0f, 0f);
+
 				Main.spriteBatch.Draw(texWhite, drawPosition, null, Color.Lerp(Color.Orange, Color.Yellow, 1 - interpolant).Additive() * (1 - interpolant) * fade * fadeOut, Projectile.rotation, texWhite.Size() / 2f, Projectile.scale * MathHelper.Lerp(1, 0.8f, interpolant) * MathHelper.Lerp(MAX_SCALE, MIN_SCALE, interpolant), 0f, 0f);
 			}
 
@@ -212,7 +221,7 @@ public class SlugProjectile : ModProjectile
 
 		if (Projectile.timeLeft > otherFadeTime)
 		{
-			float fade = EaseFunction.EaseCircularInOut.Ease((Projectile.timeLeft - otherFadeTime) / (float)TIME_TILL_FIRE_FADEOUT);
+			float fade = EaseBuilder.EaseCircularInOut.Ease((Projectile.timeLeft - otherFadeTime) / (float)TIME_TILL_FIRE_FADEOUT);
 
 			for (int i = 0; i < Projectile.oldPos.Length; i++)
 			{
@@ -221,6 +230,7 @@ public class SlugProjectile : ModProjectile
 				Vector2 drawPosition = Projectile.oldPos[i] - Projectile.velocity * i + Projectile.Size / 2 - Main.screenPosition;
 
 				Main.spriteBatch.Draw(glowLine, drawPosition, null, Color.Orange.Additive() * (1 - interpolant) * fade * fadeOut, Projectile.rotation, glowLine.Size() / 2f, Projectile.scale * MathHelper.Lerp(0.8f, 0.5f, interpolant), 0f, 0f);
+
 				Main.spriteBatch.Draw(texWhite, drawPosition, null, Color.Lerp(Color.Orange, Color.Yellow, 1 - interpolant).Additive() * (1 - interpolant) * fade * fadeOut, Projectile.rotation, texWhite.Size() / 2f, Projectile.scale * MathHelper.Lerp(1.3f, 0.5f, interpolant), 0f, 0f);
 			}
 		}
@@ -236,7 +246,7 @@ public class SlugProjectile : ModProjectile
 
 		if (Projectile.timeLeft > fadeTime)
 		{
-			float fade = EaseFunction.EaseCircularOut.Ease((Projectile.timeLeft - fadeTime) / (float)TIME_TILL_GRAVITY);
+			float fade = EaseBuilder.EaseCircularOut.Ease((Projectile.timeLeft - fadeTime) / (float)TIME_TILL_GRAVITY);
 
 			for (int i = 0; i < Projectile.oldPos.Length; i++)
 			{
@@ -249,6 +259,7 @@ public class SlugProjectile : ModProjectile
 
 			Main.spriteBatch.Draw(texWhite, Projectile.Center - Main.screenPosition, null, Color.White * fade * fadeOut, Projectile.rotation, texWhite.Size() / 2f, Projectile.scale, 0f, 0f);
 		}
+
 	}
 
 	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)

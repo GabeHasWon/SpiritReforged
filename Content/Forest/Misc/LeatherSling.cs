@@ -13,11 +13,18 @@ public class LeatherSling : ModItem
 
 	public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player)
 	{
-		if (equippedItem.ModItem is Bandolier && incomingItem.ModItem is LeatherSling || equippedItem.ModItem is LeatherSling && incomingItem.ModItem is not null and Bandolier)
+		if (equippedItem.ModItem is not null and Bandolier && incomingItem.ModItem is not null and LeatherSling || equippedItem.ModItem is not null and LeatherSling && incomingItem.ModItem is not null and Bandolier)
 			return false;
 
 		return true;
 	}
 
-	public override void UpdateEquip(Player player) => player.GetModPlayer<MagazinePlayer>().inventoryReloadMultiplier = 3f;
+	public override void UpdateEquip(Player player)
+	{
+		var modPlayer = player.GetModPlayer<MagazinePlayer>();
+
+		modPlayer.inventoryReload = true;
+		modPlayer.inventoryReloadTimerMax = 3;
+	}
 }
+

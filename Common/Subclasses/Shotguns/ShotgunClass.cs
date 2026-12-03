@@ -1,4 +1,4 @@
-﻿namespace SpiritReforged.Common.Subclasses.Shotguns;
+﻿namespace SpiritReforged.Common.Subclasses.Greatshields;
 
 internal class ShotgunClass : SubclassClass
 {

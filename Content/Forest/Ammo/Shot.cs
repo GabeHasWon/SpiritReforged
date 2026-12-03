@@ -1,5 +1,6 @@
 ﻿using SpiritReforged.Common.Subclasses.Shotguns;
 using Terraria.DataStructures;
+using SpiritReforged.Common.Subclasses.Greatshields;
 using Terraria.Audio;
 using SpiritReforged.Content.Particles;
 using SpiritReforged.Common.Misc;
@@ -7,34 +8,39 @@ using SpiritReforged.Common.NPCCommon;
 using SpiritReforged.Common.Visuals;
 
 namespace SpiritReforged.Content.Forest.Ammo;
-
-public class Shot : ModItem, IShotgunAmmo
+public class Shot : ShotgunAmmoItem
 {
-	public StatModifiers Modifiers => new(6, 0.4f);
-
 	public override void SetStaticDefaults() => NPCShopHelper.AddEntry(NPCShopHelper.ConditionalEntry.FromNPC(NPCID.ArmsDealer, new NPCShop.Entry(Type)));
 
-	public override void SetDefaults()
+	static List<Projectile> Behavior(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 direction, int shotCount, float spreadAmount, float speed, int damage, float knockback)
 	{
-		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
-		Item.ammo = ModContent.ItemType<Shot>();
-		Item.maxStack = Item.CommonMaxStack;
-		Item.consumable = true;
-		Item.shootSpeed = 2.5f;
-		Item.damage = 5;
-		Item.value = Item.buyPrice(copper: 15);
+		var spawnedProjectiles = new List<Projectile>();
+
+		for (int i = 0; i < shotCount; i++)
+		{
+			Vector2 spreadDir = direction;
+
+			if (spreadAmount > 0f && i != 0) // no spread on first shot
+				spreadDir = direction.RotatedByRandom(spreadAmount);
+
+			var p = Projectile.NewProjectileDirect(source, position, spreadDir * speed * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<ShotProjectile>(), damage, knockback, player.whoAmI);
+			spawnedProjectiles.Add(p);
+
+			for (int x = 0; x < 3; x++)
+				Dust.NewDustPerfect(position, DustID.Torch, direction.RotatedByRandom(spreadAmount * 1.25f) * Main.rand.NextFloat(speed, speed * 3f), 0, default, Main.rand.NextFloat(1.5f)).noGravity = true;
+
+			Dust.NewDustPerfect(position + direction * speed, DustID.Smoke, direction.RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
+		}
+
+		return spawnedProjectiles;
 	}
 
-	public Projectile OnShoot(Item item, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int type, int damage, float knockback, int index)
-	{
-		if (index == 0)
-			velocity = position.DirectionTo(Main.MouseWorld) * velocity.Length(); //Remove all spread from the first shot
+	public Shot() : base(Behavior, 6, .4f, 12.5f) { }
 
-		for (int x = 0; x < 3; x++)
-			Dust.NewDustPerfect(position, DustID.Torch, velocity.RotatedByRandom(Modifiers.GetShotSpread(player) * 1.25f) * Main.rand.NextFloat(1f, 3f), 0, default, Main.rand.NextFloat(1.5f)).noGravity = true;
-		
-		Dust.NewDustPerfect(position + velocity, DustID.Smoke, Vector2.Normalize(velocity).RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
-		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<ShotProjectile>(), damage, knockback, player.whoAmI);
+	public override void SafeSetDefaults()
+	{
+		Item.damage = 5;
+		Item.value = Item.buyPrice(copper: 15);
 	}
 }
 

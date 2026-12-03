@@ -1,5 +1,6 @@
 ﻿using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
+using SpiritReforged.Common.Subclasses.Greatshields;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Forest.Ammo;
@@ -9,52 +10,61 @@ using Terraria.DataStructures;
 
 namespace SpiritReforged.Content.SaltFlats.Items.Ammo;
 
-public class SaltShot : ModItem, IShotgunAmmo
+public class SaltShot : ShotgunAmmoItem
 {
-	public StatModifiers Modifiers => new(4, 0.55f);
-
-	public override void SetDefaults()
+	static List<Projectile> Behavior(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 direction, int shotCount, float spreadAmount, float speed, int damage, float knockback)
 	{
-		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
-		Item.ammo = ModContent.ItemType<Shot>();
-		Item.maxStack = Item.CommonMaxStack;
-		Item.consumable = true;
-		Item.shootSpeed = 8.5f;
+		var spawnedProjectiles = new List<Projectile>();
+
+		for (int i = 0; i < shotCount; i++)
+		{
+			Vector2 spreadDir = direction;
+
+			if (spreadAmount > 0f && i != 0) // no spread on first shot
+				spreadDir = direction.RotatedByRandom(spreadAmount);
+
+			var p = Projectile.NewProjectileDirect(source, position, spreadDir * speed * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<SaltShotProjectile>(), damage, knockback, player.whoAmI);
+
+			spawnedProjectiles.Add(p);
+
+			for (int x = 0; x < 2; x++)
+			{
+				ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(position, direction.RotatedByRandom(0.2f) * Main.rand.NextFloat(speed * 0.5f), Color.LightPink * 0.2f, Main.rand.NextFloat(0.01f, 0.04f), EaseFunction.EaseCubicOut, 60)
+				{
+					Pixellate = true,
+					PixelDivisor = 2,
+				});
+
+				ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(position, direction.RotatedByRandom(0.25f) * Main.rand.NextFloat(speed * 0.65f), Color.WhiteSmoke * 0.1f, Main.rand.NextFloat(0.02f, 0.06f), EaseFunction.EaseCubicOut, 85)
+				{
+					Pixellate = true,
+					PixelDivisor = 3,
+				});
+
+				Dust.NewDustPerfect(position, DustID.WhiteTorch, direction.RotatedByRandom(spreadAmount * 1.25f) * Main.rand.NextFloat(speed, speed * 2f), 0, default, Main.rand.NextFloat(2f)).noGravity = true;
+			}
+		}
+
+		return spawnedProjectiles;
+	}
+
+	public SaltShot() : base(Behavior, 4, .55f, 18.5f) { }
+
+	public override void SafeSetDefaults()
+	{
 		Item.rare = ItemRarityID.Blue;
 		Item.damage = 6;
 		Item.knockBack = 1f;
 	}
 
-	public Projectile OnShoot(Item item, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int type, int damage, float knockback, int index)
+	public override void AddRecipes()
 	{
-		if (index == 0)
-			velocity = position.DirectionTo(Main.MouseWorld) * velocity.Length(); //Remove all spread from the first shot
-
-		for (int x = 0; x < 2; x++)
-		{
-			ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(position, velocity.RotatedByRandom(0.2f) * Main.rand.NextFloat(0.5f), Color.LightPink * 0.2f, Main.rand.NextFloat(0.01f, 0.04f), EaseFunction.EaseCubicOut, 60)
-			{
-				Pixellate = true,
-				PixelDivisor = 2,
-			});
-
-			ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(position, velocity.RotatedByRandom(0.25f) * Main.rand.NextFloat(0.65f), Color.WhiteSmoke * 0.1f, Main.rand.NextFloat(0.02f, 0.06f), EaseFunction.EaseCubicOut, 85)
-			{
-				Pixellate = true,
-				PixelDivisor = 3,
-			});
-
-			Dust.NewDustPerfect(position, DustID.WhiteTorch, velocity.RotatedByRandom(Modifiers.GetShotSpread(player) * 1.25f) * Main.rand.NextFloat(1f, 2f), 0, default, Main.rand.NextFloat(2f)).noGravity = true;
-		}
-
-		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<SaltShotProjectile>(), damage, knockback, player.whoAmI);
+		CreateRecipe(50).
+			AddIngredient<Shot>(50).
+			AddRecipeGroup("Salt", 5).
+			AddTile(TileID.Anvils).
+			Register();
 	}
-
-	public override void AddRecipes() => CreateRecipe(50)
-		.AddIngredient<Shot>(50)
-		.AddRecipeGroup("Salt", 5)
-		.AddTile(TileID.Anvils)
-		.Register();
 }
 
 public class SaltShotProjectile : ModProjectile
