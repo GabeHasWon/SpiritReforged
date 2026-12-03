@@ -48,7 +48,7 @@ public class Survivalist : ReloadableItem
 
 	public override void OnReload(Item item, Player player, IReloadable.ReloadContext context)
 	{
-		if (context == IReloadable.ReloadContext.Ended && ++ReloadInfo.capacity < Magazine.FullCapacity) //Reload one shot at a time
+		if (context == IReloadable.ReloadContext.Ended && ++ReloadInfo.capacity < Magazine.GetFullCapacity(player)) //Reload one shot at a time
 		{
 			ReloadInfo.StartReload(player, item);
 
