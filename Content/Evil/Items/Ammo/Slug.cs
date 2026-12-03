@@ -167,12 +167,12 @@ public class SlugProjectile : ModProjectile
 		if (Projectile.timeLeft > MAX_TIMELEFT - 15)
 			return false;
 
-		BaseDraw();
+		BaseDraw(ref lightColor);
 
 		return false;
 	}
 
-	protected void BaseDraw()
+	protected void BaseDraw(ref Color lightColor)
 	{
 		var tex = BaseTexture.Value;
 		var texWhite = TextureColorCache.ColorSolid(tex, Color.White);
