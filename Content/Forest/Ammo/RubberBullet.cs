@@ -50,7 +50,7 @@ public class RubberBullet : ModItem
 		{
 			if (!Main.dedServ)
 			{
-				_trail ??= new VertexTrail(new LightColorTrail(Color.LightCyan * 0.5f, Color.Transparent), new NoCap(), new ProjectileOffsetTrailPosition(Projectile, new Vector2(0, -8)), new DefaultShader(), 6, 70, -1);
+				_trail ??= new VertexTrail(new LightColorTrail(Color.LightCyan * 0.3f, Color.Transparent), new NoCap(), new ProjectileOffsetTrailPosition(Projectile, new Vector2(0, -8)), new DefaultShader(), 6, 70, -1);
 				_trail.Update();
 			}
 		}
@@ -110,7 +110,7 @@ public class RubberBullet : ModItem
 
 					IDrawPixelated.PixelateDrawPosition(ref position);
 
-					Main.EntitySpriteDraw(TextureColorCache.ColorSolid(texture, Color.White), position, null, lightColor.MultiplyRGB(color).Additive(), Projectile.rotation, texture.Size() / 2, scale, SpriteEffects.None);
+					Main.EntitySpriteDraw(TextureColorCache.ColorSolid(texture, Color.White), position, null, lightColor.MultiplyRGB(color).Additive() * 0.6f, Projectile.rotation, texture.Size() / 2, scale, SpriteEffects.None);
 				}
 			}
 

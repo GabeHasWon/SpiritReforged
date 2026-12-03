@@ -3,6 +3,7 @@ using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.PrimitiveRendering;
 using SpiritReforged.Common.PrimitiveRendering.Trail_Components;
 using SpiritReforged.Common.PrimitiveRendering.Trails;
+using SpiritReforged.Common.ProjectileCommon;
 using SpiritReforged.Common.Visuals;
 using Terraria.DataStructures;
 
@@ -41,13 +42,13 @@ public class Flechette : ModItem
 			Projectile.ArmorPenetration = 5;
 			Projectile.DamageType = DamageClass.Ranged;
 			Projectile.extraUpdates = 1;
-			Projectile.timeLeft = 60;
+			Projectile.timeLeft = 30;
 			Projectile.Size = new(4);
 		}
 
 		public override void AI()
 		{
-			const int fadeout_time = 20;
+			const int fadeout_time = 10;
 
 			if (Projectile.timeLeft <= fadeout_time)
 			{
@@ -55,17 +56,7 @@ public class Flechette : ModItem
 				_trail?.Dissolve();
 			}
 
-			if (Projectile.timeLeft <= 35)
-			{
-				Projectile.velocity.Y += 1f;
-				Projectile.velocity.X *= 0.99f;
-
-				Projectile.rotation += Projectile.velocity.X / 20f;
-			}
-			else
-			{
-				Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
-			}
+			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 		}
 
 		public override void PostAI()
@@ -79,7 +70,7 @@ public class Flechette : ModItem
 
 		public override bool OnTileCollide(Vector2 oldVelocity)
 		{
-			Projectile.velocity.X *= 0.7f;
+			Projectile.Bounce(oldVelocity, 0.1f);
 			_trail?.Dissolve();
 
 			return false;
