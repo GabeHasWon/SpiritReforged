@@ -8,7 +8,7 @@ namespace SpiritReforged.Content.Ocean.Items;
 
 public class Broadside : ReloadableItem
 {
-	public class CannonnballPickup : ModItem
+	public class CannonballPickup : ModItem
 	{
 		public override string Texture => ModContent.GetInstance<BlackCannonball>().Texture;
 
@@ -43,7 +43,7 @@ public class Broadside : ReloadableItem
 		public override void OnKill(int timeLeft)
 		{
 			if (Main.netMode != NetmodeID.MultiplayerClient)
-				Item.NewItem(Projectile.GetSource_Death(), Projectile.Center, ModContent.ItemType<CannonnballPickup>());
+				Item.NewItem(Projectile.GetSource_Death(), Projectile.Center, ModContent.ItemType<CannonballPickup>());
 		}
 
 		public override bool PreDraw(ref Color lightColor)

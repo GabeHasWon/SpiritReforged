@@ -4185,7 +4185,7 @@ Broadside: {
 	// Tooltip: ""
 }
 
-CannonnballPickup: {
-	// DisplayName: Cannonnball Pickup
+CannonballPickup: {
+	// DisplayName: Cannonball
 	// Tooltip: ""
 }
