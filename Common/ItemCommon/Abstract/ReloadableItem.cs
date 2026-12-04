@@ -104,8 +104,8 @@ public abstract class ReloadableItem : ModItem, IReloadable
 		public readonly void OnConsumeAmmo()
 		{
 			float scale = 1f / Main.GameViewMatrix.Zoom.X;
-			Vector2 position = Main.MouseWorld + new Vector2(32 * scale, 0);
-			ParticleRenderers.OverItems.Add(new InterfaceAmmo(position, -Vector2.UnitY.RotatedByRandom(0.75f) * Main.rand.NextFloat(4f, 7f), Style, 45));
+			Vector2 position = Main.MouseScreen + new Vector2(32 * scale, 0);
+			ParticleRenderers.OverHealthBars.Add(new InterfaceAmmo(position, -Vector2.UnitY.RotatedByRandom(0.75f) * Main.rand.NextFloat(4f, 7f), Style, 45));
 		}
 	}
 
