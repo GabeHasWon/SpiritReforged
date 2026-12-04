@@ -73,6 +73,16 @@ public class ReloadableGlobalItem : GlobalItem
 
 	public override bool AppliesToEntity(Item entity, bool lateInstantiation) => MagazineByType.ContainsKey(entity.type);
 
+	public override GlobalItem Clone(Item from, Item to)
+	{
+		var clone = (ReloadableGlobalItem)base.Clone(from, to);
+		clone.capacity = capacity;
+		clone.reloadTime = reloadTime;
+		clone._hiddenReloadTime = _hiddenReloadTime;
+
+		return clone;
+	}
+
 	public override void SetStaticDefaults() //Register all interface types during content loading
 	{
 		foreach (ModItem modItem in ModContent.GetContent<ModItem>())
