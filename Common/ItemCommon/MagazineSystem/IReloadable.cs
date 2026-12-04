@@ -275,13 +275,44 @@ public class ReloadableGlobalItem : GlobalItem
 
 	public override void UpdateInventory(Item item, Player player)
 	{
-		MagazinePlayer mPlayer = player.GetModPlayer<MagazinePlayer>();
-		if (!player.ItemAnimationActive && reloadTime == 0 && mPlayer.ReloadingInInventory && item.ModItem is IReloadable iReloadable && capacity < iReloadable.Magazine.FullCapacity)
+		if (!HasMagazine(item.type, out IReloadable iReloadable))
+			return;
+
+		if (_ammoIconFlashTimer > 0)
+			_ammoIconFlashTimer--;
+
+		if (_reloadCancelCooldown > 0)
+			_reloadCancelCooldown--;
+
+		int fullCap = iReloadable.Magazine.GetFullCapacity(player);
+		bool isHeld = player.HeldItem == item;
+
+		if (isHeld && !player.ItemAnimationActive && reloadTime <= 0 && capacity < fullCap && iReloadable.Magazine.IdleReloadDelay > 0)
 		{
-			if (_hiddenReloadTime == 0)
-				_hiddenReloadTime = (int)(iReloadable.Magazine.ReloadDuration * mPlayer.inventoryReloadMultiplier);
-			else if (_hiddenReloadTime-- == 1)
-				capacity = iReloadable.Magazine.FullCapacity;
+			if (++_reloadIdleTimer >= iReloadable.Magazine.IdleReloadDelay)
+			{
+				_reloadIdleTimer = 0;
+				StartReload(player, item);
+			}
+		}
+		else if (capacity >= fullCap || player.ItemAnimationActive)
+			_reloadIdleTimer = 0;
+
+		MagazinePlayer mPlayer = player.GetModPlayer<MagazinePlayer>();
+		if (!isHeld && mPlayer.ReloadingInInventory && capacity < fullCap)
+		{
+			if (_hiddenReloadTime <= 0)
+				_hiddenReloadTime = Math.Max(1, (int)(iReloadable.Magazine.GetReloadDuration(player) * mPlayer.inventoryReloadMultiplier));
+			else if (--_hiddenReloadTime <= 0)
+			{
+				capacity = fullCap;
+				reloadTime = 0;
+				_maxReloadTime = 0;
+				_oldAmmoUsed = 0;
+				_startedReloadEvent = false;
+				_ammoIconFlashTimer = 20;
+				item.holdStyle = _oldHoldStyle;
+			}
 		}
 		else
 			_hiddenReloadTime = 0;
