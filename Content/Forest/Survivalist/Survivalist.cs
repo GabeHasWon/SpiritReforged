@@ -26,7 +26,7 @@ public class Survivalist : ReloadableItem
 	private bool _spawnedEffects = false;
 	private int _cooldown;
 
-	public override IReloadable.MagazineInfo Magazine => new(5, 150, false);
+	public override IReloadable.MagazineInfo Magazine => new(5, 150, false, IReloadable.ReloadType.OneAtATime);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Shell);
 
