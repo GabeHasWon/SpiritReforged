@@ -19,14 +19,15 @@ public class Survivalist : ReloadableItem
 	public static readonly SoundStyle Pump = new("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunPump");
 	public static readonly SoundStyle BreakOpen = new("SpiritReforged/Assets/SFX/Item/ShotgunOpen");
 	public static readonly SoundStyle Eject = new("SpiritReforged/Assets/SFX/Item/Eject");
+	public static readonly SoundStyle ShellLoadSound = new("SpiritReforged/Assets/SFX/UI/Magazine/ShellLoad");
 
 	public IShotgunAmmo lastUsedAmmo;
 
 	private bool[] _reloadEffects;
-	private bool _spawnedEffects = false;
+	private bool _spawnedUseEffects = false;
 	private int _cooldown;
 
-	public override IReloadable.MagazineInfo Magazine => new(5, 150, false, IReloadable.ReloadType.OneAtATime);
+	public override IReloadable.MagazineInfo Magazine => new(5, 150, false);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Shell);
 
@@ -48,19 +49,33 @@ public class Survivalist : ReloadableItem
 
 	public override void OnReload(Item item, Player player, IReloadable.ReloadContext context)
 	{
-		if (context == IReloadable.ReloadContext.Ended && ++ReloadInfo.capacity < Magazine.GetFullCapacity(player)) //Reload one shot at a time
-		{
-			ReloadInfo.StartReload(player, item);
+		const int start_time = 30; //The number of ticks it takes before ammo will start being restored
+		const int end_time = 30; //The number of ticks at the end of the reload duration that will not restore ammo
 
+		float capacity = Magazine.GetFullCapacity(player);
+		int duration = Magazine.GetReloadDuration(player);
+		int reloadTime = duration - ReloadInfo.reloadTime;
+
+		if (reloadTime > start_time && reloadTime < duration - end_time) //Reload one shot at a time
+		{
+			if ((reloadTime - start_time) % ((duration - end_time - start_time) / (capacity + 1)) == 0)
+			{
+				float pitch = MathHelper.Lerp(-0.25f, 0.25f, ++ReloadInfo.capacity / (float)capacity);
+				SoundEngine.PlaySound(ShellLoadSound with { Volume = 1.5f, Pitch = pitch }, player.Center);
+			}
+		}
+
+		if (context == IReloadable.ReloadContext.Ended) //Reset effects
+		{
 			_reloadEffects = new bool[5];
-			_spawnedEffects = false;
+			_spawnedUseEffects = false;
 		}
 	}
 
 	public override bool? UseItem(Player player)
 	{
 		_reloadEffects = new bool[5];
-		_spawnedEffects = false;
+		_spawnedUseEffects = false;
 
 		return null;
 	}
@@ -75,8 +90,8 @@ public class Survivalist : ReloadableItem
 			Vector2 underbarrelPosition = position + new Vector2(46, 2 * player.direction).RotatedBy(velocity.ToRotation());
 			for (int i = 0; i < 8; i++)
 			{
-				Dust.NewDustPerfect(underbarrelPosition, DustID.Torch, velocity.RotatedByRandom(0.2f) * Main.rand.NextFloat(6f), 0, default, Main.rand.NextFloat(1f, 4f)).noGravity = true;
-				ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(underbarrelPosition, velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(3f), Color.DarkGray * 0.3f, 0.05f, EaseFunction.EaseQuadOut, 60)
+				Dust.NewDustPerfect(underbarrelPosition, DustID.Torch, direction.RotatedByRandom(0.2f) * Main.rand.NextFloat(6f), 0, default, Main.rand.NextFloat(1f, 4f)).noGravity = true;
+				ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(underbarrelPosition, direction.RotatedByRandom(0.3f) * Main.rand.NextFloat(3f), Color.DarkGray * 0.3f, 0.05f, EaseFunction.EaseQuadOut, 60)
 				{
 					Pixellate = true,
 					PixelDivisor = 3,
@@ -92,7 +107,7 @@ public class Survivalist : ReloadableItem
 				35,
 				"swirlNoise",
 				new Vector2(2, 3),
-				EaseFunction.EaseCubicOut).WithSkew(0.9f, velocity.ToRotation()).UsesLightColor());
+				EaseFunction.EaseCubicOut).WithSkew(0.9f, direction.ToRotation()).UsesLightColor());
 
 			SoundEngine.PlaySound(GrenadeShot with { Volume = 0.5f, PitchVariance = 0.1f }, position);
 			Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<SurvivalistGrenadeProjectile>(), 30 + damage / 3, knockback * 2, player.whoAmI);
@@ -108,13 +123,13 @@ public class Survivalist : ReloadableItem
 
 			for (int i = 0; i < 5; i++)
 			{
-				ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(muzzlePosition, velocity.RotatedByRandom(0.1f) * Main.rand.NextFloat(2f), Color.LightGray * 0.2f, 0.15f, EaseFunction.EaseQuadOut, 90)
+				ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(muzzlePosition, direction.RotatedByRandom(0.1f) * Main.rand.NextFloat(2f), Color.LightGray * 0.2f, 0.15f, EaseFunction.EaseQuadOut, 90)
 				{
 					Pixellate = true,
 					PixelDivisor = 2,
 				});
 
-				ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(muzzlePosition, velocity.RotatedByRandom(0.1f) * Main.rand.NextFloat(5f), Color.DimGray * 0.3f, 0.1f, EaseFunction.EaseQuadOut, 60)
+				ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(muzzlePosition, direction.RotatedByRandom(0.1f) * Main.rand.NextFloat(5f), Color.DimGray * 0.3f, 0.1f, EaseFunction.EaseQuadOut, 60)
 				{
 					Pixellate = true,
 					PixelDivisor = 2,
@@ -158,7 +173,7 @@ public class Survivalist : ReloadableItem
 	{
 		var newItem = newEntity.ModItem as Survivalist;
 
-		newItem._spawnedEffects = _spawnedEffects;
+		newItem._spawnedUseEffects = _spawnedUseEffects;
 		newItem._reloadEffects = _reloadEffects;
 
 		return newEntity.ModItem;
@@ -167,7 +182,7 @@ public class Survivalist : ReloadableItem
 	public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
 	{
 		Player player = drawInfo.drawPlayer;
-		Vector2 origin = new(8, 18);
+		Vector2 origin = new(14, 18);
 
 		Rectangle handleSource = drawData.texture.Frame(1, 4, 0, 1, 0, -2);
 		Rectangle barrelSource = drawData.texture.Frame(1, 4, 0, 2, 0, -2);
@@ -230,8 +245,8 @@ public class Survivalist : ReloadableItem
 		Vector2 bottomOrigin = new(barrelSource.Width / 2, barrelSource.Height);
 
 		drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = handleSource }, player, origin, out _));
-		drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = barrelSource, rotation = barrelRot }, player, bottomOrigin, out _, offset: new Vector2(25 * player.direction, 6).RotatedBy(drawData.rotation)));
-		drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = underbarrelSource, rotation = barrelRot }, player, bottomOrigin, out _, offset: new Vector2((25 + underBarrelOffset) * player.direction, 6).RotatedBy(drawData.rotation)));
+		drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = barrelSource, rotation = barrelRot }, player, bottomOrigin, out _, offset: new Vector2(19 * player.direction, 6).RotatedBy(drawData.rotation)));
+		drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = underbarrelSource, rotation = barrelRot }, player, bottomOrigin, out _, offset: new Vector2((19 + underBarrelOffset) * player.direction, 6).RotatedBy(drawData.rotation)));
 
 		return false;
 	}
@@ -271,9 +286,9 @@ public class Survivalist : ReloadableItem
 				}
 				else if (interpolant < 0.7f)
 				{
-					if (!_spawnedEffects)
+					if (!_spawnedUseEffects)
 					{
-						_spawnedEffects = true;
+						_spawnedUseEffects = true;
 
 						Vector2 breakPosition = itemPosition + new Vector2(12f, 2f).RotatedBy(itemRotation);
 						Vector2 breakVelocity = -Vector2.UnitY * 0.5f - Vector2.UnitX * player.direction;
@@ -292,7 +307,7 @@ public class Survivalist : ReloadableItem
 						}
 
 						ParticleRenderers.OverPlayers.Add(new ShotgunShellParticle(breakPosition, -Vector2.UnitY * Main.rand.NextFloat(1f, 3f) - Vector2.UnitX * player.direction * Main.rand.NextFloat(2f, 3.5f), 1f, 120, lastUsedAmmo));
-						SoundEngine.PlaySound(Pump with { Volume = 0.75f }, breakPosition); //CACHE
+						SoundEngine.PlaySound(Pump with { Volume = 0.75f }, breakPosition);
 					}
 
 					float lerper = (interpolant - 0.5f) / 0.2f;

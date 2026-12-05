@@ -1,4 +1,4 @@
-﻿using SpiritReforged.Common.Easing;
+﻿ using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.ItemCommon.Abstract;
 using SpiritReforged.Common.ItemCommon.MagazineSystem;
@@ -187,9 +187,9 @@ public class Flakker : ReloadableItem
 		{
 			float progress = 1f - ReloadInfo.reloadTime / (float)Magazine.ReloadDuration;
 
-			Rectangle handleSource = drawData.texture.Frame(1, 3, 0, 1, 0, -2);
-			Rectangle barrelSource = drawData.texture.Frame(1, 3, 0, 2, 0, -2);
-			Rectangle magSource = drawData.texture.Frame(1, 3, 0, 3, 0, -2);
+			Rectangle handleSource = drawData.texture.Frame(1, 4, 0, 1, 0, -2);
+			Rectangle barrelSource = drawData.texture.Frame(1, 4, 0, 2, 0, -2);
+			Rectangle magSource = drawData.texture.Frame(1, 4, 0, 3, 0, -2);
 			float barrelOffset;
 
 			if (progress < 0.2f)

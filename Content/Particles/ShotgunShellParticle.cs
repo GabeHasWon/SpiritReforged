@@ -1,26 +1,25 @@
 ﻿using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
-using SpiritReforged.Content.Forest.Ammo;
 using Terraria.Graphics.Renderers;
 
 namespace SpiritReforged.Content.Particles;
 
 public class ShotgunShellParticle : Particle
 {
-	private readonly IShotgunAmmo _ammo;
+	private readonly IShotgunAmmo _modAmmo;
 	private bool _hitTile;
 
-	public ShotgunShellParticle(Vector2 position, Vector2 velocity, float scale, int maxTime, IShotgunAmmo ammo = null)
+	public ShotgunShellParticle(Vector2 position, Vector2 velocity, float scale, int maxTime, IShotgunAmmo ammo)
 	{
-		_ammo ??= ModContent.GetInstance<Shot>(); //Default to shot if null
-
 		Position = position;
 		Color = Color.White;
 		Scale = scale;
 		MaxTime = maxTime;
 		Velocity = velocity;
 		Rotation = Main.rand.NextFloat(6.28f);
+
+		_modAmmo = ammo;
 	}
 
 	public override void Update(ref ParticleRendererSettings settings)
@@ -65,10 +64,7 @@ public class ShotgunShellParticle : Particle
 
 	public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
 	{
-		if (_ammo is not ModTexturedType textured)
-			return;
-
-		Texture2D texture = ModContent.Request<Texture2D>(textured.Texture + "_Shell").Value;
+		Texture2D texture = ModContent.Request<Texture2D>(_modAmmo.Texture + "_Shell").Value;
 		Texture2D bloom = AssetLoader.LoadedTextures["BloomNonPremult"].Value;
 
 		float rotation = Rotation;

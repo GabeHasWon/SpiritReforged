@@ -48,6 +48,8 @@ public readonly record struct StatModifiers
 
 public interface IShotgunAmmo
 {
+	public string Texture { get; } //Shortcut for ModItem.Texture
+
 	public StatModifiers Modifiers { get; }
 
 	/// <summary> Called for <b>EVERY</b> shot according to <see cref="Modifiers"/> when <paramref name="item"/> is fired.<para/>
@@ -137,9 +139,13 @@ public class ShotgunGlobalItem : GlobalItem
 		if (ContentSamples.ItemsByType[source.AmmoItemIdUsed].ModItem is IShotgunAmmo ammo)
 		{
 			StatModifiers ammoStats = ammo.Modifiers;
+			//Vector2 shellPos = position + new Vector2(item.width / 2, -8 * player.direction).RotatedBy(velocity.ToRotation());
 
 			for (int i = 0; i < ammoStats.GetShotCount(player, itemStats); i++)
 				projectiles.Add(ammo.OnShoot(item, player, source, position, velocity.RotatedByRandom(ammoStats.GetShotSpread(player, itemStats)), type, damage, knockback, i));
+
+			//ParticleRenderers.OverPlayers.Add(new ShotgunShellParticle(shellPos,
+			//	-Vector2.Normalize(velocity) * Main.rand.NextFloat(3f, 5f) - Vector2.UnitY * Main.rand.NextFloat(2f), 1f, 60, ammo));
 		}
 
 		return projectiles.ToArray();
