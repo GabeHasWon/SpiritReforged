@@ -19,7 +19,6 @@ public class Survivalist : ReloadableItem
 	public static readonly SoundStyle Pump = new("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunPump");
 	public static readonly SoundStyle BreakOpen = new("SpiritReforged/Assets/SFX/Item/ShotgunOpen");
 	public static readonly SoundStyle Eject = new("SpiritReforged/Assets/SFX/Item/Eject");
-	public static readonly SoundStyle ShellLoadSound = new("SpiritReforged/Assets/SFX/UI/Magazine/ShellLoad");
 
 	public IShotgunAmmo lastUsedAmmo;
 
@@ -49,21 +48,7 @@ public class Survivalist : ReloadableItem
 
 	public override void OnReload(Item item, Player player, IReloadable.ReloadContext context)
 	{
-		const int start_time = 30; //The number of ticks it takes before ammo will start being restored
-		const int end_time = 30; //The number of ticks at the end of the reload duration that will not restore ammo
-
-		float capacity = Magazine.GetFullCapacity(player);
-		int duration = Magazine.GetReloadDuration(player);
-		int reloadTime = duration - ReloadInfo.reloadTime;
-
-		if (reloadTime > start_time && reloadTime < duration - end_time) //Reload one shot at a time
-		{
-			if ((reloadTime - start_time) % ((duration - end_time - start_time) / (capacity + 1)) == 0)
-			{
-				float pitch = MathHelper.Lerp(-0.25f, 0.25f, ++ReloadInfo.capacity / (float)capacity);
-				SoundEngine.PlaySound(ShellLoadSound with { Volume = 1.5f, Pitch = pitch }, player.Center);
-			}
-		}
+		SequenceReload(player, 30, 45);
 
 		if (context == IReloadable.ReloadContext.Ended) //Reset effects
 		{

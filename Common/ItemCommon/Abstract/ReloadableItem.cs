@@ -112,6 +112,7 @@ public abstract class ReloadableItem : ModItem, IReloadable
 	public readonly record struct Recoil(EaseFunction Ease = null, float Speed = 2f, float Strength = 0.5f);
 
 	public static readonly SoundStyle EmptyMagazine = new("SpiritReforged/Assets/SFX/Item/EmptyMagazine");
+	public static readonly SoundStyle ShellLoadSound = new("SpiritReforged/Assets/SFX/UI/Magazine/ShellLoad");
 
 	/// <summary> Shortcut for <see cref="Item.GetGlobalItem{T}()"/>. </summary>
 	public ReloadableGlobalItem ReloadInfo => Item.GetGlobalItem<ReloadableGlobalItem>();
@@ -159,6 +160,36 @@ public abstract class ReloadableItem : ModItem, IReloadable
 		return true;
 	}
 
+	#region helpers
+	/// <summary> Gradually restores all ammunition throughout the course of a reload.<br/>
+	/// To be used within <see cref="OnReload"/>. </summary>
+	/// <param name="player"></param>
+	/// <param name="startTime"> The number of ticks it takes before ammo will start being restored. </param>
+	/// <param name="endTime"> The number of ticks at the end of the reload duration that will not restore ammo. </param>
+	/// <param name="repeatingAction"></param>
+	public void SequenceReload(Player player, int startTime, int endTime, Action<Player> repeatingAction = null)
+	{
+		float capacity = Magazine.GetFullCapacity(player);
+		int duration = Magazine.GetReloadDuration(player);
+		int reloadTime = duration - ReloadInfo.reloadTime;
+
+		if (reloadTime > startTime && reloadTime < duration - endTime) //Reload one shot at a time
+		{
+			if ((reloadTime - startTime + 1) % (int)((duration - endTime - startTime) / capacity) == 0)
+			{
+				if (repeatingAction is Action<Player> action)
+				{
+					repeatingAction.Invoke(player);
+				}
+				else //Default action
+				{
+					float pitch = MathHelper.Lerp(-0.25f, 0.25f, ++ReloadInfo.capacity / (float)capacity);
+					SoundEngine.PlaySound(ShellLoadSound with { Volume = 1.5f, Pitch = pitch }, player.Center);
+				}
+			}
+		}
+	}
+
 	public static DrawData GetDrawHeld(DrawData input, Player player, Vector2 holdOrigin, out float armRotation, Recoil? recoil = null, Vector2 offset = default)
 	{
 		float rotation = input.rotation;
@@ -175,4 +206,5 @@ public abstract class ReloadableItem : ModItem, IReloadable
 		armRotation = rotation - MathHelper.PiOver2 * player.direction;
 		return new(input.texture, position, input.sourceRect, input.color, rotation, origin, input.scale, input.effect, 0);
 	}
+	#endregion
 }
