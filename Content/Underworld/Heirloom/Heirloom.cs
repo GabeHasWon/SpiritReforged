@@ -17,8 +17,6 @@ public class Heirloom : ReloadableItem
 {
 	private const int MAX_ARM_PULLBACK_TIMER = 15;
 
-	public static readonly SoundStyle ShellLoad = new("SpiritReforged/Assets/SFX/UI/Magazine/ShellLoad");
-
 	public static readonly Asset<Texture2D> Handle = DrawHelpers.RequestLocal<Heirloom>("Heirloom_Handle", false);
 	public static readonly Asset<Texture2D> Barrel = DrawHelpers.RequestLocal<Heirloom>("Heirloom_Barrel", false);
 
@@ -206,7 +204,7 @@ public class Heirloom : ReloadableItem
 
 		if (animProgress > 0.55f && !_reloadEffects[1])
 		{
-			SoundEngine.PlaySound(ShellLoad with { Volume = 1f });
+			SoundEngine.PlaySound(ShellLoadSound);
 
 			armPullbackTimer = MAX_ARM_PULLBACK_TIMER;
 			_reloadEffects[1] = true;
@@ -214,7 +212,7 @@ public class Heirloom : ReloadableItem
 
 		if (animProgress > 0.7f && !_reloadEffects[2])
 		{
-			SoundEngine.PlaySound(ShellLoad with { Volume = 1f });
+			SoundEngine.PlaySound(ShellLoadSound);
 
 			armPullbackTimer = MAX_ARM_PULLBACK_TIMER;
 			_reloadEffects[2] = true;
@@ -222,7 +220,7 @@ public class Heirloom : ReloadableItem
 
 		if (animProgress > 0.9f && !_reloadEffects[3])
 		{
-			SoundEngine.PlaySound(Survivalist.EmptyMagazine, player.Center);
+			SoundEngine.PlaySound(EmptyMagazineSound, player.Center);
 			_reloadEffects[3] = true;
 		}
 	}

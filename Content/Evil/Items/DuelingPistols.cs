@@ -117,7 +117,7 @@ public class DuelingPistols : ReloadableItem
 			if (pitch > 0.75f)
 			{
 				float risingPitch = (pitch - 0.75f) / 0.25f;
-				SoundEngine.PlaySound(Luger.EmptyClip with { Pitch = risingPitch, Volume = risingPitch * 2 }, player.Center);
+				SoundEngine.PlaySound(EmptyClipSound with { Pitch = risingPitch, Volume = risingPitch * 2 }, player.Center);
 			}
 		}
 
@@ -130,7 +130,7 @@ public class DuelingPistols : ReloadableItem
 		float progress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
 
 		if (progress == 0.5f)
-			SoundEngine.PlaySound(EmptyMagazine with { Pitch = 0.2f }, player.MountedCenter);
+			SoundEngine.PlaySound(EmptyMagazineSound with { Pitch = 0.2f }, player.MountedCenter);
 
 		base.OnReload(item, player, context);
 	}

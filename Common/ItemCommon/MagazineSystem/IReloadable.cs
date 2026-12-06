@@ -1,4 +1,5 @@
-﻿using SpiritReforged.Common.Misc;
+﻿using SpiritReforged.Common.ItemCommon.Abstract;
+using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.Visuals;
 using Terraria.Audio;
@@ -48,9 +49,10 @@ public interface IReloadable
 public class ReloadableGlobalItem : GlobalItem
 {
 	#region static
-	private static readonly Dictionary<int, IReloadable> MagazineByType = [];
+	/// <summary> The dedicated item slot index for items being used out of the inventory. </summary>
+	public const int InventorySlot = 58;
 
-	public static readonly SoundStyle EmptyMagazineSound = new("SpiritReforged/Assets/SFX/Item/EmptyMagazine");
+	private static readonly Dictionary<int, IReloadable> MagazineByType = [];
 
 	public static bool HasMagazine(int itemType, out IReloadable iReloadable) => MagazineByType.TryGetValue(itemType, out iReloadable);
 	#endregion
@@ -72,33 +74,7 @@ public class ReloadableGlobalItem : GlobalItem
 	private int _hiddenReloadTime;
 	private int _reloadIdleTimer;
 
-	/*#region private
-	private int _maxReloadTime;
-	private int _oldAmmoUsed;
-	private int _reloadCancelCooldown;
-	private int _ammoIconFlashTimer;
-	private int _oldHoldStyle;
-	private bool _startedReloadEvent;
-	#endregion*/
-
 	public override bool AppliesToEntity(Item entity, bool lateInstantiation) => MagazineByType.ContainsKey(entity.type);
-
-	/*public override GlobalItem Clone(Item from, Item to)
-	{
-		var clone = (ReloadableGlobalItem)base.Clone(from, to);
-
-		clone.capacity = capacity;
-		clone.reloadTime = reloadTime;
-		clone._hiddenReloadTime = _hiddenReloadTime;
-		clone._maxReloadTime = _maxReloadTime;
-		clone._oldAmmoUsed = _oldAmmoUsed;
-		clone._reloadCancelCooldown = _reloadCancelCooldown;
-		clone._reloadIdleTimer = _reloadIdleTimer;
-		clone._ammoIconFlashTimer = _ammoIconFlashTimer;
-		clone._startedReloadEvent = _startedReloadEvent;
-
-		return clone;
-	}*/
 
 	public override GlobalItem Clone(Item from, Item to)
 	{
@@ -136,33 +112,6 @@ public class ReloadableGlobalItem : GlobalItem
 		return base.AltFunctionUse(item, player);
 	}
 
-	/*public override bool CanUseItem(Item item, Player player)
-	{
-		if (!HasMagazine(item.type, out IReloadable iReloadable))
-			return true;
-
-		if (player.altFunctionUse == 2 && reloadTime <= 0 && iReloadable.Magazine.ManualReload && capacity < iReloadable.Magazine.GetFullCapacity(player))
-		{
-			StartReload(player, item);
-			return false;
-		}
-
-		if (reloadTime > 0)
-		{
-			if (iReloadable.Magazine.Type == IReloadable.ReloadType.OneAtATime && capacity > 0 && _reloadCancelCooldown <= 0)
-			{
-				CancelReload(item, iReloadable.Magazine.GetReloadDuration(player));
-				ConsumedAmmo = false;
-				return true;
-			}
-
-			return false;
-		}
-
-		ConsumedAmmo = false;
-		return capacity > 0;
-	}*/
-
 	public override bool CanUseItem(Item item, Player player)
 	{
 		if (player.altFunctionUse == 2 && reloadTime <= 0 && HasMagazine(item.type, out IReloadable iReloadable) && iReloadable.Magazine.ManualReload) //Manually prompted a reload
@@ -190,22 +139,19 @@ public class ReloadableGlobalItem : GlobalItem
 
 	public override void OnConsumeAmmo(Item weapon, Item ammo, Player player)
 	{
-		if (!HasMagazine(weapon.type, out IReloadable iReloadable))
-			return;
-
 		capacity = Math.Max(0, capacity - 1);
 		ConsumedAmmo = true;
 
 		if (capacity <= 0 && reloadTime <= 0)
 		{
-			SoundEngine.PlaySound(EmptyMagazineSound, player.Center);
+			SoundEngine.PlaySound((player.selectedItem == InventorySlot) ? ReloadableItem.EmptyClipSound : ReloadableItem.EmptyMagazineSound, player.Center);
 			StartReload(player, weapon);
 		}
 	}
 
 	public override void HoldStyle(Item item, Player player, Rectangle heldItemFrame)
 	{
-		if (IsReloading(player))
+		if (IsReloading(player) && player.selectedItem != InventorySlot)
 		{
 			float rotation = LastRotation;
 			int direction = LastDirection;
@@ -218,79 +164,27 @@ public class ReloadableGlobalItem : GlobalItem
 		}
 	}
 
-	/*public override void HoldItem(Item item, Player player)
-	{
-		if (!HasMagazine(item.type, out IReloadable iReloadable))
-			return;
-
-		if (IsReloading(player))
-		{
-			item.holdStyle = ItemHoldStyleID.HoldFront;
-
-			IReloadable.ReloadContext context = !_startedReloadEvent
-				? IReloadable.ReloadContext.Started
-				: IReloadable.ReloadContext.Running;
-
-			_startedReloadEvent = true;
-
-			reloadTime--;
-
-			if (iReloadable.Magazine.Type == IReloadable.ReloadType.OneAtATime && _oldAmmoUsed > 0 && _maxReloadTime > 0)
-			{
-				const float padding = 0.25f;
-				float remainingRatio = reloadTime / (float)_maxReloadTime;
-
-				if (remainingRatio is > padding and < (1f - padding))
-				{
-					float lerp = 1f - (remainingRatio - padding) / (1f - padding * 2f);
-					int fullCap = iReloadable.Magazine.GetFullCapacity(player);
-					int targetAmmoUsed = (int)MathHelper.Lerp(_oldAmmoUsed, 0, lerp);
-					int newCapacity = fullCap - targetAmmoUsed;
-
-					if (newCapacity > capacity)
-					{
-						capacity = newCapacity;
-						_ammoIconFlashTimer = 20;
-
-						float pitch = MathHelper.Lerp(-0.25f, 0.25f, 1f - MagazineProgress(player, item));
-						SoundEngine.PlaySound(ShellLoadSound with { Volume = 1.5f, Pitch = pitch }, player.Center);
-						iReloadable.OnReload(item, player, IReloadable.ReloadContext.SingleLoad);
-					}
-				}
-			}
-
-			if (reloadTime <= 0)
-			{
-				context = IReloadable.ReloadContext.Ended;
-				_maxReloadTime = 0;
-				_oldAmmoUsed = 0;
-				_startedReloadEvent = false;
-				_ammoIconFlashTimer = 20;
-				item.holdStyle = _oldHoldStyle;
-			}
-
-			iReloadable.OnReload(item, player, context);
-		}
-		else if (reloadTime <= 0)
-		{
-			item.holdStyle = _oldHoldStyle;
-		}
-	}*/
-
 	public override void HoldItem(Item item, Player player) //Update reload
 	{
 		if (IsReloading(player))
 		{
-			item.holdStyle = ItemHoldStyleID.HoldFront;
-
-			if (item.ModItem is IReloadable iReloadable)
+			if (player.selectedItem == InventorySlot) //Item is being used from the inventory
 			{
-				IReloadable.ReloadContext context = (reloadTime >= iReloadable.Magazine.GetReloadDuration(player)) ? IReloadable.ReloadContext.Started : IReloadable.ReloadContext.Running;
+				item.holdStyle = ItemHoldStyleID.None;
+			}
+			else
+			{
+				item.holdStyle = ItemHoldStyleID.HoldFront;
 
-				if (--reloadTime <= 0) //Just ending
-					context = IReloadable.ReloadContext.Ended;
+				if (item.ModItem is IReloadable iReloadable) //Handle ALL OnReload functions
+				{
+					IReloadable.ReloadContext context = (reloadTime >= iReloadable.Magazine.GetReloadDuration(player)) ? IReloadable.ReloadContext.Started : IReloadable.ReloadContext.Running;
 
-				iReloadable.OnReload(item, player, context);
+					if (--reloadTime <= 0) //Just ending
+						context = IReloadable.ReloadContext.Ended;
+
+					iReloadable.OnReload(item, player, context);
+				}
 			}
 		}
 		else
@@ -304,51 +198,6 @@ public class ReloadableGlobalItem : GlobalItem
 			}
 		}
 	}
-
-	/*public override void UpdateInventory(Item item, Player player)
-	{
-		if (!HasMagazine(item.type, out IReloadable iReloadable))
-			return;
-
-		if (_ammoIconFlashTimer > 0)
-			_ammoIconFlashTimer--;
-
-		if (_reloadCancelCooldown > 0)
-			_reloadCancelCooldown--;
-
-		int fullCap = iReloadable.Magazine.GetFullCapacity(player);
-		bool isHeld = player.HeldItem == item;
-
-		if (isHeld && !player.ItemAnimationActive && reloadTime <= 0 && capacity < fullCap && iReloadable.Magazine.IdleReloadDelay > 0)
-		{
-			if (++_reloadIdleTimer >= iReloadable.Magazine.IdleReloadDelay)
-			{
-				_reloadIdleTimer = 0;
-				StartReload(player, item);
-			}
-		}
-		else if (capacity >= fullCap || player.ItemAnimationActive)
-			_reloadIdleTimer = 0;
-
-		MagazinePlayer mPlayer = player.GetModPlayer<MagazinePlayer>();
-		if (!isHeld && mPlayer.ReloadingInInventory && capacity < fullCap)
-		{
-			if (_hiddenReloadTime <= 0)
-				_hiddenReloadTime = Math.Max(1, (int)(iReloadable.Magazine.GetReloadDuration(player) * mPlayer.inventoryReloadMultiplier));
-			else if (--_hiddenReloadTime <= 0)
-			{
-				capacity = fullCap;
-				reloadTime = 0;
-				_maxReloadTime = 0;
-				_oldAmmoUsed = 0;
-				_startedReloadEvent = false;
-				_ammoIconFlashTimer = 20;
-				item.holdStyle = _oldHoldStyle;
-			}
-		}
-		else
-			_hiddenReloadTime = 0;
-	}*/
 
 	public override void UpdateInventory(Item item, Player player)
 	{
@@ -370,59 +219,17 @@ public class ReloadableGlobalItem : GlobalItem
 		}
 	}
 
-	public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
+	public override void ModifyTooltips(Item item, List<TooltipLine> tooltips) //Display magazine capacity in tooltip
 	{
 		int index = tooltips.FindIndex(line => line.Mod.Equals("Terraria") && line.Name.Equals("Damage"));
 		if (index != -1 && item.ModItem is IReloadable iReloadable)
 			tooltips.Insert(index + 1, new(Mod, "Magazine", Language.GetText("Mods.SpiritReforged.Items.CommonTooltips.Magazine").WithFormatArgs(iReloadable.Magazine.GetFullCapacity(Main.LocalPlayer)).Value));
 	}
 
-	/*public void StartReload(Player player, Item item)
-	{
-		if (!HasMagazine(item.type, out IReloadable iReloadable))
-			return;
-
-		if (player.HeldItem == item)
-		{
-			Vector2 mouse = PlayerMouseHandler.GetMouse(player.whoAmI);
-			LastRotation = player.AngleTo(mouse);
-			if (Main.myPlayer == player.whoAmI)
-				player.direction = LastDirection;
-		}
-
-		int baseDuration = iReloadable.Magazine.GetReloadDuration(player);
-
-		if (iReloadable.Magazine.Type == IReloadable.ReloadType.OneAtATime)
-		{
-			int maxAmmo = iReloadable.Magazine.GetFullCapacity(player);
-			int ammoUsed = Math.Max(1, maxAmmo - capacity);
-
-			float lerp = ammoUsed / (float)maxAmmo;
-			int maxReloadTime = (int)MathHelper.Lerp(baseDuration * 0.5f, baseDuration, lerp);
-
-			_oldAmmoUsed = ammoUsed;
-			_maxReloadTime = maxReloadTime;
-			reloadTime = maxReloadTime;
-			_reloadCancelCooldown = (int)(baseDuration * 0.5f);
-		}
-		else
-		{
-			_oldAmmoUsed = 0;
-			_maxReloadTime = baseDuration;
-			reloadTime = baseDuration;
-		}
-
-		_startedReloadEvent = false;
-		item.holdStyle = ItemHoldStyleID.HoldFront;
-	}*/
-
 	public void StartReload(Player player, Item item)
 	{
 		if (item.ModItem is IReloadable iReloadable)
-		{
 			reloadTime = iReloadable.Magazine.GetReloadDuration(player);
-			//iReloadable.OnReload(item, player, IReloadable.ReloadContext.Started);
-		}
 	}
 }
 

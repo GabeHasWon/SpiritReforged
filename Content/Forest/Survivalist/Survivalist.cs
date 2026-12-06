@@ -362,7 +362,7 @@ public class Survivalist : ReloadableItem
 
 					if (lerper > 0.77f && !_reloadEffects[1])
 					{
-						SoundEngine.PlaySound(EmptyMagazine, player.Center); //CACHE ME
+						SoundEngine.PlaySound(EmptyMagazineSound, player.Center); //CACHE ME
 						_reloadEffects[1] = true;
 					}
 				}

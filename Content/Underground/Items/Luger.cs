@@ -10,7 +10,6 @@ namespace SpiritReforged.Content.Underground.Items;
 
 public class Luger : ReloadableItem
 {
-	public static readonly SoundStyle EmptyClip = new("SpiritReforged/Assets/SFX/Item/Subclasses/EmptyClip", 2);
 	public static readonly Asset<Texture2D> HeldTexture = DrawHelpers.RequestLocal<Luger>("LugerHeld", false);
 
 	public override IReloadable.MagazineInfo Magazine => new(4, 60);
@@ -39,7 +38,7 @@ public class Luger : ReloadableItem
 			Dust.NewDustPerfect(player.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, ReloadInfo.LastRotation), ModContent.DustType<ShellDust>(), new Vector2(-player.direction, -8));
 
 			if (ReloadInfo.capacity == 0)
-				SoundEngine.PlaySound(EmptyClip, player.Center);
+				SoundEngine.PlaySound(EmptyClipSound, player.Center);
 		}
 
 		return null;
@@ -49,7 +48,7 @@ public class Luger : ReloadableItem
 	{
 		if (context == IReloadable.ReloadContext.Started)
 		{
-			SoundEngine.PlaySound(EmptyMagazine with { Pitch = 0.5f }, player.Center);
+			SoundEngine.PlaySound(EmptyMagazineSound with { Pitch = 0.5f }, player.Center);
 			Gore.NewGore(player.GetSource_ItemUse(item), player.GetFrontHandPosition(player.compositeFrontArm.stretch, player.compositeFrontArm.rotation), Vector2.UnitY, Mod.Find<ModGore>("LugerMag").Type);
 		}
 		else if (context == IReloadable.ReloadContext.Ended && item.TryGetGlobalItem(out ReloadableGlobalItem global))

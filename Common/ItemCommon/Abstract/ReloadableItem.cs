@@ -111,8 +111,9 @@ public abstract class ReloadableItem : ModItem, IReloadable
 
 	public readonly record struct Recoil(EaseFunction Ease = null, float Speed = 2f, float Strength = 0.5f);
 
-	public static readonly SoundStyle EmptyMagazine = new("SpiritReforged/Assets/SFX/Item/EmptyMagazine");
+	public static readonly SoundStyle EmptyMagazineSound = new("SpiritReforged/Assets/SFX/Item/EmptyMagazine");
 	public static readonly SoundStyle ShellLoadSound = new("SpiritReforged/Assets/SFX/UI/Magazine/ShellLoad");
+	public static readonly SoundStyle EmptyClipSound = new("SpiritReforged/Assets/SFX/Item/Subclasses/EmptyClip", 2);
 
 	/// <summary> Shortcut for <see cref="Item.GetGlobalItem{T}()"/>. </summary>
 	public ReloadableGlobalItem ReloadInfo => Item.GetGlobalItem<ReloadableGlobalItem>();
@@ -126,7 +127,7 @@ public abstract class ReloadableItem : ModItem, IReloadable
 	public virtual void OnReload(Item item, Player player, IReloadable.ReloadContext context)
 	{
 		if (context == IReloadable.ReloadContext.Started)
-			SoundEngine.PlaySound(EmptyMagazine, player.Center);
+			SoundEngine.PlaySound(EmptyMagazineSound, player.Center);
 		else if (context == IReloadable.ReloadContext.Ended && item.TryGetGlobalItem(out ReloadableGlobalItem global))
 			global.capacity = Magazine.GetFullCapacity(player);
 	}
