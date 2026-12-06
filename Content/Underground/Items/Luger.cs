@@ -65,9 +65,9 @@ public class Luger : ReloadableItem
 		drawData.texture = HeldTexture.Value;
 		drawData.sourceRect = drawData.texture.Frame(1, 2, 0, (player.ItemAnimationActive && player.itemAnimation > player.itemAnimationMax * 0.7f) ? 1 : 0, 0, -2);
 
-		if (ReloadInfo.IsReloading(player) && Item.TryGetGlobalItem(out ReloadableGlobalItem global)) //Draw reload visuals
+		if (ReloadInfo.IsReloading(player)) //Draw reload visuals
 		{
-			float progress = 1f - global.reloadTime / (float)Magazine.GetReloadDuration(player);
+			float progress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
 			float rotation = drawData.rotation - EaseFunction.EaseCubicInOut.Ease(progress * 3f) * player.direction;
 
 			if (progress > 0.8f)

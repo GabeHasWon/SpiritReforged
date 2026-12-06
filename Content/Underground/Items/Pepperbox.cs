@@ -160,7 +160,7 @@ public class Pepperbox : ReloadableItem
 		Player player = drawInfo.drawPlayer;
 		Vector2 origin = new(-4, 20);
 
-		if (ReloadInfo.IsReloading(drawInfo.drawPlayer))
+		if (ReloadInfo.IsReloading(player))
 		{
 			Rectangle handleSource = drawData.texture.Frame(1, 3, 0, 1, 0, -2);
 			Rectangle barrelSource = drawData.texture.Frame(1, 3, 0, 2, 0, -2);

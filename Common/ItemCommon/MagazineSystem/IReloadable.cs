@@ -202,7 +202,7 @@ public class ReloadableGlobalItem : GlobalItem
 	public override void UpdateInventory(Item item, Player player)
 	{
 		MagazinePlayer mPlayer = player.GetModPlayer<MagazinePlayer>();
-		if (!player.ItemAnimationActive && reloadTime == 0 && mPlayer.ReloadingInInventory && player.HeldItem != item && item.ModItem is IReloadable iReloadable && capacity < iReloadable.Magazine.GetFullCapacity(player))
+		if (!player.ItemAnimationActive && reloadTime <= 0 && mPlayer.ReloadingInInventory && player.HeldItem != item && item.ModItem is IReloadable iReloadable && capacity < iReloadable.Magazine.GetFullCapacity(player))
 		{
 			if (_hiddenReloadTime == 0) //Start the reload sequence
 			{

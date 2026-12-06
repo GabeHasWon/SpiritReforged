@@ -154,16 +154,6 @@ public class Survivalist : ReloadableItem
 			SoundEngine.PlaySound(SoundID.MaxMana, player.Center);
 	}
 
-	public override ModItem Clone(Item newEntity)
-	{
-		var newItem = newEntity.ModItem as Survivalist;
-
-		newItem._spawnedUseEffects = _spawnedUseEffects;
-		newItem._reloadEffects = _reloadEffects;
-
-		return newEntity.ModItem;
-	}
-
 	public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
 	{
 		Player player = drawInfo.drawPlayer;
