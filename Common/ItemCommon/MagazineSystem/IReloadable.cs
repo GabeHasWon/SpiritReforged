@@ -4,7 +4,6 @@ using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.Visuals;
 using Terraria.Audio;
 using Terraria.Graphics.Renderers;
-using Terraria.ModLoader;
 
 namespace SpiritReforged.Common.ItemCommon.MagazineSystem;
 
@@ -13,6 +12,13 @@ public interface IReloadable
 {
 	public enum ReloadContext { Started, Ended, Running }
 
+	/// <summary> Info related to the item Magazine. </summary>
+	/// <param name="FullCapacity"> The full magazine capacity ignoring player buffs. </param>
+	/// <param name="ReloadDuration"> The full reload duration ignoring player buffs. </param>
+	/// <param name="ManualReload"> Whether this item can be manually reloaded with alt function. </param>
+	/// <param name="IdleReloadDelay"> The amount of time it takes for items to automatically reload. </param>
+	/// <param name="MinPitch"> The minimum scaling pitch of the item use sound. </param>
+	/// <param name="MaxPitch"> The maximum scaling pitch of the item use sound. </param>
 	public readonly record struct MagazineInfo(int FullCapacity, int ReloadDuration, bool ManualReload = true, int IdleReloadDelay = 360, float MinPitch = 0f, float MaxPitch = 1f)
 	{
 		/// <summary> Gets <see cref="FullCapacity"/> with respect to player buffs. </summary>
