@@ -30,14 +30,12 @@ public interface IReloadable
 
 	public MagazineInfo Magazine { get; }
 
-	/// <summary>
-	/// Optional hook for playing pitch-shifted or randomized shoot audio without conflicting with vanilla <see cref="Item.UseSound"/>.
-	/// Leave <see cref="Item.UseSound"/> null if you play the gunshot here.
+	/// <summary> ptional hook for playing pitch-shifted or randomized shoot audio without conflicting with vanilla <see cref="Item.UseSound"/>.
+	/// Leave <see cref="Item.UseSound"/> null if you play the gunshot here. </summary>
 	/// <param name="item">The item being used.</param>
 	/// <param name="player">The player using the item.</param>
 	/// <param name="magazineProgress">The progress of the magazine (0-1), typically used for pitching up / down.</param>
-	/// </summary>
-	public void PlayShootSound(Item item, Player player, float magazineProgress) { }
+	public void PlayShootSound(Item item, Player player, float magazineProgress) => SoundEngine.PlaySound(item.UseSound.Value with { Pitch = magazineProgress }, player.Center);
 
 	public void DrawInterface(Item item, SpriteBatch spriteBatch) { }
 
@@ -127,7 +125,7 @@ public class ReloadableGlobalItem : GlobalItem
 		}
 
 		ConsumedAmmo = false;
-		return capacity > 0;
+		return capacity > 0 && !IsReloading(player);
 	}
 
 	public override bool? UseItem(Item item, Player player)
@@ -137,7 +135,7 @@ public class ReloadableGlobalItem : GlobalItem
 		Vector2 mouse = PlayerMouseHandler.GetMouse(player.whoAmI);
 		LastRotation = player.AngleTo(mouse);
 
-		if (item is IReloadable iReloadable)
+		if (item.ModItem is IReloadable iReloadable)
 			iReloadable.PlayShootSound(item, player, 1f - capacity / (float)iReloadable.Magazine.GetFullCapacity(player));
 
 		return null;

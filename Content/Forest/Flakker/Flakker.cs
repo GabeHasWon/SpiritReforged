@@ -181,7 +181,7 @@ public class Flakker : ReloadableItem
 	public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
 	{
 		Player player = drawInfo.drawPlayer;
-		Vector2 origin = new(8, 18);
+		Vector2 origin = new(18, 16);
 
 		if (ReloadInfo.IsReloading(drawInfo.drawPlayer))
 		{
@@ -226,8 +226,25 @@ public class Flakker : ReloadableItem
 		else if (player.ItemAnimationActive)
 		{
 			float progress = 1f - player.itemAnimation / (float)player.itemAnimationMax;
+			Recoil recoil = new(EaseFunction.CompoundEase([EaseFunction.EaseCubicOut, EaseFunction.EaseSine]), 5, 1);
 
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData, drawInfo.drawPlayer, origin, out float armRotation, new Recoil(EaseFunction.CompoundEase([EaseFunction.EaseCubicOut, EaseFunction.EaseSine]), 3, 1), new Vector2(10 * Math.Min(progress * 4, 1) - 10, 0).RotatedBy(drawData.rotation)));
+			Rectangle handleSource = drawData.texture.Frame(1, 4, 0, 1, 0, -2);
+			Rectangle barrelSource = drawData.texture.Frame(1, 4, 0, 2, 0, -2);
+			Rectangle magSource = drawData.texture.Frame(1, 4, 0, 3, 0, -2);
+
+			float barrelOffset;
+
+			if (progress < 0.2f)
+				barrelOffset = MathHelper.Lerp(0, 4, EaseFunction.EaseCircularOut.Ease(progress / 0.2f));
+			else if (progress < 0.4f)
+				barrelOffset = MathHelper.Lerp(4, 0, EaseFunction.EaseOutBack(4).Ease((progress - 0.2f) / 0.2f));
+			else
+				barrelOffset = 0;
+
+			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = handleSource }, drawInfo.drawPlayer, origin, out float armRotation, recoil));
+			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = barrelSource }, drawInfo.drawPlayer, origin, out _, recoil, new Vector2(barrelOffset * -player.direction, 0).RotatedBy(drawData.rotation)));
+			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = magSource }, drawInfo.drawPlayer, origin, out _, recoil));
+
 			player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRotation + 0.5f * player.direction);
 		}
 
