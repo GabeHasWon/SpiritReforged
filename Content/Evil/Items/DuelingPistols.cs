@@ -26,6 +26,8 @@ public class DuelingPistols : ReloadableItem
 
 		public override string Texture => ModContent.GetInstance<DuelingPistols>().Texture;
 
+		public override bool? CanDamage() => false;
+
 		public override IConfiguration SetConfiguration()
 		{
 			PauseUseAnimation = false;
