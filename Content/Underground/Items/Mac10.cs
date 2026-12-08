@@ -21,9 +21,9 @@ public class Mac10 : ReloadableItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToBow(6, 10, true);
-		Item.UseSound = new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunShoot", 3);
+		Item.UseSound = new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunShoot", 3) { Volume = 0.5f };
 		Item.useAmmo = AmmoID.Bullet;
-		Item.damage = 12;
+		Item.damage = 8;
 	}
 
 	public override bool? UseItem(Player player)
