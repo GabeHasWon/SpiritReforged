@@ -16,7 +16,7 @@ public class SuperExtendoMags : ModItem
 		if (player.TryGetModPlayer(out MagazinePlayer mPlayer))
 		{
 			mPlayer.magazineScale += 1;
-			mPlayer.reloadLength += 0.3f;
+			mPlayer.reloadLength += 0.5f;
 		}
 	}
 }

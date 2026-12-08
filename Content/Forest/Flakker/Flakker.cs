@@ -16,7 +16,7 @@ public class Flakker : ReloadableItem
 {
 	private bool[] _reloadEffects;
 
-	public override IReloadable.MagazineInfo Magazine => new(9, 55);
+	public override IReloadable.MagazineInfo Magazine => new(7, 55);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Shell);
 
@@ -24,7 +24,7 @@ public class Flakker : ReloadableItem
 
 	public override void SetDefaults()
 	{
-		Item.DefaultToShotgun(75, 10);
+		Item.DefaultToShotgun(55, 10);
 		Item.damage = 25;
 		Item.knockBack = 2f;
 		Item.width = 66;

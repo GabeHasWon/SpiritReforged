@@ -21,7 +21,7 @@ public class Shot : ModItem, IShotgunAmmo
 		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;
 		Item.shootSpeed = 2.5f;
-		Item.damage = 5;
+		Item.damage = 4;
 		Item.value = Item.buyPrice(copper: 15);
 	}
 

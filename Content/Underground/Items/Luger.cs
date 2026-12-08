@@ -22,7 +22,7 @@ public class Luger : ReloadableItem
 		Item.UseSound = new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunShoot", 3) with { Volume = 0.7f };
 		Item.useAmmo = AmmoID.Bullet;
 		Item.damage = 24;
-		Item.knockBack = 4;
+		Item.knockBack = 4.75f;
 	}
 
 	public override bool? UseItem(Player player)

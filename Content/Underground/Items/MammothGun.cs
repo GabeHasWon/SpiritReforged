@@ -14,7 +14,7 @@ public class MammothGun : ModItem
 		Item.DefaultToBow(50, 10, true);
 		Item.UseSound = new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunShoot", 3);
 		Item.useAmmo = AmmoID.Bullet;
-		Item.damage = 35;
+		Item.damage = 88;
 	}
 
 	public override bool? UseItem(Player player)
