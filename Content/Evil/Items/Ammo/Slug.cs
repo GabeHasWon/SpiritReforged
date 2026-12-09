@@ -1,7 +1,7 @@
 ﻿using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.NPCCommon;
-using SpiritReforged.Common.PrimitiveRendering.Trails;
+using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Forest.Ammo;
@@ -9,7 +9,6 @@ using SpiritReforged.Content.Jungle.Ammo;
 using SpiritReforged.Content.Particles;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.Graphics.Renderers;
 
 namespace SpiritReforged.Content.Evil.Items.Ammo;
 
@@ -34,16 +33,17 @@ public class Slug : ModItem, IShotgunAmmo
 	{
 		damage = (int)(damage * (1f + (Modifiers.GetShotCount(player) - 1) * 0.1f)); //Provide a 10% damage increase for every shot after the first
 		float spread = Modifiers.GetShotSpread(player);
+		Vector2 inateVelocity = velocity = position.DirectionTo(PlayerMouseHandler.GetMouse(player.whoAmI)) * velocity.Length(); //Velocity unaffected by spread
 
 		for (int i = 0; i < 5; i++)
 		{
 			for (int x = 0; x < 2; x++)
-				Dust.NewDustPerfect(position, DustID.Torch, velocity.RotatedByRandom(spread) * Main.rand.NextFloat(1, 2), 0, default, Main.rand.NextFloat(3.5f)).noGravity = true;
+				Dust.NewDustPerfect(position, DustID.Torch, inateVelocity.RotatedByRandom(spread) * Main.rand.NextFloat(1, 2), 0, default, Main.rand.NextFloat(3.5f)).noGravity = true;
 
-			Dust.NewDustPerfect(position + velocity, DustID.Smoke, Vector2.Normalize(velocity).RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
+			Dust.NewDustPerfect(position + inateVelocity, DustID.Smoke, Vector2.Normalize(inateVelocity).RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
 		}
 
-		return Projectile.NewProjectileDirect(source, position, velocity.RotatedByRandom(spread) * Main.rand.NextFloat(1.25f, 1.5f), ModContent.ProjectileType<SlugProjectile>(), damage, knockback, player.whoAmI);
+		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(1.25f, 1.5f), ModContent.ProjectileType<SlugProjectile>(), damage, knockback, player.whoAmI);
 	}
 
 	public override void AddRecipes() => CreateRecipe(75).AddIngredient<Shot>(150).AddIngredient(ItemID.TissueSample, 3).AddTile(TileID.Anvils).Register();

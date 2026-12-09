@@ -1,4 +1,5 @@
-﻿using SpiritReforged.Common.Misc;
+﻿using SpiritReforged.Common.ItemCommon.Abstract;
+using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.Visuals;
 using Terraria.Audio;
@@ -11,7 +12,14 @@ public interface IReloadable
 {
 	public enum ReloadContext { Started, Ended, Running }
 
-	public readonly record struct MagazineInfo(int FullCapacity, int ReloadDuration, bool ManualReload = true)
+	/// <summary> Info related to the item Magazine. </summary>
+	/// <param name="FullCapacity"> The full magazine capacity ignoring player buffs. </param>
+	/// <param name="ReloadDuration"> The full reload duration ignoring player buffs. </param>
+	/// <param name="ManualReload"> Whether this item can be manually reloaded with alt function. </param>
+	/// <param name="IdleReloadDelay"> The amount of time it takes for items to automatically reload. </param>
+	/// <param name="MinPitch"> The minimum scaling pitch of the item use sound. </param>
+	/// <param name="MaxPitch"> The maximum scaling pitch of the item use sound. </param>
+	public readonly record struct MagazineInfo(int FullCapacity, int ReloadDuration, bool ManualReload = true, int IdleReloadDelay = 360, float MinPitch = 0f, float MaxPitch = 1f)
 	{
 		/// <summary> Gets <see cref="FullCapacity"/> with respect to player buffs. </summary>
 		public readonly int GetFullCapacity(Player player) => (int)player.GetModPlayer<MagazinePlayer>().magazineScale.ApplyTo(FullCapacity);
@@ -22,10 +30,16 @@ public interface IReloadable
 
 	public MagazineInfo Magazine { get; }
 
+	/// <summary> ptional hook for playing pitch-shifted or randomized shoot audio without conflicting with vanilla <see cref="Item.UseSound"/>.
+	/// Leave <see cref="Item.UseSound"/> null if you play the gunshot here. </summary>
+	/// <param name="item">The item being used.</param>
+	/// <param name="player">The player using the item.</param>
+	/// <param name="magazineProgress">The progress of the magazine (0-1), typically used for pitching up / down.</param>
+	public void PlayShootSound(Item item, Player player, float magazineProgress) => SoundEngine.PlaySound(item.UseSound.Value with { Pitch = magazineProgress }, player.Center);
+
 	public void DrawInterface(Item item, SpriteBatch spriteBatch) { }
 
-	/// <summary> Runs while this item is being reloaded. <paramref name="context"/> can be used to check whether the reload process has just started, ended, or otherwise.<para/>
-	/// Default behaviour immediately sets the magazine capacity to full when the reload process is over. </summary>
+	/// <summary> Runs while this item is being reloaded. <paramref name="context"/> can be used to check whether the reload process has just started, ended, or otherwise. </summary>
 	/// <param name="item"> The item being reloaded. </param>
 	/// <param name="player"> The player reloading the item. </param>
 	/// <param name="context"> The phase this reload process is currently in. </param>
@@ -39,21 +53,12 @@ public interface IReloadable
 public class ReloadableGlobalItem : GlobalItem
 {
 	#region static
+	/// <summary> The dedicated item slot index for items being used out of the inventory. </summary>
+	public const int InventorySlot = 58;
+
 	private static readonly Dictionary<int, IReloadable> MagazineByType = [];
 
-	public static bool HasMagazine(int itemType, out IReloadable iReloadable)
-	{
-		if (MagazineByType.TryGetValue(itemType, out IReloadable _iReloadable))
-		{
-			iReloadable = _iReloadable;
-			return true;
-		}
-		else
-		{
-			iReloadable = null;
-			return false;
-		}
-	}
+	public static bool HasMagazine(int itemType, out IReloadable iReloadable) => MagazineByType.TryGetValue(itemType, out iReloadable);
 	#endregion
 
 	public override bool InstancePerEntity => true;
@@ -69,9 +74,24 @@ public class ReloadableGlobalItem : GlobalItem
 	public int capacity;
 	public int reloadTime;
 
+	/// <summary> Background reload time used for inventory reloading. </summary>
 	private int _hiddenReloadTime;
+	private int _reloadIdleTimer;
 
 	public override bool AppliesToEntity(Item entity, bool lateInstantiation) => MagazineByType.ContainsKey(entity.type);
+
+	public override GlobalItem Clone(Item from, Item to)
+	{
+		var clone = (ReloadableGlobalItem)base.Clone(from, to);
+
+		clone.capacity = capacity;
+		clone.reloadTime = reloadTime;
+
+		clone._hiddenReloadTime = _hiddenReloadTime;
+		clone._reloadIdleTimer = _reloadIdleTimer;
+
+		return clone;
+	}
 
 	public override void SetStaticDefaults() //Register all interface types during content loading
 	{
@@ -85,47 +105,57 @@ public class ReloadableGlobalItem : GlobalItem
 	public override void SetDefaults(Item entity)
 	{
 		if (HasMagazine(entity.type, out IReloadable iReloadable))
-			capacity = iReloadable.Magazine.FullCapacity;
+			capacity = iReloadable.Magazine.FullCapacity;	
 	}
 
-	public override bool AltFunctionUse(Item item, Player player) => capacity < (item.ModItem as IReloadable).Magazine.GetFullCapacity(player);
+	public override bool AltFunctionUse(Item item, Player player)
+	{
+		if (HasMagazine(item.type, out IReloadable iReloadable) && iReloadable.Magazine.ManualReload)
+			return capacity < iReloadable.Magazine.GetFullCapacity(player) && reloadTime <= 0;
+
+		return base.AltFunctionUse(item, player);
+	}
 
 	public override bool CanUseItem(Item item, Player player)
 	{
-		if (player.altFunctionUse == 2 && reloadTime == 0 && HasMagazine(item.type, out IReloadable iReloadable) && iReloadable.Magazine.ManualReload) //Manually prompted a reload
+		if (player.altFunctionUse == 2 && reloadTime <= 0 && HasMagazine(item.type, out IReloadable iReloadable) && iReloadable.Magazine.ManualReload) //Manually prompted a reload
 		{
 			StartReload(player, item);
 			return false;
 		}
 
 		ConsumedAmmo = false;
-		return capacity > 0;
+		return capacity > 0 && !IsReloading(player);
 	}
 
 	public override bool? UseItem(Item item, Player player)
 	{
-		SoundEngine.PlaySound(item.UseSound.Value with { Pitch = 1f - capacity / (float)(item.ModItem as IReloadable).Magazine.GetFullCapacity(player) }, player.Center);
-		Vector2 mouse = PlayerMouseHandler.GetMouse(player.whoAmI);
+		_reloadIdleTimer = 0;
 
+		Vector2 mouse = PlayerMouseHandler.GetMouse(player.whoAmI);
 		LastRotation = player.AngleTo(mouse);
 
-		if (capacity > 0)
-			reloadTime = 0; //Reset the reload animation in case the item was used
+		if (item.ModItem is IReloadable iReloadable)
+			iReloadable.PlayShootSound(item, player, 1f - capacity / (float)iReloadable.Magazine.GetFullCapacity(player));
 
 		return null;
 	}
 
 	public override void OnConsumeAmmo(Item weapon, Item ammo, Player player)
 	{
-		if (--capacity <= 0 && weapon.ModItem is IReloadable iReloadable) //Consume ammo from the magazine
-			reloadTime = iReloadable.Magazine.GetReloadDuration(player); //StartReload(player, weapon); //Queue a reload rather than starting one so the item animation has time to complete
-
+		capacity = Math.Max(0, capacity - 1);
 		ConsumedAmmo = true;
+
+		if (capacity <= 0 && reloadTime <= 0)
+		{
+			SoundEngine.PlaySound((player.selectedItem == InventorySlot) ? ReloadableItem.EmptyClipSound : ReloadableItem.EmptyMagazineSound, player.Center);
+			StartReload(player, weapon);
+		}
 	}
 
 	public override void HoldStyle(Item item, Player player, Rectangle heldItemFrame)
 	{
-		if (IsReloading(player))
+		if (IsReloading(player) && player.selectedItem != InventorySlot)
 		{
 			float rotation = LastRotation;
 			int direction = LastDirection;
@@ -142,36 +172,49 @@ public class ReloadableGlobalItem : GlobalItem
 	{
 		if (IsReloading(player))
 		{
-			item.holdStyle = ItemHoldStyleID.HoldFront;
-
-			if (item.ModItem is IReloadable iReloadable)
+			if (player.selectedItem == InventorySlot) //Item is being used from the inventory
 			{
-				IReloadable.ReloadContext context = (reloadTime >= iReloadable.Magazine.GetReloadDuration(player)) ? IReloadable.ReloadContext.Started : IReloadable.ReloadContext.Running;
+				item.holdStyle = ItemHoldStyleID.None;
+			}
+			else
+			{
+				item.holdStyle = ItemHoldStyleID.HoldFront;
 
-				if (--reloadTime <= 0) //Just ending
-					context = IReloadable.ReloadContext.Ended;
+				if (item.ModItem is IReloadable iReloadable) //Handle ALL OnReload functions
+				{
+					IReloadable.ReloadContext context = (reloadTime >= iReloadable.Magazine.GetReloadDuration(player)) ? IReloadable.ReloadContext.Started : IReloadable.ReloadContext.Running;
 
-				iReloadable.OnReload(item, player, context);
+					if (--reloadTime <= 0) //Just ending
+						context = IReloadable.ReloadContext.Ended;
+
+					iReloadable.OnReload(item, player, context);
+				}
 			}
 		}
 		else
 		{
 			item.holdStyle = ItemHoldStyleID.None;
+
+			if (item.ModItem is IReloadable iReloadable && capacity < iReloadable.Magazine.GetFullCapacity(player) && ++_reloadIdleTimer >= iReloadable.Magazine.IdleReloadDelay)
+			{
+				_reloadIdleTimer = 0;
+				StartReload(player, item);
+			}
 		}
 	}
 
 	public override void UpdateInventory(Item item, Player player)
 	{
 		MagazinePlayer mPlayer = player.GetModPlayer<MagazinePlayer>();
-		if (!player.ItemAnimationActive && reloadTime == 0 && mPlayer.ReloadingInInventory && item.ModItem is IReloadable iReloadable && capacity < iReloadable.Magazine.FullCapacity)
+		if (!player.ItemAnimationActive && reloadTime <= 0 && mPlayer.ReloadingInInventory && player.HeldItem != item && item.ModItem is IReloadable iReloadable && capacity < iReloadable.Magazine.GetFullCapacity(player))
 		{
-			if (_hiddenReloadTime == 0)
+			if (_hiddenReloadTime == 0) //Start the reload sequence
 			{
-				_hiddenReloadTime = (int)(iReloadable.Magazine.ReloadDuration * mPlayer.inventoryReloadMultiplier);
+				_hiddenReloadTime = (int)(iReloadable.Magazine.ReloadDuration * mPlayer.inventoryReloadMultiplier / iReloadable.Magazine.GetFullCapacity(player));
 			}
-			else if (_hiddenReloadTime-- == 1)
+			else if (_hiddenReloadTime-- == 1) //End the reload sequence
 			{
-				capacity = iReloadable.Magazine.FullCapacity;
+				capacity++;
 			}
 		}
 		else
@@ -180,7 +223,7 @@ public class ReloadableGlobalItem : GlobalItem
 		}
 	}
 
-	public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
+	public override void ModifyTooltips(Item item, List<TooltipLine> tooltips) //Display magazine capacity in tooltip
 	{
 		int index = tooltips.FindIndex(line => line.Mod.Equals("Terraria") && line.Name.Equals("Damage"));
 		if (index != -1 && item.ModItem is IReloadable iReloadable)
@@ -190,10 +233,7 @@ public class ReloadableGlobalItem : GlobalItem
 	public void StartReload(Player player, Item item)
 	{
 		if (item.ModItem is IReloadable iReloadable)
-		{
 			reloadTime = iReloadable.Magazine.GetReloadDuration(player);
-			//iReloadable.OnReload(item, player, IReloadable.ReloadContext.Started);
-		}
 	}
 }
 

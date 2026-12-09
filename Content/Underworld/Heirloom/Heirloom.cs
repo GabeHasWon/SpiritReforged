@@ -17,11 +17,6 @@ public class Heirloom : ReloadableItem
 {
 	private const int MAX_ARM_PULLBACK_TIMER = 15;
 
-	public static readonly SoundStyle ShellLoad = new("SpiritReforged/Assets/SFX/UI/Magazine/ShellLoad");
-
-	public static readonly Asset<Texture2D> Handle = DrawHelpers.RequestLocal<Heirloom>("Heirloom_Handle", false);
-	public static readonly Asset<Texture2D> Barrel = DrawHelpers.RequestLocal<Heirloom>("Heirloom_Barrel", false);
-
 	// For reload animation
 	// Each reload animation has 4 "keyframes" in which dust, sound effects, etc are played / spawned
 	// This array keeps track of them and is reset upon firing
@@ -34,6 +29,8 @@ public class Heirloom : ReloadableItem
 	public override IReloadable.MagazineInfo Magazine => new(2, 120, false);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Shell);
+
+	public override void SetStaticDefaults() => Main.RegisterItemAnimation(Type, new DrawAnimationVertical(2, 3) { NotActuallyAnimating = true });
 
 	public override void SetDefaults()
 	{
@@ -49,6 +46,14 @@ public class Heirloom : ReloadableItem
 
 	public override bool AltFunctionUse(Player player) => ReloadInfo.capacity == Magazine.GetFullCapacity(player); //Only let the player use the alternate use when at full magazine
 
+	public override void OnReload(Item item, Player player, IReloadable.ReloadContext context)
+	{
+		if (context == IReloadable.ReloadContext.Ended) //Reset effects
+			_reloadEffects = new bool[4];
+
+		base.OnReload(item, player, context);
+	}
+
 	public override bool? UseItem(Player player)
 	{
 		_reloadEffects = new bool[4];
@@ -57,10 +62,12 @@ public class Heirloom : ReloadableItem
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
+		var direction = Vector2.Normalize(velocity);
+
 		if (ContentSamples.ItemsByType[source.AmmoItemIdUsed].ModItem is IShotgunAmmo shotgunAmmo)
 			lastUsedAmmo = shotgunAmmo;
 
-		if (player.altFunctionUse == 2)
+		if (player.altFunctionUse == 2) //Double shot
 		{
 			int fullCapacity = Magazine.GetFullCapacity(player);
 			StatModifiers modifiers = new(
@@ -68,7 +75,7 @@ public class Heirloom : ReloadableItem
 				StatModifier.Default);
 
 			damage = (int)(damage * 0.94f); // 6% decrease in damage
-			player.velocity -= Vector2.Normalize(velocity) * 5f;
+			player.velocity -= direction * 5f;
 
 			ScreenshakeHelper.Shake(player.Center, -velocity, 4, 2, 10);
 			SoundEngine.PlaySound(Blunderbuss.Fire2, position);
@@ -81,10 +88,8 @@ public class Heirloom : ReloadableItem
 				if (i > 0)
 					player.PickAmmo(Item, out type, out float speed, out damage, out knockback, out _); //Only consume ammo after first shot
 			}
-
-			return false;
 		}
-		else
+		else //Single shot
 		{
 			StatModifiers modifiers = new(
 				StatModifier.Default,
@@ -115,23 +120,23 @@ public class Heirloom : ReloadableItem
 				ParticleRenderers.UnderProjectiles.Add(new BloomParticle(pos, vel, Color.DarkOrange.Additive() * 0.75f, 0.3f, 45, extraUpdateAction: p => p.Velocity *= 0.95f));
 				ParticleRenderers.UnderProjectiles.Add(new GlowParticle(pos, vel, Color.LightYellow.Additive(), 0.25f, 45, extraUpdateAction: p => p.Velocity *= 0.95f));
 
-				Dust.NewDustPerfect(barrelPosition + Main.rand.NextVector2Circular(4, 4), DustID.Torch, velocity.RotatedByRandom(0.6f) * Main.rand.NextFloat(1f, 6f), 0, default, Main.rand.NextFloat(1f, 3.5f)).noGravity = true;
+				Dust.NewDustPerfect(barrelPosition + Main.rand.NextVector2Circular(4, 4), DustID.Torch, direction.RotatedByRandom(0.6f) * Main.rand.NextFloat(1f, 6f), 0, default, Main.rand.NextFloat(1f, 3.5f)).noGravity = true;
 			}
 		}
 
 		for (int i = 0; i < 6; i++)
-			Dust.NewDustPerfect(barrelPosition + Main.rand.NextVector2Circular(3, 3), DustID.Torch, velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(1f, 5f), 0, default, Main.rand.NextFloat(1f, 2.5f)).noGravity = true;
+			Dust.NewDustPerfect(barrelPosition + Main.rand.NextVector2Circular(3, 3), DustID.Torch, direction.RotatedByRandom(0.3f) * Main.rand.NextFloat(1f, 5f), 0, default, Main.rand.NextFloat(1f, 2.5f)).noGravity = true;
 
 		for (int i = 0; i < 4; i++)
 		{
-			ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(barrelPosition + Main.rand.NextVector2Circular(8, 8), velocity.RotatedByRandom(0.3f) * Main.rand.NextFloat(3f), Color.Black * 0.4f, Main.rand.NextFloat(0.07f, 0.15f), EaseFunction.EaseQuadOut, 30 + Main.rand.Next(60), true)
+			ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(barrelPosition + Main.rand.NextVector2Circular(8, 8), direction.RotatedByRandom(0.3f) * Main.rand.NextFloat(3f), Color.Black * 0.4f, Main.rand.NextFloat(0.07f, 0.15f), EaseFunction.EaseQuadOut, 30 + Main.rand.Next(60), true)
 			{
 				Pixellate = true,
 				PixelDivisor = 3
 			});
 
-			ParticleRenderers.OverPlayers.Add(new CompositeSmoke(barrelPosition + Main.rand.NextVector2Circular(5, 5), velocity.RotatedByRandom(0.4f) * Main.rand.NextFloat(0.2f, 1f), Color.Black * 0.4f, 50 + Main.rand.Next(30)));
-			ParticleRenderers.OverPlayers.Add(new CompositeSmoke(barrelPosition + Main.rand.NextVector2Circular(5, 5), velocity.RotatedByRandom(0.4f) * Main.rand.NextFloat(2f, 5f), new Color(20, 20, 20) * 0.3f, 35 + Main.rand.Next(30), default, SmokeAction)
+			ParticleRenderers.OverPlayers.Add(new CompositeSmoke(barrelPosition + Main.rand.NextVector2Circular(5, 5), direction.RotatedByRandom(0.4f) * Main.rand.NextFloat(0.2f, 1f), Color.Black * 0.4f, 50 + Main.rand.Next(30)));
+			ParticleRenderers.OverPlayers.Add(new CompositeSmoke(barrelPosition + Main.rand.NextVector2Circular(5, 5), direction.RotatedByRandom(0.4f) * Main.rand.NextFloat(2f, 5f), new Color(20, 20, 20) * 0.3f, 35 + Main.rand.Next(30), default, SmokeAction)
 			{
 				Variant = CompositeSmoke.SmallVariant
 			});
@@ -152,7 +157,7 @@ public class Heirloom : ReloadableItem
 			return;
 
 		float shootRotation = ReloadInfo.LastRotation;
-		float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.ReloadDuration;
+		float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
 
 		float itemRotation = player.compositeBackArm.rotation + 1.5707964f * player.gravDir;
 		Vector2 itemPosition = player.MountedCenter;
@@ -206,7 +211,7 @@ public class Heirloom : ReloadableItem
 
 		if (animProgress > 0.55f && !_reloadEffects[1])
 		{
-			SoundEngine.PlaySound(ShellLoad with { Volume = 1f });
+			SoundEngine.PlaySound(ShellLoadSound);
 
 			armPullbackTimer = MAX_ARM_PULLBACK_TIMER;
 			_reloadEffects[1] = true;
@@ -214,7 +219,7 @@ public class Heirloom : ReloadableItem
 
 		if (animProgress > 0.7f && !_reloadEffects[2])
 		{
-			SoundEngine.PlaySound(ShellLoad with { Volume = 1f });
+			SoundEngine.PlaySound(ShellLoadSound);
 
 			armPullbackTimer = MAX_ARM_PULLBACK_TIMER;
 			_reloadEffects[2] = true;
@@ -222,7 +227,7 @@ public class Heirloom : ReloadableItem
 
 		if (animProgress > 0.9f && !_reloadEffects[3])
 		{
-			SoundEngine.PlaySound(Survivalist.EmptyMagazine, player.Center);
+			SoundEngine.PlaySound(EmptyMagazineSound, player.Center);
 			_reloadEffects[3] = true;
 		}
 	}
@@ -233,7 +238,7 @@ public class Heirloom : ReloadableItem
 			return;
 
 		float shootRotation = ReloadInfo.LastRotation;
-		float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.ReloadDuration;
+		float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
 
 		float rotation = shootRotation * player.gravDir - 1.5707964f;
 		float frontArmRotation = shootRotation * player.gravDir - 1.5707964f;
@@ -308,12 +313,12 @@ public class Heirloom : ReloadableItem
 		Player player = drawInfo.drawPlayer;
 		Vector2 origin = new(2, 18);
 
-		if (ReloadInfo.IsReloading(drawInfo.drawPlayer))
+		if (ReloadInfo.IsReloading(player))
 		{
-			Texture2D handle = Handle.Value;
-			Texture2D barrel = Barrel.Value;
+			Rectangle handleSource = drawData.texture.Frame(1, 3, 0, 1, 0, -2);
+			Rectangle barrelSource = drawData.texture.Frame(1, 3, 0, 2, 0, -2);
 
-			float animationProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.ReloadDuration;
+			float animationProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
 			float maxRotation = 1.1f * drawInfo.drawPlayer.direction;
 			float barrelRot = drawData.rotation;
 
@@ -335,28 +340,18 @@ public class Heirloom : ReloadableItem
 			Vector2 centerOrigin = new(24, 14);
 			Vector2 offset = new Vector2(22 * player.direction, -4).RotatedBy(drawData.rotation);
 
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { texture = handle }, player, origin, out _));
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { texture = barrel, rotation = barrelRot }, player, centerOrigin, out _, offset: offset));
+			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = handleSource }, player, origin, out _));
+			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = barrelSource, rotation = barrelRot }, player, centerOrigin, out _, offset: offset));
 		}
 		else if (player.ItemAnimationActive)
 		{
+			Rectangle source = drawData.texture.Frame(1, 3, 0, 0, 0, -2);
 			float progress = 1f - player.itemAnimation / (float)player.itemAnimationMax;
 
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData, player, origin, out float armRotation, new Recoil(EaseFunction.CompoundEase([EaseFunction.EaseCubicOut, EaseFunction.EaseSine]), 3, 1), new Vector2(10 * Math.Min(progress * 4, 1) - 10, 0).RotatedBy(drawData.rotation)));
+			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = source }, player, origin, out float armRotation, new Recoil(EaseFunction.CompoundEase([EaseFunction.EaseCubicOut, EaseFunction.EaseSine]), 3, 1), new Vector2(10 * Math.Min(progress * 4, 1) - 10, 0).RotatedBy(drawData.rotation)));
 			player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRotation);
 		}
 
 		return false;
-	}
-
-	public override ModItem Clone(Item newEntity)
-	{
-		var newItem = newEntity.ModItem as Heirloom;
-
-		newItem._reloadEffects = _reloadEffects;
-		newItem.lastUsedAmmo = lastUsedAmmo;
-		newItem.armPullbackTimer = armPullbackTimer;
-
-		return newEntity.ModItem;
 	}
 }

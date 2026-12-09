@@ -17,8 +17,6 @@ public class Pepperbox : ReloadableItem
 {
 	private class PepperboxFlash : Particle
 	{
-		public override string TexturePath => AssetLoader.EmptyTexture;
-
 		private readonly int _variant;
 
 		public PepperboxFlash(Vector2 position, Vector2 velocity, float scale, int maxTime)
@@ -41,17 +39,15 @@ public class Pepperbox : ReloadableItem
 
 		public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
 		{
-			var texture = Texture;
-			var bloom = AssetLoader.LoadedTextures["Bloom"].Value;
-
-			var frame = texture.Frame(1, 3, 0, _variant);
+			Texture2D bloom = AssetLoader.LoadedTextures["Bloom"].Value;
+			Rectangle frame = Texture.Frame(1, 3, 0, _variant);
 
 			float progress = EaseFunction.EaseCircularOut.Ease(1f - Progress);
 
 			if (progress > 0.9f)
 			{
 				float lerp = (progress - 0.9f) / 0.1f;
-				spriteBatch.Draw(texture, Position - Main.screenPosition, frame, Color * lerp, 0f, frame.Size() / 2f, MathHelper.Lerp(Scale, Scale * 0.75f, 1f - lerp), 0f, 0f);
+				spriteBatch.Draw(Texture, Position - Main.screenPosition, frame, Color * lerp, 0f, frame.Size() / 2f, MathHelper.Lerp(Scale, Scale * 0.75f, 1f - lerp), 0f, 0f);
 			}
 
 			spriteBatch.Draw(bloom, Position - Main.screenPosition, null, new Color(255, 150, 0, 0) * progress * 0.25f, 0f, bloom.Size() / 2f, MathHelper.Lerp(Scale, Scale * 0.75f, 1f - progress) * 0.33f, 0f, 0f);
@@ -84,6 +80,8 @@ public class Pepperbox : ReloadableItem
 		Item.value = Item.buyPrice(0, 5, 0, 0);
 		Item.rare = ItemRarityID.Blue;
 	}
+
+	public override void OnReload(Item item, Player player, IReloadable.ReloadContext context) => SequenceReload(player, 15, 30);
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
@@ -160,9 +158,9 @@ public class Pepperbox : ReloadableItem
 	public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
 	{
 		Player player = drawInfo.drawPlayer;
-		Vector2 origin = new(2, 18);
+		Vector2 origin = new(-4, 20);
 
-		if (ReloadInfo.IsReloading(drawInfo.drawPlayer))
+		if (ReloadInfo.IsReloading(player))
 		{
 			Rectangle handleSource = drawData.texture.Frame(1, 3, 0, 1, 0, -2);
 			Rectangle barrelSource = drawData.texture.Frame(1, 3, 0, 2, 0, -2);

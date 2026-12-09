@@ -12,7 +12,7 @@ public class HoloSight : ModItem
 
 	public override void UpdateEquip(Player player)
 	{
-		player.GetModPlayer<StatsPlayer>().Inaccuracy -= 0.2f;
+		player.GetModPlayer<StatsPlayer>().Inaccuracy -= 0.3f;
 		player.GetModPlayer<StatsPlayer>().ShotSpeed += 0.2f;
 		player.GetCritChance(DamageClass.Ranged) += 4;
 	}

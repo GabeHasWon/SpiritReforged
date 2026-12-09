@@ -14,7 +14,7 @@ public class MammothGun : ModItem
 		Item.DefaultToBow(50, 10, true);
 		Item.UseSound = new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunShoot", 3);
 		Item.useAmmo = AmmoID.Bullet;
-		Item.damage = 35;
+		Item.damage = 88;
 	}
 
 	public override bool? UseItem(Player player)
@@ -28,7 +28,7 @@ public class MammothGun : ModItem
 				Dust.NewDustPerfect(endPosition, Main.rand.NextFromList(DustID.Smoke, DustID.Torch), unit * Main.rand.NextFloat(), 150, Scale: Main.rand.NextFloat(1, 2)).noGravity = true;
 
 			Dust.NewDustPerfect(player.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, player.itemRotation), ModContent.DustType<ShellDust>(), new Vector2(-player.direction, -8));
-			SoundEngine.PlaySound(Luger.EmptyClip, player.Center);
+			SoundEngine.PlaySound(ReloadableItem.EmptyClipSound, player.Center);
 		}
 
 		return null;

@@ -1,5 +1,6 @@
 ﻿using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.ProjectileCommon;
+using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -23,16 +24,12 @@ public class Blunderbuss : ModItem
 
 	public override void SetDefaults()
     {
-        Item.width = Item.height = 12;
+		Item.DefaultToShotgun(80, 10);
         Item.damage = 11;
         Item.knockBack = 6.5f;
-        Item.useAnimation = Item.useTime = 80;
 		Item.UseSound = Fire;
-        Item.noMelee = true;
         Item.noUseGraphic = true;
-        Item.autoReuse = true;
         Item.rare = ItemRarityID.Blue;
-        Item.useStyle = ItemUseStyleID.Shoot;
 		Item.value = Item.buyPrice(0, 5, 0, 0);
 
 		if (NPC.downedBoss3)
@@ -41,24 +38,26 @@ public class Blunderbuss : ModItem
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
-		velocity *= 10f;
-
-		var unit = Vector2.Normalize(velocity);
+		var direction = Vector2.Normalize(velocity);
 		float fxDistance = 30;
 
 		SoundEngine.PlaySound(Fire2, position);
 
 		for (int i = 0; i < 10; i++)
-			Dust.NewDustPerfect(position + unit * fxDistance + Main.rand.NextVector2Unit() * Main.rand.NextFloat(12f),
-				DustID.Torch, unit * Main.rand.NextFloat(), 0, default, Main.rand.NextFloat(2f)).noGravity = true;
+			Dust.NewDustPerfect(position + direction * fxDistance + Main.rand.NextVector2Unit() * Main.rand.NextFloat(12f), DustID.Torch, direction * Main.rand.NextFloat(), 0, default, Main.rand.NextFloat(2f)).noGravity = true;
 		for (int i = 0; i < 15; i++)
-			Dust.NewDustPerfect(position + unit * fxDistance + Main.rand.NextVector2Unit() * Main.rand.NextFloat(10f),
-				DustID.Smoke, unit.RotatedByRandom(1f) * Main.rand.NextFloat(), 240, default, Main.rand.NextFloat(3f, 6f));
+			Dust.NewDustPerfect(position + direction * fxDistance + Main.rand.NextVector2Unit() * Main.rand.NextFloat(10f), DustID.Smoke, direction.RotatedByRandom(1f) * Main.rand.NextFloat(), 240, default, Main.rand.NextFloat(3f, 6f));
 
-		player.velocity -= velocity * .15f; //Player knockback
+		player.velocity -= velocity * 0.15f; //Player knockback
 
 		//Spawn a harmless animated projectile
-		Projectile.NewProjectile(source, position, unit, ModContent.ProjectileType<BlunderbussProj>(), 0, 0, player.whoAmI);
+		Projectile.NewProjectile(source, position, direction, ModContent.ProjectileType<BlunderbussProj>(), 0, 0, player.whoAmI);
+
+		StatModifiers modifiers = new(
+			StatModifier.Default,
+			StatModifier.Default);
+
+		ShotgunGlobalItem.ShotgunShoot(modifiers, source, position, velocity, type, damage, knockback);
 		return false;
 	}
 }

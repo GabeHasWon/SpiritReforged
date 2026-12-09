@@ -20,10 +20,11 @@ public class TwinMill : ReloadableItem
 
 	public override void SetDefaults()
 	{
-		Item.DefaultToBow(44, 10, true);
+		Item.DefaultToBow(53, 10, true);
 		Item.UseSound = new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunShoot", 3);
 		Item.useAmmo = AmmoID.Bullet;
-		Item.damage = 28;
+		Item.damage = 37;
+		Item.knockBack = 3;
 	}
 
 	public override bool? UseItem(Player player)
