@@ -170,13 +170,13 @@ public abstract class ReloadableItem : ModItem, IReloadable
 	/// <param name="repeatingAction"></param>
 	public void SequenceReload(Player player, int startTime, int endTime, Action<Player> repeatingAction = null)
 	{
-		float capacity = Magazine.GetFullCapacity(player);
+		int capacity = Magazine.GetFullCapacity(player);
 		int duration = Magazine.GetReloadDuration(player);
 		int reloadTime = duration - ReloadInfo.reloadTime;
 
 		if (reloadTime > startTime && reloadTime < duration - endTime) //Reload one shot at a time
 		{
-			if ((reloadTime - startTime + 1) % (int)((duration - endTime - startTime) / capacity) == 0)
+			if ((reloadTime - startTime + 1) % (int)((duration - endTime - startTime) / (float)capacity) == 0)
 			{
 				if (repeatingAction is Action<Player> action)
 				{
@@ -184,7 +184,9 @@ public abstract class ReloadableItem : ModItem, IReloadable
 				}
 				else //Default action
 				{
-					float pitch = MathHelper.Lerp(-0.25f, 0.25f, ++ReloadInfo.capacity / (float)capacity);
+					ReloadInfo.capacity = Math.Min(ReloadInfo.capacity + 1, capacity);
+
+					float pitch = MathHelper.Lerp(-0.25f, 0.25f, ReloadInfo.capacity / (float)capacity);
 					SoundEngine.PlaySound(ShellLoadSound with { Volume = 1.5f, Pitch = pitch }, player.Center);
 				}
 			}
