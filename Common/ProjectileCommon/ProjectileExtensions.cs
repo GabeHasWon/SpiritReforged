@@ -84,9 +84,7 @@ internal static class ProjectileExtensions
 		Utils.PlotTileLine(startCenter, oldCenter, width, cut);
 	}
 
-	/// <summary>
-	/// Draws the projectile similar to how vanilla would by default.
-	/// </summary>
+	/// <summary> Draws the projectile similar to how vanilla would by default. </summary>
 	/// <param name="proj">The projectile to draw.</param>
 	/// <param name="batch">The batch to draw from. If null, this method will use <see cref="Main"/>'s EntitySpriteDraw instead of <see cref="SpriteBatch"/>'s Draw.</param>
 	/// <param name="rot">The projectile's rotation. If null, uses the projectile's rotation.</param>
@@ -146,6 +144,12 @@ internal static class ProjectileExtensions
 					rotation ?? proj.oldRot[i], drawOrigin ?? proj.DrawFrame().Size() / 2, proj.scale,
 					effect ?? (proj.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None), 0);
 		}
+	}
+
+	public static void SetTrail(this Projectile projectile, int trailLength, int trailingMode = 0)
+	{
+		ProjectileID.Sets.TrailingMode[projectile.type] = trailingMode;
+		ProjectileID.Sets.TrailCacheLength[projectile.type] = trailLength;
 	}
 
 	/// <summary>

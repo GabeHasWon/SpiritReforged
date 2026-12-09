@@ -4193,3 +4193,8 @@ CannonballPickup: {
 	// DisplayName: Cannonball
 	// Tooltip: ""
 }
+
+Bazooka: {
+	// DisplayName: Bazooka
+	// Tooltip: ""
+}
