@@ -141,7 +141,7 @@ public class ShotgunGlobalItem : GlobalItem
 			StatModifiers ammoStats = ammo.Modifiers;
 			//Vector2 shellPos = position + new Vector2(item.width / 2, -8 * player.direction).RotatedBy(velocity.ToRotation());
 
-			for (int i = 0; i < ammoStats.GetShotCount(player, itemStats); i++)
+			for (int i = 0; i < Math.Max(ammoStats.GetShotCount(player, itemStats), 1); i++)
 				projectiles.Add(ammo.OnShoot(item, player, source, position, velocity.RotatedByRandom(ammoStats.GetShotSpread(player, itemStats)), type, damage, knockback, i));
 
 			//ParticleRenderers.OverPlayers.Add(new ShotgunShellParticle(shellPos,
