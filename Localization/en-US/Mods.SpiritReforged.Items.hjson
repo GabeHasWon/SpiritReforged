@@ -4096,7 +4096,7 @@ C4Item: {
 
 Bandolier: {
 	DisplayName: Bandolier
-	Tooltip: 
+	Tooltip:
 		'''
 		Increases magazine size and reload time
 		While not in use, magazine weapons reload slowly

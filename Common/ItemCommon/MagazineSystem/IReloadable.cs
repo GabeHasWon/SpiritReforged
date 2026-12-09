@@ -195,7 +195,7 @@ public class ReloadableGlobalItem : GlobalItem
 		{
 			item.holdStyle = ItemHoldStyleID.None;
 
-			if (item.ModItem is IReloadable iReloadable && ++_reloadIdleTimer >= iReloadable.Magazine.IdleReloadDelay)
+			if (item.ModItem is IReloadable iReloadable && capacity < iReloadable.Magazine.GetFullCapacity(player) && ++_reloadIdleTimer >= iReloadable.Magazine.IdleReloadDelay)
 			{
 				_reloadIdleTimer = 0;
 				StartReload(player, item);

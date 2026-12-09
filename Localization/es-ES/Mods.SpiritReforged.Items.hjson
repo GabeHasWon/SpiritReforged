@@ -4073,7 +4073,7 @@ TotalRecall: {
 
 LeatherSling: {
 	// DisplayName: Leather Sling
-	// Tooltip: Magazine weapons passively reload at a reduced rate
+	// Tooltip: While not in use, magazine weapons reload slowly
 }
 
 Lumberjack: {
@@ -4097,7 +4097,11 @@ C4Item: {
 
 Bandolier: {
 	// DisplayName: Bandolier
-	// Tooltip: ""
+	/* Tooltip:
+		'''
+		Increases magazine size and reload time
+		While not in use, magazine weapons reload slowly
+		''' */
 }
 
 Mac10: {
