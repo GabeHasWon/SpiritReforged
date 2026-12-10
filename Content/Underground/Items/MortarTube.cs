@@ -12,15 +12,13 @@ namespace SpiritReforged.Content.Underground.Items;
 
 public class MortarTube : ModItem
 {
-	public class MortarGlobalProjectile : GlobalProjectile
+	public class GrenadeProjectileLoader : ModSystem
 	{
 		private static readonly HashSet<int> GrenadeProjectiles = [];
 
-		public override bool InstancePerEntity => true;
+		public static bool IsGrenadeProjectile(int type) => GrenadeProjectiles.Contains(type);
 
-		private bool _firedFromMortar;
-
-		public override void SetStaticDefaults()
+		public override void PostSetupContent()
 		{
 			List<int> grenadeItems = [];
 			for (int type = 0; type < SpiritSets.Grenade.Length; type++)
@@ -38,8 +36,15 @@ public class MortarTube : ModItem
 				item.notAmmo = true;
 			}, grenadeItems.ToArray());
 		}
+	}
 
-		public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => GrenadeProjectiles.Contains(entity.type);
+	public class MortarGlobalProjectile : GlobalProjectile
+	{
+		public override bool InstancePerEntity => true;
+
+		private bool _firedFromMortar;
+
+		public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => GrenadeProjectileLoader.IsGrenadeProjectile(entity.type);
 
 		public override void OnSpawn(Projectile projectile, IEntitySource source)
 		{

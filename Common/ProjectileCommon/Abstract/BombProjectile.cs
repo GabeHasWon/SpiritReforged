@@ -86,7 +86,7 @@ public abstract class BombProjectile : ModProjectile
 	{
 		if (Main.rand.NextBool())
 		{
-			var position = Projectile.Center - (new Vector2(0, Projectile.height / 2 + 10) * Projectile.scale).RotatedBy(Projectile.rotation);
+			Vector2 position = Projectile.Center - (new Vector2(0, Projectile.height / 2) * Projectile.scale).RotatedBy(Projectile.rotation);
 
 			var dust = Dust.NewDustPerfect(position, DustID.Smoke, Main.rand.NextVector2Unit(), 100);
 			dust.scale = 0.1f + Main.rand.NextFloat(0.5f);

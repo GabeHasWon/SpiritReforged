@@ -4190,3 +4190,23 @@ Bazooka: {
 	DisplayName: Bazooka
 	Tooltip: ""
 }
+
+Bomblet: {
+	DisplayName: Bomblet
+	Tooltip: A small explosion that does not destroy tiles
+}
+
+Firecracker: {
+	DisplayName: Firecracker
+	Tooltip: ""
+}
+
+GasGrenade: {
+	DisplayName: Gas Grenade
+	Tooltip: ""
+}
+
+RubberGrenade: {
+	DisplayName: Rubber Grenade
+	Tooltip: ""
+}

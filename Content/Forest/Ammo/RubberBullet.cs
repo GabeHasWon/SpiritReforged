@@ -128,7 +128,7 @@ public class RubberBullet : ModItem
 		Item.shootSpeed = 5f;
 		Item.damage = 3;
 		Item.knockBack = 7;
-		Item.value = Item.buyPrice(copper: 15);
+		Item.value = Item.buyPrice(copper: 10);
 	}
 
 	public override void AddRecipes() => CreateRecipe(20).AddIngredient(ItemID.Gel).AddTile(TileID.Solidifier).Register();

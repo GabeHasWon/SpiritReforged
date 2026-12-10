@@ -15,7 +15,7 @@ namespace SpiritReforged.Content.Underground.Items;
 
 public class Pepperbox : ReloadableItem
 {
-	private class PepperboxFlash : Particle
+	public class PepperboxFlash : Particle
 	{
 		private readonly int _variant;
 
@@ -25,7 +25,6 @@ public class Pepperbox : ReloadableItem
 			Velocity = velocity;
 			Scale = scale;
 			MaxTime = maxTime;
-
 			Color = Color.White;
 
 			_variant = Main.rand.Next(3);

@@ -1,5 +1,4 @@
-﻿using Mono.Cecil;
-using SpiritReforged.Common.Easing;
+﻿using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon.Abstract;
 using SpiritReforged.Common.ItemCommon.MagazineSystem;
 using SpiritReforged.Common.ProjectileCommon;
@@ -96,20 +95,12 @@ public class Broadside : ReloadableItem
 	{
 		Item.DefaultToBow(30, 10, true);
 		Item.UseSound = SoundID.Item61;
-		Item.useAmmo = AmmoID.Bullet;
+		Item.useAmmo = ItemID.Grenade;
 		Item.damage = 30;
 		Item.shoot = ModContent.ProjectileType<BlackCannonball>();
 	}
 
-	public override void OnReload(Item item, Player player, IReloadable.ReloadContext context)
-	{
-		SequenceReload(player, 10, 20);
-	}
-
-	public override bool? UseItem(Player player)
-	{
-		return null;
-	}
+	public override void OnReload(Item item, Player player, IReloadable.ReloadContext context) => SequenceReload(player, 10, 20);
 
 	public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback) => type = Item.shoot;
 

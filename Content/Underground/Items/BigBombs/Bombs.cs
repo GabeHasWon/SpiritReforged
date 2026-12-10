@@ -46,6 +46,23 @@ public class Bomb : BombProjectile, ILargeExplosive
 			Rescale(Math.Min(Projectile.scale + 0.1f, 1)); //Resize logic
 	}
 
+	public override void FuseVisuals()
+	{
+		if (Main.rand.NextBool())
+		{
+			Vector2 position = Projectile.Center - (new Vector2(0, Projectile.height / 2) * Projectile.scale).RotatedBy(Projectile.rotation);
+
+			var dust = Dust.NewDustPerfect(position, DustID.Smoke, Main.rand.NextVector2Unit(), 100);
+			dust.scale = 0.1f + Main.rand.NextFloat(0.5f);
+			dust.fadeIn = 1.5f + Main.rand.NextFloat(0.5f);
+			dust.noGravity = true;
+
+			dust = Dust.NewDustPerfect(position, DustID.Torch, Main.rand.NextVector2Unit(), 100);
+			dust.scale = 1f + Main.rand.NextFloat(0.5f);
+			dust.noGravity = true;
+		}
+	}
+
 	public void Rescale(float value)
 	{
 		float oldScale = Projectile.scale;
