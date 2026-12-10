@@ -77,7 +77,7 @@ public partial class ModularGun : ModItem, IDrawPixelated
 
 	public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
 	{
-		Texture2D texture = TextureByName["pistolbody-squarebarrel"];
+		Texture2D texture = TextureByName["pistolbody/squarebarrel"];
 		spriteBatch.Draw(texture, position, texture.Frame(), drawColor, 0, origin, scale, 0, 0);
 
 		return false;

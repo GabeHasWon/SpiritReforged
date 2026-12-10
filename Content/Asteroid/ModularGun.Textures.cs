@@ -70,7 +70,7 @@ public partial class ModularGun : ModItem
 			var textureToCache = new Texture2D(Main.graphics.GraphicsDevice, width, height);
 			textureToCache.SetData(localColorData);
 
-			result.Add($"{parent.Identifier}-{child.Identifier}", textureToCache);
+			result.Add($"{parent.Identifier}/{child.Identifier}", textureToCache);
 		}
 
 		return result;
