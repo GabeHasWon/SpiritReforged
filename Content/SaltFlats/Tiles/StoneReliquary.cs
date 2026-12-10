@@ -10,6 +10,8 @@ public sealed class StoneReliquary : ChestTile, ICustomContainer, ILoadItem
 {
 	public void SetItemDefaults(ModItem item) => item.Item.value = Item.sellPrice(silver: 10);
 
+	public void AddItemRecipes(ModItem item) => item.CreateRecipe().AddIngredient(ItemID.StoneBlock, 15).AddRecipeGroup("Salt", 4).AddRecipeGroup(RecipeGroupID.IronBar, 2).AddTile(TileID.HeavyWorkBench).Register();
+
 	public override void SetStaticDefaults()
 	{
 		base.SetStaticDefaults();
@@ -55,7 +57,7 @@ public sealed class StoneReliquary : ChestTile, ICustomContainer, ILoadItem
 
 	public static bool HasChest(int i, int j, out Chest chest)
 	{
-		TileExtensions.GetTopLeft(ref i, ref j);
+		(i, j) = Helpers.GetTopLeft(i, j);
 		if (Chest.FindChest(i, j) is int search && search != -1)
 		{
 			chest = Main.chest[search];

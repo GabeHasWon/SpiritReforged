@@ -5,6 +5,7 @@
     <AssemblyName>SpiritReforged</AssemblyName>
     <LangVersion>12.0</LangVersion>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
   <ItemGroup>
 	  <Reference Include="NPCUtils">
@@ -24,6 +25,15 @@
 	  </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Content\Ziggurat\NPCs\SpookyMummy\Gores\" />
+    <Folder Include="Localization\de-DE\" />
+    <Folder Include="Content\Crossmod\Spooky\Tiles\Pots\Gores\" />
     <Folder Include="Localization\ru-RU\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="GitInfo" Version="3.6.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 </Project>

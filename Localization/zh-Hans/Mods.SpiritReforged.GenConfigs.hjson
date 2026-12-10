@@ -27,6 +27,7 @@ UI: {
 	Create: 保存为自定义预设
 	CantSave: （你无法保存默认预设）
 	Load: 加载自定义预设
+	LoadFolder: 加载预设文件夹
 	HoverDescription: 打开以配置来自魂灵新魄的世界生成的具体方面。
 	FailedToLoad: 预设不适用于此页面。预期页面：{0}
 	ConfigNotice:
@@ -35,7 +36,8 @@ UI: {
 		显示的值是游戏中随机取值时实际使用的范围。
 		'''
 	LoadError: 在加载（{0}）预设时发生了一个错误。请在Discord报告该错误（并查看client.log）：
-	Duplicate: （重复的预设未被添加）
+	Duplicate: （重复的预设未被添加 - {0}）
+	From: 来自
 }
 
 Pages: {
@@ -145,7 +147,7 @@ Pages: {
 
 			MaxSteps: {
 				DisplayName: "[i:SpiritReforged/SaltBlockReflectiveItem] 最大段数"
-				Tooltip: 盐滩中反射盐滩平原的最大数量。
+				Tooltip: 盐滩中反光盐滩平原的最大数量。
 			}
 
 			StupaChance: {
@@ -387,8 +389,8 @@ Pages: {
 			}
 
 			WaxScale: {
-				// DisplayName: WaxScale
-				// Tooltip: WaxScale
+				DisplayName: "[i:SpiritReforged/WaxPotItem] 蜡罐比例"
+				Tooltip: 蜡罐尝试生成的次数的倍率。
 			}
 		}
 
@@ -475,18 +477,18 @@ Pages: {
 			}
 
 			EnchantedWorkbenchChance: {
-				// DisplayName: "[i:SpiritReforged/EnchantedWorkbenchItem] (Houses) Workbench Chance"
-				// Tooltip: The denominator (1/x) of the chance for an Enchanted Workbench to spawn in an underground house.
+				DisplayName: "[i:SpiritReforged/EnchantedWorkbenchItem] （房屋）压蜡台几率"
+				Tooltip: 地下小屋中压蜡台生成的几率的分母（1/x）。
 			}
 
 			DisplayCaseChance: {
-				// DisplayName: "[i:SpiritReforged/DisplayCaseItem] (Houses) Display Case Chance"
-				// Tooltip: The denominator (1/x) of the chance for a Display Case to spawn in an underground house.
+				DisplayName: "[i:SpiritReforged/DisplayCaseItem] （房屋）展示柜几率"
+				Tooltip: 地下小屋中展示柜生成的几率的分母（1/x）。
 			}
 
 			MirrorRate: {
-				// DisplayName: "[i:SpiritReforged/EnchantedMirrorItem] (Decor) Mirror Rate"
-				// Tooltip: The multiplier to the maximum amount of Mirrors of Return that spawn in a world.
+				DisplayName: "[i:SpiritReforged/EnchantedMirrorItem] （装饰）镜子比率"
+				Tooltip: 世界中生成的返回之镜的最大数量的倍率。
 			}
 		}
 
@@ -637,6 +639,71 @@ Pages: {
 				DisplayName: "[i:SpiritReforged/LapisDresserItem] 梳妆台战利品数量"
 				Tooltip: 梳妆台中物品数量的范围值。
 			}
+
+			DebrisMinimum: {
+				DisplayName: "[i:3271] （废墟）最小残骸"
+				Tooltip: 生成的随机残骸的最小数量。
+			}
+
+			DebrisRange: {
+				DisplayName: "[i:3271] （废墟）残骸范围"
+				Tooltip: 生成的随机残骸的范围。
+			}
+
+			TopPlatChance: {
+				DisplayName: "[i:SpiritReforged/BronzePlatformItem] （废墟）顶部平台几率"
+				Tooltip: 结构顶部出现平台的几率。
+			}
+
+			BottomPlatChance: {
+				DisplayName: "[i:SpiritReforged/BronzePlatformItem] （废墟）底部平台几率"
+				Tooltip: 结构底部出现平台的几率。
+			}
+
+			FlagpoleChance: {
+				DisplayName: "[i:SpiritReforged/FlagRingItem] （废墟）旗杆几率"
+				Tooltip: 旗杆生成的几率。
+			}
+
+			FlagpoleCountMinimum: {
+				DisplayName: "[i:SpiritReforged/FlagRingItem] （废墟）旗杆最小数量"
+				Tooltip: 旗杆生成的最小数量。
+			}
+
+			FlagpoleCountRange: {
+				DisplayName: "[i:SpiritReforged/FlagRingItem] （废墟）旗杆数量范围"
+				Tooltip: 旗杆生成的范围。
+			}
+
+			FlagpoleHeightMin: {
+				DisplayName: "[i:SpiritReforged/FlagRingItem] （废墟）旗杆最小高度"
+				Tooltip: 旗杆的最小高度。
+			}
+
+			FlagpoleHeightRange: {
+				DisplayName: "[i:SpiritReforged/FlagRingItem] （废墟）旗杆高度范围"
+				Tooltip: 旗杆的高度范围。
+			}
+
+			PotMultiplier: {
+				DisplayName: "[i:SpiritReforged/PotsDesertItem] （废墟）罐子倍率"
+				Tooltip: 罐子生成的数量的倍率。
+			}
+
+			ChestChance: {
+				DisplayName: "[i:4267] （废墟）宝箱几率"
+				Tooltip: 宝箱生成的几率。
+			}
+
+			UncommonPotChance: {
+				DisplayName: "[i:SpiritReforged/BiomePotsDesertItem] （废墟）不常见的罐子几率"
+				Tooltip: 不常见的罐子生成的几率
+			}
+
+			AbovegroundPillarChance: {
+				DisplayName: "[i:SpiritReforged/RuinedSandstonePillarItem] （废墟）立地岩柱几率"
+				Tooltip: 额外的岩柱生成的几率。
+			}
 		}
 
 		Presets: {
@@ -683,8 +750,8 @@ Pages: {
 			}
 
 			GlowflowerChance: {
-				DisplayName: "[i:4045] （绿洲）发光花几率"
-				Tooltip: 发光花被放置的几率。
+				DisplayName: "[i:4045] （绿洲）光盏几率"
+				Tooltip: 光盏被放置的几率。
 			}
 
 			PineappleChance: {
@@ -723,16 +790,6 @@ Pages: {
 					非主要物品战利品池的归一化系数。
 					值越高，所有物品的抽取概率就越“平均”。
 					'''
-			}
-
-			ChestItemCountMin: {
-				DisplayName: "[i:1298] （绿洲）最小宝箱物品"
-				Tooltip: 地下绿洲的宝箱中出现的物品的最小数量。
-			}
-
-			ChestItemCountRange: {
-				DisplayName: "[i:1298] （绿洲）宝箱物品范围"
-				Tooltip: 追加到地下绿洲宝箱物品最小数量上的随机范围值。
 			}
 
 			FossilCount: {

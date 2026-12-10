@@ -1,18 +1,26 @@
 using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
-using SpiritReforged.Common.Particle;
+using SpiritReforged.Common.ModCompat;
+using SpiritReforged.Common.Multiplayer;
 using SpiritReforged.Common.ProjectileCommon;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.Graphics.Renderers;
 using Terraria.Graphics.Shaders;
 
 namespace SpiritReforged.Content.Glyphs.Blaze;
 
 public class BlazeGlyph : GlyphItem
 {
+	public const float MAX_CRIT_BONUS = 20f; // the critical strike chance bonus when the player is at 1hp
+	public const float MIN_CRIT_BONUS = 5f; // the critical strike chance bonus when the player is at full hp
+
+	public const float MAX_DAMAGE_BONUS = 0.4f; // the damage bonus when the player is at 1hp
+	public const float MIN_DAMAGE_BONUS = 0.1f; // the damage bonus when the player is at full hp
+
 	public sealed class BlazePlayer : ModPlayer
 	{
 		public override void UpdateBadLifeRegen()
@@ -22,7 +30,7 @@ public class BlazeGlyph : GlyphItem
 				if (Player.lifeRegen > 0)
 					Player.lifeRegen = 0;
 
-				Player.lifeRegen -= (int)Math.Max(6, Player.statLife * 0.1f);
+				Player.lifeRegen -= 8 + (int)(Player.statLife * 0.075f);
 			}
 		}
 
@@ -41,13 +49,19 @@ public class BlazeGlyph : GlyphItem
 		{
 			if (Player.HeldItem.GetGlyph().ItemType == ModContent.ItemType<BlazeGlyph>())
 			{
-				target.AddBuff(BuffID.OnFire, 90);
-
 				if (!Player.HasBuff<BlazeDebuff>())
-					SpawnHitEffects(Player.Center, -MathHelper.PiOver2, 1.5f);
+					BlazeHitEffects(Player.Center, -MathHelper.PiOver2, 1.5f);
 
+				target.AddBuff(BuffID.OnFire, 90);
 				Player.AddBuff(ModContent.BuffType<BlazeDebuff>(), 60);
-				SpawnHitEffects(target.Hitbox.ClosestPointInRect(Player.Center), target.DirectionTo(Player.Center).ToRotation());
+
+				Vector2 position = target.Hitbox.ClosestPointInRect(Player.Center);
+				float rotation = target.DirectionTo(Player.Center).ToRotation();
+
+				BlazeHitEffects(position, rotation, 1f);
+
+				if (Main.netMode != NetmodeID.SinglePlayer)
+					MultiplayerLoader.Send(nameof(BlazeHitEffects), -1, -1, position, rotation, 1f);
 			}
 		}
 
@@ -56,29 +70,37 @@ public class BlazeGlyph : GlyphItem
 			if (proj.GetGlyph().ItemType == ModContent.ItemType<BlazeGlyph>())
 			{
 				if (!Player.HasBuff<BlazeDebuff>())
-					SpawnHitEffects(Player.Center, -MathHelper.PiOver2, 1.5f);
+					BlazeHitEffects(Player.Center, -MathHelper.PiOver2, 1.5f);
 
 				target.AddBuff(BuffID.OnFire, 90);
-
 				Player.AddBuff(ModContent.BuffType<BlazeDebuff>(), 60);
-				SpawnHitEffects(proj.Center, proj.DirectionTo(Player.Center).ToRotation());
+
+				Vector2 position = proj.Center;
+				float rotation = proj.DirectionTo(Player.Center).ToRotation();
+
+				BlazeHitEffects(position, rotation, 1f);
+
+				if (Main.netMode != NetmodeID.SinglePlayer)
+					MultiplayerLoader.Send(nameof(BlazeHitEffects), -1, -1, position, rotation, 1f);
 			}
 		}
 
-		public void SpawnHitEffects(Vector2 position, float angle, float scale = 1f)
+		[NetSynced(true)]
+		public static void BlazeHitEffects(Vector2 position, float angle, float scale = 1f)
 		{
+			if (Main.dedServ)
+				return;
+
 			Color[] colors = [new(255, 200, 0, 100), new(255, 115, 0, 100), new(200, 3, 33, 100)];
 
-			ParticleHandler.SpawnParticle(new SharpStarParticle(position, Vector2.Zero, Color.DarkOrange.Additive(), 0.3f * scale, 30, 0)
+			ParticleRenderers.UnderNPCs.Add(new SharpStarParticle(position, Vector2.Zero, Color.DarkOrange.Additive(), 0.3f * scale, 30, 0)
 			{
-				Layer = ParticleLayer.BelowNPC,
 				Rotation = angle,
 				TimeActive = 5
 			});
 
-			ParticleHandler.SpawnParticle(new SharpStarParticle(position, Vector2.Zero, Color.LightYellow.Additive() * 0.2f * scale, 0.25f, 25, 0)
+			ParticleRenderers.UnderNPCs.Add(new SharpStarParticle(position, Vector2.Zero, Color.LightYellow.Additive() * 0.2f * scale, 0.25f, 25, 0)
 			{
-				Layer = ParticleLayer.BelowNPC,
 				Rotation = angle,
 				TimeActive = 5
 			});
@@ -93,34 +115,22 @@ public class BlazeGlyph : GlyphItem
 					dust.fadeIn = 1.1f;
 				dust.noLightEmittence = true;
 
-				var particle = new EmberParticle(position, Main.rand.NextVector2Circular(1f, 1f), Color.Orange, Main.rand.Next(colors), Main.rand.NextFloat(0.3f), 40, 5);
-				particle.OverrideDrawLayer(ParticleLayer.BelowNPC);
-				ParticleHandler.SpawnParticle(particle);
+				EmberParticle particle = new(position, Main.rand.NextVector2Circular(1f, 1f), Color.Orange, Main.rand.Next(colors), Main.rand.NextFloat(0.3f), 40, 5);
+				ParticleRenderers.UnderNPCs.Add(particle);
 
 				particle = new EmberParticle(position, angle.ToRotationVector2().RotatedByRandom(0.5f) * Main.rand.NextFloat(3f), Color.Orange, Main.rand.Next(colors), Main.rand.NextFloat(0.3f), 40, 5);
-				particle.OverrideDrawLayer(ParticleLayer.BelowNPC);
-				ParticleHandler.SpawnParticle(particle);
+				ParticleRenderers.UnderNPCs.Add(particle);
 
 				if (Main.rand.NextBool(3))
 				{
 					if (i == 0)
 						SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Projectile/ElectricZap") with { Volume = 0.15f, PitchVariance = 0.15f }, position);
 
-					ParticleHandler.SpawnParticle(new SmokeCloud(position, angle.ToRotationVector2().RotatedByRandom(0.5f) * Main.rand.NextFloat(1.5f), new Color(50, 50, 50, 155) * 0.15f, 0.15f * scale, EaseFunction.EaseQuadOut, 60, false)
-					{
-						Layer = ParticleLayer.BelowNPC
-					});
-
-					ParticleHandler.SpawnParticle(new SmokeCloud(position, angle.ToRotationVector2().RotatedByRandom(0.5f) * Main.rand.NextFloat(1.5f), new Color(50, 50, 50, 155) * 0.2f, 0.1f * scale, EaseFunction.EaseQuadOut, 60, false)
-					{
-						Layer = ParticleLayer.BelowNPC
-					});
+					ParticleRenderers.UnderNPCs.Add(new SmokeCloud(position, angle.ToRotationVector2().RotatedByRandom(0.5f) * Main.rand.NextFloat(1.5f), new Color(50, 50, 50, 155) * 0.15f, 0.15f * scale, EaseFunction.EaseQuadOut, 60, false));
+					ParticleRenderers.UnderNPCs.Add(new SmokeCloud(position, angle.ToRotationVector2().RotatedByRandom(0.5f) * Main.rand.NextFloat(1.5f), new Color(50, 50, 50, 155) * 0.2f, 0.1f * scale, EaseFunction.EaseQuadOut, 60, false));
 				}
 
-				ParticleHandler.SpawnParticle(new FireParticle(position, angle.ToRotationVector2().RotatedByRandom(0.5f) * Main.rand.NextFloat(3f), colors, 1, Main.rand.NextFloat(0.05f, 0.125f) * scale, EaseFunction.EaseQuadOut, 40)
-				{
-					Layer = ParticleLayer.BelowNPC
-				});
+				ParticleRenderers.UnderNPCs.Add(new FireParticle(position, angle.ToRotationVector2().RotatedByRandom(0.5f) * Main.rand.NextFloat(3f), colors, 1, Main.rand.NextFloat(0.05f, 0.125f) * scale, EaseFunction.EaseQuadOut, 40));
 			}
 		}
 	}
@@ -139,26 +149,22 @@ public class BlazeGlyph : GlyphItem
 
 		public override void Update(Player player, ref int buffIndex)
 		{
-			if (!Main.dedServ)
+			if (Main.dedServ)
+				return;
+
+			Color[] colors = [new(255, 200, 0, 100), new(255, 115, 0, 100), new(200, 3, 33, 100)];
+
+			if (Main.rand.NextBool())
 			{
-				Color[] colors = [new(255, 200, 0, 100), new(255, 115, 0, 100), new(200, 3, 33, 100)];
-
-				if (Main.rand.NextBool())
-				{
-					var particle = new EmberParticle(player.Center + Main.rand.NextVector2Circular(player.width / 2, player.height / 2), -Vector2.UnitY * Main.rand.NextFloat(0.5f, 2f), Color.Orange, Main.rand.Next(colors), Main.rand.NextFloat(0.3f), 40, 5);
-					particle.OverrideDrawLayer(ParticleLayer.BelowNPC);
-					ParticleHandler.SpawnParticle(particle);
-				}
-
-				if (Main.rand.NextBool(6))
-					ParticleHandler.SpawnParticle(new FireParticle(player.Center + Main.rand.NextVector2Circular(player.width / 2, player.height / 2), -Vector2.UnitY * Main.rand.NextFloat(0.5f, 2f), colors, 1, Main.rand.NextFloat(0.09f, 0.17f), EaseFunction.EaseQuadOut, 40)
-					{
-						Layer = ParticleLayer.BelowNPC
-					});
-
-				if (Main.rand.NextBool(4))
-					Dust.NewDustPerfect(player.Center + Main.rand.NextVector2Circular(player.width, player.height), DustID.Torch, -Vector2.UnitY * Main.rand.NextFloat(0.5f, 2f), 50, default, 2.5f).noGravity = true;
+				EmberParticle particle = new(player.Center + Main.rand.NextVector2Circular(player.width / 2, player.height / 2), -Vector2.UnitY * Main.rand.NextFloat(0.5f, 2f), Color.Orange, Main.rand.Next(colors), Main.rand.NextFloat(0.3f), 40, 5);
+				ParticleRenderers.UnderNPCs.Add(particle);
 			}
+
+			if (Main.rand.NextBool(6))
+				ParticleRenderers.UnderNPCs.Add(new FireParticle(player.Center + Main.rand.NextVector2Circular(player.width / 2, player.height / 2), -Vector2.UnitY * Main.rand.NextFloat(0.5f, 2f), colors, 1, Main.rand.NextFloat(0.09f, 0.17f), EaseFunction.EaseQuadOut, 40));
+
+			if (Main.rand.NextBool(4))
+				Dust.NewDustPerfect(player.Center + Main.rand.NextVector2Circular(player.width, player.height), DustID.Torch, -Vector2.UnitY * Main.rand.NextFloat(0.5f, 2f), 50, default, 2.5f).noGravity = true;
 		}
 	}
 
@@ -171,7 +177,7 @@ public class BlazeGlyph : GlyphItem
 		//Therefore, we need to bind the same shader twice to two different item ids, requiring the use of a dummy id
 		if (!Main.dedServ)
 		{
-			GameShaders.Armor.BindShader(ModContent.ItemType<ChromaticWax>(), new BlazeGlyphShaderData(AssetLoader.LoadedShaders["BlazeGlyphShader"], "mainPass", new(0.15f, 0.2f), false));
+			GameShaders.Armor.BindShader(ModContent.ItemType<ChromaticWaxShaderDummy>(), new BlazeGlyphShaderData(AssetLoader.LoadedShaders["BlazeGlyphShader"], "mainPass", new(0.15f, 0.2f), false));
 			GameShaders.Armor.BindShader(Type, new BlazeGlyphShaderData(AssetLoader.LoadedShaders["BlazeGlyphShader"], "mainPass", new(0.4f, 0.4f), true));
 		}			
 	}
@@ -186,11 +192,12 @@ public class BlazeGlyph : GlyphItem
 
 	protected override void OnApplyGlyph(Item item, IApplicationContext context)
 	{
-		item.damage += (int)Math.Round(item.damage * 0.25f);
-		item.crit += 10;
+		MoRHelper.OverrideElement(item, MoRHelper.Fire);
 
 		base.OnApplyGlyph(item, context);
 	}
+
+	protected override void OnRemoveGlyph(Item item, IApplicationContext context) => MoRHelper.OverrideElement(item, MoRHelper.Fire, -1);
 
 	public override void DrawHeldItem(ref PlayerDrawSet drawInfo, DrawData input)
 	{
@@ -199,7 +206,7 @@ public class BlazeGlyph : GlyphItem
 			Vector2 offset = Vector2.UnitX.RotatedBy(MathHelper.TwoPi * j / 8f) * 4;
 			DrawData item = input;
 			item.position += offset;
-			item.shader = GameShaders.Armor.GetShaderIdFromItemId(ModContent.ItemType<ChromaticWax>());
+			item.shader = GameShaders.Armor.GetShaderIdFromItemId(ModContent.ItemType<ChromaticWaxShaderDummy>());
 
 			drawInfo.DrawDataCache.Add(item);
 		}
@@ -287,37 +294,31 @@ public class BlazeGlyph : GlyphItem
 			Vector2 pos = item.Center + Main.rand.NextVector2Circular(item.width / 2, item.height / 2);
 			Vector2 velocity = Vector2.Zero;
 
-			var particle = new EmberParticle(pos, velocity, Color.Orange, Main.rand.Next(emberColors), 0.2f, 40);
-			particle.OverrideDrawLayer(ParticleLayer.AboveItem);
-			ParticleHandler.SpawnParticle(particle);
+			ParticleRenderers.OverItems.Add(new EmberParticle(pos, velocity, Color.Orange, Main.rand.Next(emberColors), 0.2f, 40));
 		}
 
 		if (Main.rand.NextBool(15))
 		{
 			Vector2 pos = item.Center + new Vector2(Main.rand.Next(-item.width / 4, item.width / 4), -Main.rand.Next(item.height / 4));
 
-			ParticleHandler.SpawnParticle(new SmokeCloud(pos, -Vector2.UnitY * Main.rand.NextFloat(2f), new Color(15, 15, 15, 255) * 0.25f, 0.07f, EaseFunction.EaseQuadOut, 60, false));
-			ParticleHandler.SpawnParticle(new SmokeCloud(pos, -Vector2.UnitY * Main.rand.NextFloat(2f), new Color(15, 15, 15, 255) * 0.5f, 0.05f, EaseFunction.EaseQuadOut, 60, false));
+			ParticleRenderers.UnderNPCs.Add(new SmokeCloud(pos, -Vector2.UnitY * Main.rand.NextFloat(2f), new Color(15, 15, 15, 255) * 0.25f, 0.07f, EaseFunction.EaseQuadOut, 60, false));
+			ParticleRenderers.UnderNPCs.Add(new SmokeCloud(pos, -Vector2.UnitY * Main.rand.NextFloat(2f), new Color(15, 15, 15, 255) * 0.5f, 0.05f, EaseFunction.EaseQuadOut, 60, false));
 
 			Color[] colors = [new(255, 200, 0, 100), new(255, 115, 0, 100), new(200, 3, 33, 100)];
-			ParticleHandler.SpawnParticle(new FireParticle(pos, -Vector2.UnitY * Main.rand.NextFloat(0.5f), colors, 1, Main.rand.NextFloat(0.05f, 0.125f), EaseFunction.EaseQuadOut, 40)
-			{
-				Layer = ParticleLayer.BelowSolid
-			});
+			ParticleRenderers.UnderSolids.Add(new FireParticle(pos, -Vector2.UnitY * Main.rand.NextFloat(0.5f), colors, 1, Main.rand.NextFloat(0.05f, 0.125f), EaseFunction.EaseQuadOut, 40));
 		}
 
 		if (Main.rand.NextBool(60))
 		{
 			Vector2 pos = item.Center + new Vector2(Main.rand.Next(-item.width / 4, item.width / 4), -Main.rand.Next(item.height / 4));
-
 			Vector2 velocity = -Vector2.UnitY * Main.rand.NextFloat(1.25f, 1.5f);
 
-			var particle = new EmberParticle(pos, velocity, Color.Orange, Main.rand.Next(emberColors), Main.rand.NextFloat(0.3f), 60, 5);
-			particle.OverrideDrawLayer(ParticleLayer.BelowProjectile);
-			ParticleHandler.SpawnParticle(particle);
+			ParticleRenderers.UnderProjectiles.Add(new EmberParticle(pos, velocity, Color.Orange, Main.rand.Next(emberColors), Main.rand.NextFloat(0.3f), 60, 5));
 		}
 	}
 
+	public override void ModifyGlyphedItemCrit(Player player, ref float crit) => crit += MathHelper.Lerp(MIN_CRIT_BONUS, MAX_CRIT_BONUS, 1f - player.statLife / (float)player.statLifeMax2);
+	public override void ModifyGlyphedItemDamage(Player player, ref StatModifier damage) => damage += MathHelper.Lerp(MIN_DAMAGE_BONUS, MAX_DAMAGE_BONUS, 1f - player.statLife / (float)player.statLifeMax2);
 	public override void GlyphShootEffects(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
 		if (Main.dedServ)
@@ -328,7 +329,7 @@ public class BlazeGlyph : GlyphItem
 		for (int i = 0; i < 3; i++)
 		{
 			Dust.NewDustPerfect(position + normalized * item.width, DustID.Torch, normalized.RotatedByRandom(0.4f) * Main.rand.NextFloat(5f), 70, default, 1.2f).noGravity = true;
-			ParticleHandler.SpawnParticle(new CurvingEmberParticle(position + normalized * item.width, normalized.RotatedByRandom(0.4f) * Main.rand.NextFloat(1.2f), Color.DarkOrange, 0.05f, 40, -Math.Sign(velocity.X), 20));
+			ParticleRenderers.UnderProjectiles.Add(new CurvingEmberParticle(position + normalized * item.width, normalized.RotatedByRandom(0.4f) * Main.rand.NextFloat(1.2f), Color.DarkOrange, 0.05f, 40, -Math.Sign(velocity.X), 20));
 		}
 	}
 
@@ -341,7 +342,9 @@ public class BlazeGlyph : GlyphItem
 
 public class BlazeGlyphShaderData(Asset<Effect> shader, string shaderPass, Vector2 colorMod, bool additive) : ArmorShaderData(shader, shaderPass)
 {
-	private Effect GetEffect => shader.Value;
+	private Effect GetEffect => _shader.Value;
+
+	private readonly Asset<Effect> _shader = shader;
 
 	public override void Apply(Entity entity, DrawData? drawData = null)
 	{

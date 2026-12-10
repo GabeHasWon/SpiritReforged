@@ -67,7 +67,7 @@ public class WindshearScepter : ModItem
 
 	public class CloudParticle(int style) : ABasicParticle
 	{
-		public static readonly Asset<Texture2D> Texture = DrawHelpers.RequestLocal(typeof(CloudParticle), "CloudParticle", false);
+		public static readonly Asset<Texture2D> Texture = Graphics.Tex("SpiritReforged/Content/Ziggurat/Windshear/CloudParticle");
 
 		public float Opacity;
 		public int TimeToLive = 60;
@@ -306,7 +306,7 @@ public class WindshearScepter : ModItem
 
 	public override void SetDefaults()
 	{
-		Item.damage = 28;
+		Item.damage = 22;
 		Item.mana = 10;
 		Item.knockBack = 6.5f;
 		Item.width = Item.height = 46;

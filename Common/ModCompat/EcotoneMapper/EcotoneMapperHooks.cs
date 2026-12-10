@@ -15,7 +15,7 @@ using Terraria.WorldBuilding;
 
 namespace SpiritReforged.Common.ModCompat.EcotoneMapper;
 
-internal class EcotoneMapperHooks : ModSystem 
+public class EcotoneMapperHooks : ModSystem 
 {
 	public readonly record struct EcotoneEntryPair(EcotoneBase Ecotone, EcotoneSurfaceMapping.EcotoneEntry Entry);
 
@@ -141,7 +141,7 @@ internal class EcotoneMapperHooks : ModSystem
 
 		int leftOffset = -274;
 
-		if (CrossMod.RussianTranslate.Enabled)
+		if (CrossMod.RussianLocalizable)
 		{
 			leftOffset = -334;
 		}

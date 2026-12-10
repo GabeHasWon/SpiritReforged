@@ -1,9 +1,8 @@
 using SpiritReforged.Common.ItemCommon;
-using SpiritReforged.Common.ItemCommon.Abstract;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat.Classic;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
+using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles;
 using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
@@ -11,7 +10,7 @@ using Terraria.GameContent.ItemDropRules;
 namespace SpiritReforged.Content.Ziggurat;
 
 [FromClassic("CleftHorn")]
-public class BangleOfStrength : EquippableItem
+public class BangleOfStrength : ModItem, IFlagged
 {
 	public sealed class BanglePlayer : ModPlayer
 	{
@@ -25,7 +24,7 @@ public class BangleOfStrength : EquippableItem
 
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
 		{
-			if (Player.HasEquip<BangleOfStrength>() && hit.DamageType.CountsAsClass(DamageClass.Melee) && _cooldown == 0)
+			if (Player.HasFlag<BangleOfStrength>() && hit.DamageType.CountsAsClass(DamageClass.Melee) && _cooldown == 0)
 			{
 				Projectile.NewProjectile(Player.GetSource_OnHit(target), target.Center, Vector2.Zero, ModContent.ProjectileType<BangleImpact>(), 50, 0, Player.whoAmI, target.whoAmI);
 				_cooldown = 200;
@@ -73,8 +72,8 @@ public class BangleOfStrength : EquippableItem
 					Vector2 velocity = Vector2.UnitX.RotatedBy(Projectile.rotation) * 0.1f;
 					int timeLeft = Projectile.timeLeft;
 
-					ParticleHandler.SpawnParticle(new ImpactLine(Projectile.Center, velocity, Color.PaleVioletRed.Additive(), Vector2.One * 1.2f, timeLeft));
-					ParticleHandler.SpawnParticle(new ImpactLine(Projectile.Center, velocity, Color.White.Additive(), Vector2.One, timeLeft));
+					ParticleRenderers.UnderProjectiles.Add(new ImpactLine(Projectile.Center, velocity, Color.PaleVioletRed.Additive(), Vector2.One * 1.2f, timeLeft));
+					ParticleRenderers.UnderProjectiles.Add(new ImpactLine(Projectile.Center, velocity, Color.White.Additive(), Vector2.One, timeLeft));
 
 					SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact, Projectile.Center);
 					SoundEngine.PlaySound(SoundID.DD2_WitherBeastCrystalImpact with { Pitch = -0.5f }, Projectile.Center);

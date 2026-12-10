@@ -1,39 +1,71 @@
 ﻿using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.Visuals.RenderTargets;
+using Terraria.Graphics.Renderers;
 
 namespace SpiritReforged.Common.Visuals;
 
 public interface IDrawPixelated
 {
-	public sealed class PixelatedDrawSystem : ModSystem
+	public sealed class PixelatedDrawLoader : ILoadable
 	{
 		public static readonly EasyTarget PixelTarget = new(new Vector2(0.5f));
 
-		public override void Load()
+		// Reusable collection to avoid allocation & resize allocation while drawing
+		private static readonly List<IDrawPixelated> _elements = new(20);
+
+		void ILoadable.Load(Mod mod)
 		{
 			TargetSetup.DrawIntoRendertargets += SetupPixelTarget;
 			On_Main.DrawItems += DrawPixelTarget;
 		}
+
+		void ILoadable.Unload() { }
 
 		private static void SetupPixelTarget()
 		{
 			SpriteBatch spriteBatch = Main.spriteBatch;
 			GraphicsDevice graphics = Main.graphics.GraphicsDevice;
 
-			graphics.SetRenderTarget(PixelTarget.Value);
-			graphics.Clear(Color.Transparent);
-			spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null);
-
-			graphics.BlendState = BlendState.AlphaBlend; //Required for prims
+			_elements.Clear(); //Setup queue
 
 			foreach (Item item in Main.ActiveItems)
 			{
 				if (item.ModItem is IDrawPixelated iDrawPixelated)
+					_elements.Add(iDrawPixelated);
+			}
+
+			foreach (Projectile projectile in Main.ActiveProjectiles)
+			{
+				if (projectile.ModProjectile is IDrawPixelated iDrawPixelated)
+					_elements.Add(iDrawPixelated);
+			}
+
+			foreach (ParticleRenderer renderer in ParticleRenderers.Renderers)
+			{
+				foreach (IParticle particle in renderer.Particles)
+				{
+					if (particle is IDrawPixelated iDrawPixelated)
+						_elements.Add(iDrawPixelated);
+				}
+			}
+
+			if (_elements.Count > 0) //Avoid restarting the spritebatch if there is nothing in queue
+			{
+				graphics.SetRenderTarget(PixelTarget.Value);
+				graphics.Clear(Color.Transparent);
+				spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null);
+
+				graphics.BlendState = BlendState.AlphaBlend; //Required for prims
+				DrawingPixelated = true;
+
+				foreach (IDrawPixelated iDrawPixelated in _elements)
 					iDrawPixelated.DrawPixelated(spriteBatch);
 			}
 
-			spriteBatch.End();
-			graphics.SetRenderTarget(null);
+				DrawingPixelated = false;
+				spriteBatch.End();
+				graphics.SetRenderTarget(null);
+			}
 		}
 
 		private static void DrawPixelTarget(On_Main.orig_DrawItems orig, Main self)
@@ -51,6 +83,9 @@ public interface IDrawPixelated
 			orig(self);
 		}
 	}
+
+	/// <summary> Whether pixelated effects are currently being drawn via <see cref="DrawPixelated"/>. </summary>
+	public static bool DrawingPixelated { get; private set; }
 
 	public void DrawPixelated(SpriteBatch spriteBatch);
 

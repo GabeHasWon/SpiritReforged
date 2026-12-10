@@ -6,10 +6,11 @@ using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
 using SpiritReforged.Common.ModCompat.Classic;
-using SpiritReforged.Common.Particle;
+using SpiritReforged.Common.ModCompat.LocalizationTools;
 using SpiritReforged.Common.PrimitiveRendering;
 using SpiritReforged.Common.PrimitiveRendering.PrimitiveShape;
 using SpiritReforged.Common.ProjectileCommon;
+using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Common.Visuals.Glowmasks;
 using SpiritReforged.Content.Particles;
@@ -23,6 +24,12 @@ using static SpiritReforged.Content.Glyphs.CelestialStamp;
 
 namespace SpiritReforged.Content.Glyphs;
 
+/// <summary> Empty item used solely to register the appropriate shader. </summary>
+public class ChromaticWaxShaderDummy : ModItem
+{
+	public override string Texture => base.Texture.Replace("ShaderDummy", "");
+}
+
 [FromClassic("Glyph")]
 public class ChromaticWax : ModItem
 {
@@ -32,9 +39,15 @@ public class ChromaticWax : ModItem
 	/// <summary> The item origin used for visual effects. </summary>
 	private Vector2 Center => Item.Center - Vector2.UnitY * EaseFunction.EaseSine.Ease((float)Main.timeForVisualEffects / 90f) * 3;
 
-	public static readonly Asset<Texture2D> WorldTexture = DrawHelpers.RequestLocal<ChromaticWax>("ChromaticWax_World", false);
+	public static readonly Asset<Texture2D> WorldTexture = Graphics.Tex("SpiritReforged/Content/Glyphs/ChromaticWax_World");
 
-	public override void SetStaticDefaults() => Item.ResearchUnlockCount = 5;
+	public override void SetStaticDefaults()
+	{
+		Item.ResearchUnlockCount = 5;
+
+		ItemLootDatabase.AddItemRule(ItemID.GoldenCrate, ItemDropRule.Common(Type, 6, 2, 3));
+		ItemLootDatabase.AddItemRule(ItemID.GoldenCrateHard, ItemDropRule.Common(Type, 6, 2, 3));
+	}
 
 	public override void SetDefaults()
 	{
@@ -48,7 +61,7 @@ public class ChromaticWax : ModItem
 	public override void Update(ref float gravity, ref float maxFallSpeed)
 	{
 		if (Main.rand.NextBool(10))
-			ParticleHandler.SpawnParticle(new EmberParticle(Center + Main.rand.NextVector2Circular(10, 10), Vector2.UnitY * -Main.rand.NextFloat(0.1f, 1f), SpecialColor, 1, 30, 2));
+			ParticleRenderers.OverItems.Add(new EmberParticle(Center + Main.rand.NextVector2Circular(10, 10), Vector2.UnitY * -Main.rand.NextFloat(0.1f, 1f), SpecialColor, 1, 30, 2));
 	}
 
 	public override void ModifyTooltips(List<TooltipLine> tooltips)
@@ -96,7 +109,7 @@ public class ChromaticWax : ModItem
 		float itemScale = scale;
 		float itemRotation = rotation;
 
-		DrawHelpers.DrawOutline(default, default, default, default, (offset) =>
+		Graphics.DrawOutline(default, default, default, default, (offset) =>
 			spriteBatch.Draw(texture, Center - Main.screenPosition + offset, null, Item.GetAlpha(SpecialColor.Additive()), itemRotation, texture.Size() / 2, itemScale, 0, 0));
 
 		Texture2D star = AssetLoader.LoadedTextures["StarChromatic"].Value;
@@ -132,7 +145,7 @@ public class GlyphGlobalNPC : GlobalNPC
 		// Crossmod Wax Drops
 		if (CrossMod.Thorium.Enabled)
 		{
-			if (CrossMod.Thorium.CheckFind("BlueHag", out ModNPC blueHag) && CrossMod.Thorium.CheckFind("GreenHag", out ModNPC greenHag) && CrossMod.Thorium.CheckFind("CyanHag", out ModNPC cyanHag) && CrossMod.Thorium.CheckFind("RedHag", out ModNPC redHag))
+			if (CrossMod.Thorium.TryFind("BlueHag", out ModNPC blueHag) && CrossMod.Thorium.TryFind("GreenHag", out ModNPC greenHag) && CrossMod.Thorium.TryFind("CyanHag", out ModNPC cyanHag) && CrossMod.Thorium.TryFind("RedHag", out ModNPC redHag))
 			{
 				int[] hags = { blueHag.Type, greenHag.Type, redHag.Type, cyanHag.Type };
 
@@ -140,23 +153,17 @@ public class GlyphGlobalNPC : GlobalNPC
 					npcLoot.Add(ItemDropRule.NormalvsExpert(ModContent.ItemType<ChromaticWax>(), 50, 40));
 			}
 
-			if (CrossMod.Thorium.CheckFind("Illusionist", out ModNPC illusionist))
+			if (CrossMod.Thorium.TryFind("Illusionist", out ModNPC illusionist) && npc.type == illusionist.Type)
 			{
-				if (npc.type == illusionist.Type)
-				{
-					npcLoot.Add(ItemDropRule.ByCondition(new Conditions.IsExpert(), ModContent.ItemType<ChromaticWax>(), 1, 1, 2));
-					npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<ChromaticWax>()));
-				}
+				npcLoot.Add(ItemDropRule.ByCondition(new Conditions.IsExpert(), ModContent.ItemType<ChromaticWax>(), 1, 1, 2));
+				npcLoot.Add(ItemDropRule.ByCondition(new Conditions.NotExpert(), ModContent.ItemType<ChromaticWax>()));
 			}
 		}
 
 		if (CrossMod.Redemption.Enabled)
 		{
-			if (CrossMod.Redemption.CheckFind("MoonflareCaster", out ModNPC moonflareCaster))
-			{
-				if (npc.type == moonflareCaster.Type)
-					npcLoot.Add(ItemDropRule.NormalvsExpert(ModContent.ItemType<ChromaticWax>(), 50, 40));
-			}
+			if (CrossMod.Redemption.TryFind("MoonflareCaster", out ModNPC moonflareCaster) && npc.type == moonflareCaster.Type)
+				npcLoot.Add(ItemDropRule.NormalvsExpert(ModContent.ItemType<ChromaticWax>(), 50, 40));
 		}
 	}
 
@@ -164,7 +171,7 @@ public class GlyphGlobalNPC : GlobalNPC
 	{
 		int stack = (int)Math.Max(npc.value / Item.gold, 3);
 
-		if (CrossMod.Fables.Enabled && CrossMod.Fables.TryFind("ScourgeVsScarab", out ModNPC _))
+		if (CrossMod.Fables.Enabled && CrossMod.Fables.TryFind("ScourgeVsScarab", out ModNPC modNPC) && npc.type == modNPC.Type)
 			stack = 10; //Override chromatic wax amount
 
 		return Item.NewItem(source, npc.Hitbox, new Item(ModContent.ItemType<ChromaticWax>(), stack + Main.rand.Next(0, 3)));
@@ -173,6 +180,21 @@ public class GlyphGlobalNPC : GlobalNPC
 
 public class GlyphGlobalProjectile : GlobalProjectile
 {
+	/// <summary> Stores active glyph effects from owned projectiles. </summary>
+	public sealed class ActiveGlyphPlayer : ModPlayer
+	{
+		public HashSet<GlyphItem.GlyphType> glyphEffects = [];
+		public bool reset;
+
+		public override void UpdateEquips()
+		{
+			if (reset)
+				glyphEffects.Clear();
+
+			reset = true;
+		}
+	}
+
 	public override bool InstancePerEntity => true;
 
 	public GlyphItem.GlyphType glyph;
@@ -207,21 +229,24 @@ public class GlyphGlobalProjectile : GlobalProjectile
 
 	public override void AI(Projectile projectile)
 	{
-		if (Main.dedServ || !ModContent.GetInstance<ReforgedClientConfig>().GlyphProjectileVisualEffects)
-			return;
-
-		if (projectile.GetGlyph() is GlyphItem.GlyphType glyph && glyph.ItemType > 0 && Main.player[projectile.owner].heldProj != projectile.whoAmI)
+		if (projectile.TryGetOwner(out Player owner) && projectile.GetGlyph() is GlyphItem.GlyphType glyph && glyph.ItemType > 0)
 		{
-			// Bee gun is just so many projectiles
-			if (projectile.type is ProjectileID.Bee or ProjectileID.GiantBee)
+			if ((projectile.minion || projectile.sentry) && owner.TryGetModPlayer(out ActiveGlyphPlayer activePlayer)) //Store the minion or sentry's active glyph
 			{
-				if (Main.rand.NextBool(10))
-					(ItemLoader.GetItem(glyph.ItemType) as GlyphItem).UpdateGlyphProjectile(projectile);
-			}	
-			else
-			{
-				(ItemLoader.GetItem(glyph.ItemType) as GlyphItem).UpdateGlyphProjectile(projectile);
+				activePlayer.glyphEffects.Add(new(glyph.ItemType));
+				activePlayer.reset = false; //Don't reset immediately
 			}
+
+			if (Main.dedServ || !ModContent.GetInstance<ReforgedClientConfig>().GlyphProjectileVisualEffects)
+				return;
+
+			if (owner.heldProj == projectile.whoAmI && projectile.ModProjectile is not BaseClubProj)
+				return; //Prevent held projectiles from spawning dusts unless they are clubs
+
+			int counts = owner.ownedProjectileCounts[projectile.type] - 1;
+
+			if (Main.rand.NextFloat() > Math.Min(counts / 10f, 0.9f)) //Reduce odds with inversely with projectile counts of the same type
+				(ItemLoader.GetItem(glyph.ItemType) as GlyphItem).UpdateGlyphProjectile(projectile);
 		}
 	}
 
@@ -264,10 +289,19 @@ public abstract class GlyphItem : ModItem
 		/// <summary> Applies the provided glyph effect to <paramref name="item"/>. </summary>
 		/// <param name="item"></param>
 		/// <param name="type"></param>
+		/// <param name="context"></param>
 		/// <returns> Whether <paramref name="type"/> was successfully applied. </returns>
 		public bool SetGlyph(Item item, GlyphType type, IApplicationContext context)
 		{
-			if (ItemLoader.GetItem(type.ItemType) is GlyphItem glyphItem && glyphItem.CanApplyGlyph(item))
+			if (ItemLoader.GetItem(type.ItemType) is GlyphItem g && type == default) // removing glyph
+				g.OnRemoveGlyph(item, context);
+
+			if (type.ItemType == ItemID.None)
+			{
+				Glyph = type; //Remove glyph
+				return true;
+			}
+			else if (ItemLoader.GetItem(type.ItemType) is GlyphItem glyphItem && glyphItem.CanApplyGlyph(item))
 			{
 				Glyph = type;
 				glyphItem.OnApplyGlyph(item, context);
@@ -291,7 +325,13 @@ public abstract class GlyphItem : ModItem
 
 		public override bool AllowPrefix(Item item, int pre) => !HasGlyph(out _) || ModContent.GetInstance<CelestialStampToggle>().Active();  //No glyph effect is present
 
-		public override bool CanReforge(Item item) => !HasGlyph(out _) || ModContent.GetInstance<CelestialStampToggle>().Active(); //No glyph effect is present
+		public override bool CanReforge(Item item)
+		{
+			if (HasGlyph(out _) && !ModContent.GetInstance<CelestialStampToggle>().Active())
+				SetGlyph(item, default, new ApplyContext()); //Remove the glyph
+
+			return true;
+		}
 
 		public override bool CanRightClick(Item item) => Main.mouseItem.ModItem is GlyphItem glyphItem && glyphItem.CanApplyGlyph(item);
 
@@ -317,6 +357,24 @@ public abstract class GlyphItem : ModItem
 				glyphItem.GlyphShootEffects(item, player, source, position, velocity, type, damage, knockback);
 
 			return base.Shoot(item, player, source, position, velocity, type, damage, knockback);
+		}
+
+		public override void ModifyWeaponCrit(Item item, Player player, ref float crit)
+		{
+			if (HasGlyph(out var glyphItem))
+				glyphItem.ModifyGlyphedItemCrit(player, ref crit);
+		}
+
+		public override void ModifyWeaponDamage(Item item, Player player, ref StatModifier damage)
+		{
+			if (HasGlyph(out var glyphItem))
+				glyphItem.ModifyGlyphedItemDamage(player, ref damage);
+		}
+
+		public override void ModifyWeaponKnockback(Item item, Player player, ref StatModifier knockback)
+		{
+			if (HasGlyph(out var glyphItem))
+				glyphItem.ModifyGlyphedItemKnockback(player, ref knockback);
 		}
 
 		public override bool ConsumeItem(Item item, Player player)
@@ -353,7 +411,7 @@ public abstract class GlyphItem : ModItem
 				{
 					glyphItem.DrawInWorld(item, spriteBatch, item.GetDrawParams(lightColor, rotation));
 					return false;
-				}			
+				}
 			}
 
 			return true;
@@ -369,7 +427,7 @@ public abstract class GlyphItem : ModItem
 				float iconScale = Main.inventoryScale;
 				Vector2 iconPosition = position + (new Vector2(slotDimensions / 2, slotDimensions / 2) - texture.Size() / 2 - new Vector2(4)) * iconScale;
 
-				DrawHelpers.DrawOutline(spriteBatch, texture, iconPosition, Color.White, (offset) =>
+				Graphics.DrawOutline(spriteBatch, texture, iconPosition, Color.White, (offset) =>
 					spriteBatch.Draw(texture, iconPosition + offset, null, Color.White.Additive() * ((1f + (float)Math.Sin(Main.timeForVisualEffects / 30f)) * 0.1f), 0, texture.Size() / 2, iconScale, 0, 0));
 
 				float progress = (float)_animationTime / AnimationTimeMax;
@@ -380,7 +438,7 @@ public abstract class GlyphItem : ModItem
 					Texture2D splashTexture = TextureAssets.Item[Glyph.ItemType].Value;
 					float splashScale = (Math.Max((progress - 0.7f) * 4, 0) + 1) * Main.UIScale;
 
-					DrawHelpers.DrawOutline(default, default, default, default, (offset) =>
+					Graphics.DrawOutline(default, default, default, default, (offset) =>
 						spriteBatch.Draw(splashTexture, position + offset, null, glyphItem.settings.Color.Additive(), 0, splashTexture.Size() / 2, EaseFunction.EaseQuinticOut.Ease(progress), 0, 0));
 
 					Effect blurEffect = AssetLoader.LoadedShaders["BlurLine"].Value;
@@ -448,14 +506,15 @@ public abstract class GlyphItem : ModItem
 	public readonly record struct GlyphType(int ItemType)
 	{
 		public string Name => ItemLoader.GetItem(ItemType)?.Name;
+		public bool Active => ItemType != ItemID.None;
 	}
 
 	public readonly record struct GlyphSettings(Color Color);
 
-	public LocalizedText Effect => this.GetLocalization("Effect");
 	public static LocalizedText Gain => Language.GetText(glyphLocalization + "Gain");
 	public static LocalizedText Target => Language.GetText(glyphLocalization + "Target");
 	public static LocalizedText Enchant => Language.GetText(glyphLocalization + "RightClick");
+	public LocalizedText Effect => this.GetLocalization("Effect");
 
 	public Asset<Texture2D> IconTexture
 	{
@@ -485,7 +544,13 @@ public abstract class GlyphItem : ModItem
 		Enchanter.SpecialShop.Add(Type, 3);
 	}
 
-	public virtual bool CanApplyGlyph(Item item) => item.damage > 0 && item.maxStack == 1 && item.TryGetGlobalItem(out GlyphGlobalItem glyphItem) && glyphItem.Glyph.ItemType != Type && !item.accessory;
+	public virtual bool CanApplyGlyph(Item item)
+	{
+		if (CrossMod.Classic.Enabled && (int)CrossMod.Classic.Instance.Call("getGlyph", item) != 0)
+			return false;
+
+		return item.damage > 0 && item.maxStack == 1 && item.TryGetGlobalItem(out GlyphGlobalItem glyphItem) && glyphItem.Glyph.ItemType != Type && !item.accessory;
+	}
 
 	/// <summary> Called when this glyph effect is applied to <paramref name="item"/>. </summary>
 	/// <param name="item"> The item being affected. </param>
@@ -499,13 +564,38 @@ public abstract class GlyphItem : ModItem
 			item.prefix = 0; //Don't clear prefix if the celestial stamp is active
 
 		item.ClearNameOverride();
-		item.SetNameOverride($"{Effect} " + item.Name);
+
+		string itemName = item.Name;
+
+		if (CrossMod.RussianLocalizable)
+			itemName = itemName.ToLowerInvariant();
+
+		string key = "Mods.SpiritReforged.Items.ChromaticWax.GlyphPrefixing";
+		string newName = Language.GetTextValue(key, GenderItemEffect(item, this.GetLocalizationKey("")), itemName);
+		item.SetNameOverride(newName);
 
 		if (item.rare < ItemRarityID.Purple)
 			item.rare++;
 
 		if (context is not SyncContext)
 			item.Refresh(false); //Always prompts a netsync
+	}
+
+	protected virtual void OnRemoveGlyph(Item item, IApplicationContext context) { }
+
+	private static string GenderItemEffect(Item item, string baseKey)
+	{
+		if (!CrossMod.RussianLocalizable)
+			return Language.GetTextValue(baseKey + "Effect");
+
+		string gender = RussianGendering.GetGender(item.type);
+		return gender switch
+		{
+			"Feminine" => Language.GetTextValue(baseKey + "Gendered.Fem"),
+			"Neuter" => Language.GetTextValue(baseKey + "Gendered.Neutral"),
+			"Plural" => Language.GetTextValue(baseKey + "Gendered.Plural"),
+			_ => Language.GetTextValue(baseKey + "Effect"),
+		};
 	}
 
 	public override void ModifyTooltips(List<TooltipLine> tooltips)
@@ -525,9 +615,14 @@ public abstract class GlyphItem : ModItem
 		});
 	}
 
+	public virtual void ModifyGlyphedItemCrit(Player player, ref float crit) { }
+	public virtual void ModifyGlyphedItemDamage(Player player, ref StatModifier damage) { }
+	public virtual void ModifyGlyphedItemKnockback(Player player, ref StatModifier knockBack) { }
+
 	/// <summary> Used to modify drawing of glyph-affected items in the world. </summary>
 	/// <param name="item"> The item being drawn. </param>
 	/// <param name="spriteBatch"> The SpriteBatch being used. </param>
+	/// <param name="parameters"> The parameters used for drawing this item by default. </param>
 	public virtual void DrawInWorld(Item item, SpriteBatch spriteBatch, ItemMethods.ItemDrawParams parameters) => parameters.Draw();
 
 	public virtual void UpdateInWorld(Item item, ref float gravity, ref float maxFallSpeed) { }

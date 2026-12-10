@@ -31,10 +31,7 @@ public class Jerboa : ModNPC
 
 	public override void SetStaticDefaults()
 	{
-		//Add critter item defaults
-		ItemEvents.CreateItemDefaults(
-			this.AutoItemType(),
-			static item => item.value = Item.sellPrice(0, 0, 0, 45));
+		CreateItemDefaults();
 
 		Main.npcFrameCount[Type] = 13; //Rows
 		Main.npcCatchable[Type] = true;
@@ -59,6 +56,13 @@ public class Jerboa : ModNPC
 		AIType = -1;
 		SpawnModBiomes = [ModContent.GetInstance<SavannaBiome>().Type];
 	}
+
+	public virtual void CreateItemDefaults() =>
+		//Add critter item defaults
+		ItemEvents.CreateItemDefaults(
+			this.AutoItemType(),
+			static item => item.value = Item.sellPrice(0, 0, 0, 45)
+	);
 
 	public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry) => bestiaryEntry.AddInfo(this, "");
 
@@ -223,11 +227,11 @@ public class Jerboa : ModNPC
 
 	public override float SpawnChance(NPCSpawnInfo spawnInfo)
 	{
-		if (spawnInfo.Common() && !spawnInfo.Water && spawnInfo.Player.InModBiome<SavannaBiome>())
+		if (spawnInfo.EventSafe() && !spawnInfo.Water && spawnInfo.Player.InModBiome<SavannaBiome>())
 		{
 			Tile tile = Main.tile[spawnInfo.SpawnTileX, spawnInfo.SpawnTileY];
 
-			if (tile.WallType == WallID.None && SceneTileCounter.GetSurvey<SavannaBiome>().tileTypes.Contains(spawnInfo.SpawnTileType))
+			if (tile.WallType == WallID.None && SceneTileCounter.GetSurvey<SavannaBiome>().typesToRead.Contains(spawnInfo.SpawnTileType))
 				return 0.2f;
 		}
 
@@ -243,12 +247,13 @@ public class Jerboa : ModNPC
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
 	{
-		var texture = TextureAssets.Npc[Type].Value;
-		var source = NPC.frame with { Width = NPC.frame.Width - 2, Height = NPC.frame.Height - 2 }; //Remove padding
-		var position = NPC.Center - screenPos + new Vector2(0, NPC.gfxOffY - (source.Height - NPC.height) / 2 + 2);
-		var effects = (NPC.spriteDirection == 1) ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		Texture2D texture = TextureAssets.Npc[Type].Value;
+		Rectangle source = NPC.frame with { Width = NPC.frame.Width - 2, Height = NPC.frame.Height - 2 }; //Remove padding
+		Vector2 position = NPC.Center - screenPos + new Vector2(0, NPC.gfxOffY - (source.Height - NPC.height) / 2 + 2);
+		SpriteEffects effects = (NPC.spriteDirection == 1) ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
 		Main.EntitySpriteDraw(texture, position, source, NPC.DrawColor(drawColor), NPC.rotation, source.Size() / 2, NPC.scale, effects);
+
 		return false;
 	}
 }

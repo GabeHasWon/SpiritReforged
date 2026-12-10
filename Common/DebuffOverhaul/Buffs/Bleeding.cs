@@ -1,13 +1,13 @@
-﻿using SpiritReforged.Common.Particle;
+﻿using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles.Basic;
 
 namespace SpiritReforged.Common.DebuffOverhaul.Buffs;
 
 public class Bleeding : DoTExtension
 {
-    public override Settings LocalSettings => new(1f * VanillaScaling, (int)(800 * VanillaMaximum));
+    public override BuffSettings Settings => new(Category.Bleeding);
 
-    public override void Load() => BuffHandler.Register(this, BuffID.Bleeding);
+    public override void Load() => BuffHandler.Register(this, BuffID.Bleeding, BuffID.BloodButcherer);
 
     public override void PostDrawHealthBar(SpriteBatch spriteBatch, NPC npc, HealthBarHook.Options options)
     {
@@ -27,7 +27,7 @@ public class Bleeding : DoTExtension
         spriteBatch.Draw(bubble, endPosition, source, color * lightness, 0, source.Size() / 2, options.Scale, default, 0);
 
         if ((int)Main.timeForVisualEffects % 25 == 0 && fadeout == 1)
-            TerrariaParticles.OverHealthBars.Add(new DropParticle(40, color * lightness, npc)
+            ParticleRenderers.OverHealthBars.Add(new DropParticle(40, color * lightness, npc)
             {
                 LocalPosition = endPosition + Main.screenPosition - npc.Center,
                 Scale = new Vector2(0.7f) * options.Scale,

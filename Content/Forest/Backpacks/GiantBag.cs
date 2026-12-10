@@ -10,7 +10,7 @@ public class GiantBag : BackpackItem
 {
 	public sealed class GiantBagLayerFront : PlayerDrawLayer
 	{
-		public static readonly Asset<Texture2D> Texture = DrawHelpers.RequestLocal(typeof(GiantBag), "GiantBag_Front", false);
+		public static readonly Asset<Texture2D> Texture = Graphics.Tex("SpiritReforged/Content/Forest/Backpacks/GiantBag_Front");
 
 		public override Position GetDefaultPosition() => new BeforeParent(PlayerDrawLayers.Head);
 		protected override void Draw(ref PlayerDrawSet drawInfo)
@@ -22,7 +22,7 @@ public class GiantBag : BackpackItem
 
 	public sealed class GiantBagLayerBack : PlayerDrawLayer
 	{
-		public static readonly Asset<Texture2D> Texture = DrawHelpers.RequestLocal(typeof(GiantBag), "GiantBag_Back", false);
+		public static readonly Asset<Texture2D> Texture = Graphics.Tex("SpiritReforged/Content/Forest/Backpacks/GiantBag_Back");
 
 		public override Position GetDefaultPosition() => new AfterParent(PlayerDrawLayers.Backpacks);
 		protected override void Draw(ref PlayerDrawSet drawInfo)
@@ -62,7 +62,7 @@ public class GiantBag : BackpackItem
 	public override void SetDefaults()
 	{
 		Item.Size = new Vector2(34, 28);
-		Item.value = Item.buyPrice(0, 0, 5, 0);
+		Item.value = Item.sellPrice(0, 0, 0, 75);
 		Item.rare = ItemRarityID.Blue;
 
 		slotCount = 6;

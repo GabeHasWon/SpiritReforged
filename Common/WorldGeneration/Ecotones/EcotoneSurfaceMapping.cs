@@ -2,14 +2,15 @@
 using MonoMod.Cil;
 using MonoMod.RuntimeDetour;
 using SpiritReforged.Common.ModCompat.EcotoneMapper;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Terraria.DataStructures;
 using Terraria.GameContent.Generation;
 using Terraria.IO;
+using Terraria.ModLoader.IO;
 using Terraria.WorldBuilding;
-using static SpiritReforged.Common.WorldGeneration.GenTypes;
 
 namespace SpiritReforged.Common.WorldGeneration.Ecotones;
 
@@ -84,6 +85,11 @@ public class EcotoneSurfaceMapping : ModSystem
 	public static readonly Dictionary<short, short> TotalSurfaceY = [];
 	public static readonly Dictionary<int, Dictionary<Point16, float>> CorruptAreas = [];
 
+	[WorldBound]
+	private readonly static List<EcotoneBase> SpawnedBases = [];
+
+	private readonly static List<string> UnloadedBases = [];
+
 	public static List<EcotoneEntry> Entries { get; internal set; } = [];
 
 	private static ILHook _modifyCorruptionHook = null!;
@@ -99,6 +105,58 @@ public class EcotoneSurfaceMapping : ModSystem
 
 	[UnsafeAccessor(UnsafeAccessorKind.StaticField, Name = "_vanillaGenPasses")]
 	private extern static ref Dictionary<string, GenPass> GetVanillaGenPasses(WorldGen? gen);
+
+	public static void AddSpawnedEcotone<T>() where T : EcotoneBase
+	{
+		if (!ContainsEcotone<T>())
+			SpawnedBases.Add(ModContent.GetInstance<T>());
+	}
+
+	public static bool ContainsEcotone<T>() where T : EcotoneBase => SpawnedBases.Any(x => x is T);
+	public static bool ContainsEcotone(string name) => SpawnedBases.Any(x => x.FullName == name);
+
+	public override void SaveWorldData(TagCompound tag)
+	{
+		var baseNames = SpawnedBases.Select(x => x.FullName).ToList();
+		baseNames.AddRange(UnloadedBases);
+		tag.Add("spawnedBases", baseNames);
+	}
+
+	public override void LoadWorldData(TagCompound tag)
+	{
+		IList<string> list = tag.GetList<string>("spawnedBases");
+		SpawnedBases.Clear();
+
+		foreach (string name in list)
+		{
+			if (ModContent.TryFind(name, out EcotoneBase ecotone))
+				SpawnedBases.Add(ecotone);
+			else
+				UnloadedBases.Add(name);
+		}
+	}
+
+	public override void NetSend(BinaryWriter writer)
+	{
+		int count = SpawnedBases.Count;
+		writer.Write((byte)count);
+
+		foreach (EcotoneBase ecotone in SpawnedBases)
+			writer.Write((byte)ecotone.Id);
+	}
+
+	public override void NetReceive(BinaryReader reader)
+	{
+		byte count = reader.ReadByte();
+
+		SpawnedBases.Clear();
+
+		for (int i = 0; i < count; ++i)
+		{
+			byte id = reader.ReadByte();
+			SpawnedBases.Add(EcotoneBase.Ecotones[id]);
+		}
+	}
 
 	public override void ClearWorld()
 	{
@@ -330,13 +388,27 @@ public class EcotoneSurfaceMapping : ModSystem
 		}
 
 		entry.Right = EcotoneEdgeDefinitions.GetEcotone("Ocean");
+
+		if (entry.End.X == 0)
+		{
+			int x = Main.maxTilesX - WorldGen.beachDistance - 20;
+			int y = 80;
+
+			while (!WorldGen.SolidOrSlopedTile(x, y) || WorldMethods.CloudsBelow(x, y, out _))
+				y++; // Skip over clouds
+
+			entry.End = new Point(x, y);
+		}
+
+		var lastX = entry.End.X;
 		AddEntry(entry);
 
 		EcotoneEntry rightEdge = new(entry.End, EcotoneEdgeDefinitions.GetEcotone("Ocean"));
 		rightEdge.Left = entry.Definition;
 		rightEdge.Right = EcotoneEdgeDefinitions.GetEcotone("Ocean");
 		rightEdge.End = new Point(Main.maxTilesX - Main.offLimitBorderTiles, 80);
-		ManuallyMapEntry(rightEdge, rightEdge.Start.X..(Main.maxTilesX - Main.offLimitBorderTiles));
+		ManuallyMapEntry(rightEdge, lastX..(Main.maxTilesX - Main.offLimitBorderTiles));
+
 		Entries.Add(rightEdge);
 
 		Entries = [.. Entries.OrderBy(x => x.Start.X)];
