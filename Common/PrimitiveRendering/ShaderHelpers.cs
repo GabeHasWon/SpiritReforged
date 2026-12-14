@@ -37,7 +37,7 @@ static partial class ShaderHelpers
 	{
 		view = Main.GameViewMatrix.TransformationMatrix;
 
-		if (IDrawPixelated.DrawingPixelated) //Effects are pixelated, apply the appropriate matrix
+		if (IDrawPixelated.DrawingPixelated || IDrawScanlines.DrawingScanlines) //Effects are pixelated, apply the appropriate matrix
 			view = Matrix.Identity;
 		else if (useUiMatrix)
 			view = Main.UIScaleMatrix;
@@ -47,7 +47,7 @@ static partial class ShaderHelpers
 
 	public static void GetProjection(out Matrix projection)
 	{
-		if (IDrawPixelated.DrawingPixelated)
+		if (IDrawPixelated.DrawingPixelated || IDrawScanlines.DrawingScanlines)
 			projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, 0, 1);
 		else
 			projection = Matrix.CreateOrthographicOffCenter(0, Main.graphics.GraphicsDevice.Viewport.Width, Main.graphics.GraphicsDevice.Viewport.Height, 0, 0, 1);

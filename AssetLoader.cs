@@ -91,7 +91,7 @@ internal sealed class AssetLoader : ILoadable
 	/// <param name="input"></param>
 	/// <param name="extensionType"></param>
 	/// <returns></returns>
-	private static string RemoveExtension(string input, string extensionType) => input[..^extensionType.Length];
+	public static string RemoveExtension(string input, string extensionType) => input[..^extensionType.Length];
 
 	/// <summary>
 	/// Removes the directories from the string used for the key- turning "Assets/Textures/Bloom" to "Bloom"
@@ -99,7 +99,7 @@ internal sealed class AssetLoader : ILoadable
 	/// <param name="input"></param>
 	/// <param name="directory"></param>
 	/// <returns></returns>
-	private static string RemoveDirectory(string input, string directory) => input[directory.Length..];
+	public static string RemoveDirectory(string input, string directory) => input[directory.Length..];
 
 	public void Unload()
 	{

@@ -1,5 +1,4 @@
-﻿using SpiritReforged.Common.Misc;
-using SpiritReforged.Common.Visuals.RenderTargets;
+﻿using SpiritReforged.Common.Visuals.RenderTargets;
 using Terraria.Graphics.Renderers;
 
 namespace SpiritReforged.Common.Visuals;
@@ -60,7 +59,6 @@ public interface IDrawPixelated
 
 				foreach (IDrawPixelated iDrawPixelated in _elements)
 					iDrawPixelated.DrawPixelated(spriteBatch);
-			}
 
 				DrawingPixelated = false;
 				spriteBatch.End();
