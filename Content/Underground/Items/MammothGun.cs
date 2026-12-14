@@ -53,7 +53,7 @@ public class MammothGun : ModItem
 		int direction = (drawData.effect == SpriteEffects.FlipHorizontally) ? -1 : 1;
 
 		Vector2 end = drawData.position + new Vector2((size.X - origin.X - 4) * direction, -6).RotatedBy(drawData.rotation);
-		float scale = Math.Max((player.itemAnimation / (float)player.itemAnimationMax - 0.9f) * 10f, 0);
+		float scale = Math.Max((player.itemAnimation / (float)player.itemAnimationMax - 0.9f) * 19f, 0);
 
 		drawInfo.DrawDataCache.Add(new(flash, end, null, Color.White.Additive(100), drawData.rotation, new Vector2((direction == -1) ? flash.Width : 0, flash.Height / 2), new Vector2(3 - scale, 1 * scale), drawData.effect, 0));
 
