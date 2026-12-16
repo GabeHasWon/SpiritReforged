@@ -48,12 +48,12 @@ public interface IDrawPixelated
 				}
 			}
 
-			if (_elements.Count > 0) //Avoid restarting the spritebatch if there is nothing in queue
-			{
-				graphics.SetRenderTarget(PixelTarget.Value);
-				graphics.Clear(Color.Transparent);
-				spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null);
+			graphics.SetRenderTarget(PixelTarget.Value);
+			graphics.Clear(Color.Transparent);
 
+			if (pixelQueue.Count > 0) //Avoid restarting the spritebatch if there is nothing in queue
+			{
+				spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null);
 				graphics.BlendState = BlendState.AlphaBlend; //Required for prims
 				DrawingPixelated = true;
 
@@ -62,8 +62,9 @@ public interface IDrawPixelated
 
 				DrawingPixelated = false;
 				spriteBatch.End();
-				graphics.SetRenderTarget(null);
 			}
+
+			graphics.SetRenderTarget(null);
 		}
 
 		private static void DrawPixelTarget(On_Main.orig_DrawItems orig, Main self)

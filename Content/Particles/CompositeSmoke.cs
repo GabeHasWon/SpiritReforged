@@ -1,6 +1,7 @@
 ﻿using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Common.Visuals.RenderTargets;
+using Terraria;
 using Terraria.Graphics.Renderers;
 
 namespace SpiritReforged.Content.Particles;
@@ -104,6 +105,9 @@ public class CompositeSmoke : Particle, CompositeRenderer.ICompositeRendering
 {
 	public readonly record struct RenderSettings(bool AddLight, bool UseLightColor, float BloomStrength);
 
+	/// <summary>A random-value shortcut for small <see cref="Variant"/>s.</summary>
+	public static int SmallVariant => Main.rand.Next(3, 6);
+
 	public readonly Action<Particle> Action;
 
 	public Entity Parent { get; private set; }
@@ -112,7 +116,7 @@ public class CompositeSmoke : Particle, CompositeRenderer.ICompositeRendering
 	private readonly RenderSettings _settings;
 	private Vector2 _offset; //Offset only when attached
 
-	public CompositeSmoke(Vector2 position, Vector2 velocity, Color color, int maxTime, RenderSettings settings, Action<Particle> extraUpdateAction = null)
+	public CompositeSmoke(Vector2 position, Vector2 velocity, Color color, int maxTime, RenderSettings settings = default, Action<Particle> extraUpdateAction = null)
 	{
 		Position = position;
 		Velocity = velocity;
@@ -129,7 +133,7 @@ public class CompositeSmoke : Particle, CompositeRenderer.ICompositeRendering
 	public CompositeSmoke AttachTo(Entity entity)
 	{
 		Parent = entity;
-		_offset = entity.Center - Position;
+		_offset = Position - entity.Center;
 
 		return this;
 	}
@@ -139,10 +143,7 @@ public class CompositeSmoke : Particle, CompositeRenderer.ICompositeRendering
 		base.Update(ref settings);
 
 		if (Parent != null)
-		{
-			Position = Parent.Center + _offset;
-			_offset -= Velocity;
-		}
+			Position = Parent.Center + (_offset += Velocity);
 
 		Velocity *= 0.98f;
 

@@ -130,6 +130,13 @@ EcotoneEdges: {
 	SaltFlats: "{$Ecotones.SaltFlatsEcotone}"
 }
 
-DamageClasses.HybridDamageClass.DisplayName: Daño de clase hibrida
+DamageClasses: {
+	HybridDamageClass.DisplayName: Daño de clase hibrida
+	// GreatshieldClass.DisplayName: "{$LegacyTooltip.2}"
+	// WrenchClass.DisplayName: "{$LegacyTooltip.53}"
+	// MagazineDamageClass.DisplayName: "{$LegacyTooltip.3}"
+	// ShotgunClass.DisplayName: "{$LegacyTooltip.3}"
+}
+
 BackpackPickupEnabled: Recolección directa: Activado
 BackpackPickupDisabled: Recolección directa: Desactivado

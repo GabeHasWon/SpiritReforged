@@ -5,6 +5,16 @@ CommonTooltips: {
 		取下背包前需要清空背包
 		'''
 	Shimmerable: "{0} 在微光中转化"
+	/* Wrench:
+		'''
+		Allows scrap to be collected from enemies
+		Hitting sentries grants temporary buffs at the cost of scrap
+		''' */
+	/* Greatshield:
+		'''
+		Hold <left> to block incoming damage
+		Gains increased damage with defense
+		''' */
 }
 
 Kelp: {
@@ -3155,8 +3165,8 @@ SaltGraveMarkerItem: {
 }
 
 NotSunItemIcon: {
-	DisplayName: 非日图标
-	Tooltip: ""
+	// DisplayName: Not Sun Item Icon
+	// Tooltip: ""
 }
 
 ChromaticWax: {
@@ -3824,67 +3834,182 @@ BoxOfSpareLimbs: {
 		'''
 }
 
+ScrapPickup: {
+	// DisplayName: Scrap
+	/* Tooltip:
+		'''
+		Used by various wrenches on sentries
+		'Sharp! (ow)'
+		''' */
+}
+
+CopperSpanner: {
+	// DisplayName: Copper Spanner
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+TinSpanner: {
+	// DisplayName: Tin Spanner
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+MagnetiteWrench: {
+	// DisplayName: Magnetite Wrench
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+LargeWrench: {
+	// DisplayName: Comically Large Wrench
+	/* Tooltip:
+		'''
+		{$CommonTooltips.Wrench}
+		Charged strikes move sentries to the cursor position
+		''' */
+}
+
+Overloader: {
+	// DisplayName: Overloader
+	/* Tooltip:
+		'''
+		Allows scrap to be collected from enemies
+		Hitting sentries consumes all scrap to create an explosion
+		''' */
+}
+
+StoneGreatshield: {
+	// DisplayName: Stonemason Greatshield
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+SpikedScutumPurple: {
+	// DisplayName: Spiked Scutum
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+SpikedScutumRed: {
+	// DisplayName: "{$SpikedScutumPurple.DisplayName}"
+	// Tooltip: "{$SpikedScutumPurple.Tooltip}"
+}
+
+Firewall: {
+	// DisplayName: Firewall
+	/* Tooltip:
+		'''
+		Hold <left> to block incoming damage and breath fire
+		Gains increased damage with defense
+		''' */
+}
+
+KiteShield: {
+	// DisplayName: Kite Shield
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+RhosRydd: {
+	// DisplayName: Rhos Rydd
+	/* Tooltip:
+		'''
+		Hold <left> to block incoming damage and perform a short-ranged dash
+		Gains increased damage with defense
+		''' */
+}
+
 LushWoodTrellisItem: {
-	DisplayName: 葱郁木藤架
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	// DisplayName: Lush Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
 LushWoodTrellisTwoItem: {
-	DisplayName: 十字葱郁木藤架
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
-}
-
-TrellisSpookyWoodVanillaItem: {
-	DisplayName: 阴森木藤架
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
-}
-
-TrellisTwoSpookyWoodVanillaItem: {
-	DisplayName: 十字阴森木藤架
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
-}
-
-GnarledRod: {
-	DisplayName: 曲枝钓竿
-	Tooltip: "{$ItemTooltip.CratePotion}"
-}
-
-GoldJerboaItem: {
-	DisplayName: 金跳鼠
-	Tooltip: ""
-}
-
-SavannaPlanterBoxItem: {
-	DisplayName: 稀树平原种植盆
-	Tooltip: ""
-}
-
-TrellisAshwoodItem: {
-	// DisplayName: Ash Wood Trellis
+	// DisplayName: Crossed Lush Wood Trellis
 	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
-TrellisDynastyWoodItem: {
-	// DisplayName: Dynasty Wood Trellis
-	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+Roromaraugi: {
+	// DisplayName: Roromaraugi
+	/* Tooltip:
+		'''
+		Hold <left> to parry incoming damage
+		Gains increased damage with defense
+		''' */
 }
 
-TrellisTwoAshwoodItem: {
-	// DisplayName: Crossed Ash Wood Trellis
-	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+StaminaRing: {
+	// DisplayName: Ring of Stamina
+	/* Tooltip:
+		'''
+		Increases Greatshield guard by {0}
+		Increases Greatshield guard regeneration speed by {1}%
+		''' */
 }
 
-TrellisTwoDynastyWoodItem: {
-	// DisplayName: Crossed Dynasty Wood Trellis
-	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+Vendetta: {
+	// DisplayName: Vendetta
+	/* Tooltip:
+		'''
+		Enemies that damage you are marked for a limited time
+		Marked enemies take {0}% more damage
+		''' */
 }
 
-ModularGun: {
-	// DisplayName: Modular Gun
+Pepperbox: {
+	// DisplayName: Pepperbox
 	// Tooltip: ""
 }
 
-ScrapPrinterItem: {
-	// DisplayName: Scrap Printer
+ShotgunAmmoType: {
+	// DisplayName: Shotgun Ammo Type
 	// Tooltip: ""
+}
+
+Shot: {
+	// DisplayName: Shot
+	// Tooltip: ""
+}
+
+ClockworkCane: {
+	// DisplayName: Clockwork Cane
+	/* Tooltip:
+		'''
+		Summons a spinning cog to dash at your enemies
+		Collects scrap from enemies while holding a wrench
+		''' */
+}
+
+ChokeTube: {
+	// DisplayName: Choke Tube
+	// Tooltip: Reduces the spread of shotgun weapons by 50%
+}
+
+LastWord: {
+	// DisplayName: Last Word
+	// Tooltip: The last bullet in your magazine deals 50% more damage
+}
+
+Buckshot: {
+	// DisplayName: Buckshot
+	// Tooltip: ""
+}
+
+SuperExtendoMags: {
+	// DisplayName: Super Extendo Mags
+	// Tooltip: ""
+}
+
+Lumberjack: {
+	// DisplayName: Lumberjack
+	// Tooltip: ""
+}
+
+Trickaxe: {
+	// DisplayName: Trickaxe
+	/* Tooltip:
+		'''
+		Mining tiles grants charges
+		<right> to fire an explosive charge
+		''' */
+}
+
+C4Item: {
+	// DisplayName: C4
+	// Tooltip: Destroys walls in a radius when interacted with
 }
