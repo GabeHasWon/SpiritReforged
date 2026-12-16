@@ -51,7 +51,7 @@ public interface IDrawPixelated
 			graphics.SetRenderTarget(PixelTarget.Value);
 			graphics.Clear(Color.Transparent);
 
-			if (pixelQueue.Count > 0) //Avoid restarting the spritebatch if there is nothing in queue
+			if (_elements.Count > 0) //Avoid restarting the spritebatch if there is nothing in queue
 			{
 				spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null);
 				graphics.BlendState = BlendState.AlphaBlend; //Required for prims

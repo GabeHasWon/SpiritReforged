@@ -4043,3 +4043,28 @@ C4Item: {
 	DisplayName: C4
 	Tooltip: Destroys walls in a radius when interacted with
 }
+
+ModularGun: {
+	DisplayName: Modular Gun
+	Tooltip: ""
+}
+
+ScrapPrinterItem: {
+	DisplayName: Scrap Printer Item
+	Tooltip: ""
+}
+
+TrellisDynastyWoodItem: {
+	DisplayName: Trellis Dynasty Wood Item
+	Tooltip: ""
+}
+
+TrellisTwoAshwoodItem: {
+	DisplayName: Trellis Two Ashwood Item
+	Tooltip: ""
+}
+
+TrellisTwoDynastyWoodItem: {
+	DisplayName: Trellis Two Dynasty Wood Item
+	Tooltip: ""
+}

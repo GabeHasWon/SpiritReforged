@@ -1,6 +1,8 @@
-﻿using SpiritReforged.Common.Easing;
+﻿using Microsoft.Xna.Framework.Graphics;
+using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
+using System;
 using System.IO;
 using System.Linq;
 using Terraria.DataStructures;
@@ -22,25 +24,39 @@ public partial class ModularGun : ModItem
 
 		public override bool? CanDamage() => false;
 
-		public override Configuration SetConfiguration() => throw new NotImplementedException();
-
-		/*public override IConfiguration SetConfiguration()
+		public override IConfiguration SetConfiguration()
 		{
 			PauseUseAnimation = false;
 			return new BasicConfiguration(Easing, 50, 10);
-		}*/
+		}
 
 		public override bool PreDraw(ref Color lightColor)
 		{
-			Texture2D texture = TextureAssets.Projectile[Type].Value;
-			SpriteEffects effects = (Projectile.spriteDirection == -1) ? SpriteEffects.FlipVertically : SpriteEffects.None;
-			Rectangle source = texture.Frame(1, 2, 0, 0, 0, -2);
-			Vector2 origin = new(12, (effects == SpriteEffects.FlipVertically) ? 6 : source.Height - 6); //The handle
-			Vector2 position = Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY);
+			if (Main.player[Projectile.owner].HeldItem.ModItem is ModularGun modularGun)
+			{
+				Texture2D texture = TextureByName[modularGun.Properties.Texture];
+				SpriteEffects effects = (Projectile.spriteDirection == -1) ? SpriteEffects.FlipVertically : SpriteEffects.None;
+				Rectangle source = texture.Frame();
 
-			Color color = Projectile.GetAlpha(lightColor);
+				Vector2 origin = new(12, (effects == SpriteEffects.FlipVertically) ? 6 : source.Height - 6); //The handle
+				Vector2 position = Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY);
+				Color color = Projectile.GetAlpha(lightColor);
 
-			Main.EntitySpriteDraw(texture, position, source, color, Projectile.rotation, origin, Projectile.scale, effects);
+				Main.EntitySpriteDraw(texture, position, source, color, Projectile.rotation, origin, Projectile.scale, effects);
+
+				Effect recolorShader = AssetLoader.LoadedShaders["ApplyPalette"].Value;
+
+				recolorShader.Parameters["recolorRamp"].SetValue(ColorPalette.Value);
+				recolorShader.Parameters["smoothRamp"].SetValue(modularGun.Properties.RampValue);
+
+				Main.spriteBatch.End();
+				Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, recolorShader, Main.GameViewMatrix.TransformationMatrix);
+
+				Main.spriteBatch.Draw(TextureByName[modularGun.Properties.MaskTexture], position, source, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
+
+				Main.spriteBatch.End();
+				Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+			}
 
 			return false;
 		}
@@ -180,7 +196,7 @@ public partial class ModularGun : ModItem
 		return false;
 	}
 
-	public void ApplyColorShader(SpriteBatch spriteBatch, Action action, bool useUIMatrix = false)
+	public void ApplyColorShader(SpriteBatch spriteBatch, Action action, bool useUIMatrix = false) //BATCH ME
 	{
 		Effect recolorShader = AssetLoader.LoadedShaders["ApplyPalette"].Value;
 

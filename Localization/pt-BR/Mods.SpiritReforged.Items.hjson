@@ -3911,6 +3911,36 @@ LushWoodTrellisTwoItem: {
 	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
+TrellisSpookyWoodVanillaItem: {
+	// DisplayName: Spooky Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoSpookyWoodVanillaItem: {
+	// DisplayName: Crossed Spooky Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+GnarledRod: {
+	// DisplayName: Gnarled Rod
+	// Tooltip: "{$ItemTooltip.CratePotion}"
+}
+
+GoldJerboaItem: {
+	// DisplayName: Gold Jerboa
+	// Tooltip: ""
+}
+
+SavannaPlanterBoxItem: {
+	// DisplayName: Savanna Planter Box
+	// Tooltip: ""
+}
+
+TrellisAshwoodItem: {
+	// DisplayName: Ash Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
 Roromaraugi: {
 	// DisplayName: Roromaraugi
 	/* Tooltip:
@@ -3999,4 +4029,29 @@ Trickaxe: {
 C4Item: {
 	// DisplayName: C4
 	// Tooltip: Destroys walls in a radius when interacted with
+}
+
+ModularGun: {
+	// DisplayName: Modular Gun
+	// Tooltip: ""
+}
+
+ScrapPrinterItem: {
+	// DisplayName: Scrap Printer Item
+	// Tooltip: ""
+}
+
+TrellisDynastyWoodItem: {
+	// DisplayName: Trellis Dynasty Wood Item
+	// Tooltip: ""
+}
+
+TrellisTwoAshwoodItem: {
+	// DisplayName: Trellis Two Ashwood Item
+	// Tooltip: ""
+}
+
+TrellisTwoDynastyWoodItem: {
+	// DisplayName: Trellis Two Dynasty Wood Item
+	// Tooltip: ""
 }
