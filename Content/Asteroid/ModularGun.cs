@@ -1,4 +1,6 @@
-﻿using SpiritReforged.Common.ItemCommon;
+﻿using SpiritReforged.Common.Easing;
+using SpiritReforged.Common.ItemCommon;
+using SpiritReforged.Common.ProjectileCommon.Abstract;
 using System.IO;
 using System.Linq;
 using Terraria.DataStructures;
@@ -10,6 +12,40 @@ namespace SpiritReforged.Content.Asteroid;
 
 public partial class ModularGun : ModItem
 {
+	public class ModularGunHeld : SwungProjectile
+	{
+		public static readonly PolynomialEase Easing = new(x => (float)(1 + (1.7 + 1) * Math.Pow(x - 1, 3) + 1.7 * Math.Pow(x - 1, 2)));
+
+		public override LocalizedText DisplayName => ModContent.GetInstance<ModularGun>().DisplayName;
+
+		public override string Texture => ModContent.GetInstance<ModularGun>().Texture;
+
+		public override bool? CanDamage() => false;
+
+		public override Configuration SetConfiguration() => throw new NotImplementedException();
+
+		/*public override IConfiguration SetConfiguration()
+		{
+			PauseUseAnimation = false;
+			return new BasicConfiguration(Easing, 50, 10);
+		}*/
+
+		public override bool PreDraw(ref Color lightColor)
+		{
+			Texture2D texture = TextureAssets.Projectile[Type].Value;
+			SpriteEffects effects = (Projectile.spriteDirection == -1) ? SpriteEffects.FlipVertically : SpriteEffects.None;
+			Rectangle source = texture.Frame(1, 2, 0, 0, 0, -2);
+			Vector2 origin = new(12, (effects == SpriteEffects.FlipVertically) ? 6 : source.Height - 6); //The handle
+			Vector2 position = Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY);
+
+			Color color = Projectile.GetAlpha(lightColor);
+
+			Main.EntitySpriteDraw(texture, position, source, color, Projectile.rotation, origin, Projectile.scale, effects);
+
+			return false;
+		}
+	}
+
 	public readonly record struct PropertyInfo
 	{
 		public readonly string Texture;
@@ -83,6 +119,8 @@ public partial class ModularGun : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToBow(20, 10, true);
+		Item.noUseGraphic = true;
+
 		Seed = Main.rand.Next(999);
 	}
 
@@ -112,6 +150,7 @@ public partial class ModularGun : ModItem
 		foreach (var modifier in Modifiers)
 			modifier.OnShoot(Item, player, source, position, velocity, type, damage, knockback);
 
+		SwungProjectile.Spawn(position, velocity, ModContent.ProjectileType<ModularGunHeld>(), damage, knockback, player, -0.5f, source, 0); //Spawn a visual projectile
 		return false;
 	}
 
