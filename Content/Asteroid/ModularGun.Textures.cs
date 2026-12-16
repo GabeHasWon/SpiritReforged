@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using SpiritReforged.Common.Visuals;
+using System.Linq;
 using System.Reflection;
 using Terraria.ModLoader.Core;
 
@@ -13,6 +14,8 @@ public partial class ModularGun : ModItem
 	}
 
 	public readonly record struct TextureSlice(Texture2D Texture, string Name, Point Connection, string Group, GroupFlags Flags = GroupFlags.Exclusive);
+
+	public static readonly Asset<Texture2D> ColorPalette = typeof(ModularGun).Texture("Palette");
 
 	/// <summary> A dictionary of all assembled textures by name. </summary>
 	public static Dictionary<string, Texture2D> TextureByName { get; private set; }
@@ -64,33 +67,34 @@ public partial class ModularGun : ModItem
 			TextureSlice parent = pair.Item1;
 			TextureSlice child = pair.Item2;
 
-			(int width, int height) = (parent.Texture.Width + child.Texture.Width, parent.Texture.Height + child.Texture.Height); //parent.Source; //ENSURE TEXTURE DIMENSIONS ARE PROPERLY SET
-			Color[] localColorData = new Color[width * height]; //The color of this specific slice to sample
+			(int width, int height) = 
+				(parent.Texture.Width + child.Texture.Width - (parent.Texture.Width - parent.Connection.X + child.Connection.X),
+				Math.Max(parent.Texture.Height, child.Texture.Height) + Math.Abs(parent.Connection.Y - child.Connection.Y));
+			var localColorData = new Color[width * height]; //The color of this specific slice to sample
+			Point posDelta = child.Connection - parent.Connection;
 
-			for (int x = 0; x < width; x++)
+			for (int x = 0; x < parent.Texture.Width; x++)
 			{
-				for (int y = 0; y < height; y++)
+				for (int y = 0; y < parent.Texture.Height; y++)
 				{
 					Color sample = SampleColor(new(x, y), parent);
+					int coordinate = x + Math.Max(posDelta.X, 0) + (y + Math.Max(posDelta.Y, 0)) * width; //x + y * width
 
 					if (sample != Color.Transparent)
-						localColorData[x + y * width] = sample;
+						localColorData[coordinate] = sample;
 				}
 			}
 
-			for (int x = 0; x < width; x++)
+			posDelta = parent.Connection - child.Connection;
+			for (int x = 0; x < child.Texture.Width; x++)
 			{
-				for (int y = 0; y < height; y++)
+				for (int y = 0; y < child.Texture.Height; y++)
 				{
 					Color sample = SampleColor(new(x, y), child);
+					int coordinate = x + Math.Max(posDelta.X, 0) + (y + Math.Max(posDelta.Y, 0)) * width;
 
 					if (sample != Color.Transparent)
-					{
-						Point offset = parent.Connection - child.Connection;
-
-						if (x + offset.X + (y + offset.Y) * width is int coordinate && coordinate > 0 && coordinate < localColorData.Length)
-							localColorData[coordinate] = sample;
-					}
+						localColorData[coordinate] = sample;
 				}
 			}
 
@@ -124,9 +128,7 @@ public partial class ModularGun : ModItem
 		for (int y = 0; y < texture.Height; y++)
 		{
 			for (int x = 0; x < texture.Width; x++)
-			{
 				result[x, y] = fullColor[x + y * texture.Width];
-			}
 		}
 
 		return result;

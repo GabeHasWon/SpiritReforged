@@ -54,7 +54,7 @@ public class LargeBeeParticle(Vector2 position, Vector2 velocity, float rotation
 		Vector2 anchorPosition = settings.AnchorPosition;
 		SpriteEffects flip = Velocity.X < 0 ? SpriteEffects.FlipHorizontally : 0f;
 
-		DrawHelpers.DrawOutline(offset =>
+		Graphics.DrawOutline(offset =>
 			spriteBatch.Draw(texture, Position + anchorPosition + offset, frame, Color.Black * fade * 0.3f, rotation, frame.Size() / 2, Scale, 0, 0));
 
 		spriteBatch.Draw(texture, Position + anchorPosition, frame, Lighting.GetColor(Position.ToTileCoordinates()) * fade, rotation, frame.Size() / 2, Scale, flip, 0);

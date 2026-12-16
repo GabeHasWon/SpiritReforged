@@ -10,7 +10,7 @@ sampler rampTex = sampler_state
     minfilter = LINEAR;
 };
 
-bool smoothRamp;
+float smoothRamp;
 
 float invlerp(float from, float to, float value)
 {
@@ -21,7 +21,7 @@ float invlerp(float from, float to, float value)
 float4 MainPS(float2 uv : TEXCOORD0, float4 vertexColor : COLOR0) : COLOR0
 {
     float2 brightnessAndOpacity = tex2D(baseTex, uv).ra;
-    float4 returnColor = tex2D(rampTex, float2(smoothRamp ? 0 : 1, brightnessAndOpacity.r));
+    float4 returnColor = tex2D(rampTex, float2(smoothRamp, brightnessAndOpacity.r));
     return returnColor * vertexColor * brightnessAndOpacity.g;
 }
 

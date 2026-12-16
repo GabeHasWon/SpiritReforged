@@ -39,7 +39,7 @@ public abstract class Particle : IPooledParticle, IParticle
 	}
 
 	/// <summary>The path of this particle's associated texture. Defaults to the full name of this particle file.</summary>
-	public virtual string TexturePath => DrawHelpers.RequestLocal(GetType(), GetType().Name);
+	public virtual string TexturePath => (GetType().Namespace + '.' + GetType().Name).Path();
 
 	/// <summary>The texture associated with this projectile, determined by <see cref="TexturePath"/>.</summary>
 	public Texture2D Texture

@@ -1,6 +1,4 @@
-﻿using SpiritReforged.Content.Ziggurat.Tiles.Chains;
-
-namespace SpiritReforged.Common.Visuals;
+﻿namespace SpiritReforged.Common.Visuals;
 
 public static class Graphics
 {
@@ -19,6 +17,7 @@ public static class Graphics
 	};
 
 	public delegate void ChromaticAction(Vector2 positionOffset, Color colorMod);
+
 	public static Color MulticolorLerp(float increment, params Color[] colors)
 	{
 		increment %= 0.999f;

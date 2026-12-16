@@ -70,7 +70,7 @@ public class ScrapPrinter : ModTile, ILoadItem
 		}
 	}
 
-	private void DrawGlowEffect(Vector2 position, Color color)
+	private static void DrawGlowEffect(Vector2 position, Color color)
 	{
 		(float left, float top, float right, float bottom) area = new(position.X - 20, position.Y - (24 + (int)(EaseFunction.EaseSine.Ease((float)Main.timeForVisualEffects / 80f) * 3)), position.X + 20, position.Y + 22);
 		short[] indices = [0, 1, 2, 1, 3, 2];
