@@ -1,8 +1,6 @@
-﻿using Microsoft.Xna.Framework.Graphics;
-using SpiritReforged.Common.Easing;
+﻿using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
-using System;
 using System.IO;
 using System.Linq;
 using Terraria.DataStructures;
