@@ -1,4 +1,5 @@
 using SpiritReforged.Common.Easing;
+using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.Visuals;
 using Terraria.DataStructures;
@@ -15,6 +16,8 @@ public class ScrapPrinter : ModTile, ILoadItem
 		Main.tileNoAttach[Type] = true;
 		Main.tileLavaDeath[Type] = true;
 
+		TileID.Sets.HasOutlines[Type] = true;
+		TileID.Sets.DisableSmartCursor[Type] = true;
 		TileHelperSets.TileGlowmask[Type] = Helpers.RequestGlowmask(this);
 
 		TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
@@ -26,7 +29,13 @@ public class ScrapPrinter : ModTile, ILoadItem
 		AddMapEntry(new Color(66, 76, 85), CreateMapEntryName());
 	}
 
-	public override void MouseOver(int i, int j) => base.MouseOver(i, j);
+	public override void MouseOver(int i, int j)
+	{
+		Player player = Main.LocalPlayer;
+		player.cursorItemIconEnabled = true;
+		player.cursorItemIconID = this.AutoItemType();
+		player.noThrow = 2;
+	}
 
 	public override bool RightClick(int i, int j) => base.RightClick(i, j);
 

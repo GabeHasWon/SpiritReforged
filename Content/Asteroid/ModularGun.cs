@@ -1,6 +1,10 @@
-﻿using SpiritReforged.Common.Easing;
+﻿using Mono.Cecil;
+using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
+using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
+using SpiritReforged.Common.Visuals;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using Terraria.DataStructures;
@@ -47,13 +51,15 @@ public partial class ModularGun : ModItem
 				recolorShader.Parameters["recolorRamp"].SetValue(ColorPalette.Value);
 				recolorShader.Parameters["smoothRamp"].SetValue(modularGun.Properties.RampValue);
 
-				Main.spriteBatch.End();
+				Main.spriteBatch.End(); //BATCH ME
 				Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, recolorShader, Main.GameViewMatrix.TransformationMatrix);
 
 				Main.spriteBatch.Draw(TextureByName[modularGun.Properties.MaskTexture], position, source, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
 
 				Main.spriteBatch.End();
 				Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
+
+				Main.EntitySpriteDraw(TextureByName[modularGun.Properties.GlowTexture], position, source, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, effects);
 			}
 
 			return false;
@@ -62,8 +68,7 @@ public partial class ModularGun : ModItem
 
 	public readonly record struct PropertyInfo
 	{
-		public readonly string Texture;
-		public readonly string MaskTexture;
+		public readonly string Texture, MaskTexture, GlowTexture;
 		public readonly float RampValue;
 
 		public PropertyInfo(int Seed)
@@ -76,9 +81,14 @@ public partial class ModularGun : ModItem
 			const string _mask = "_Mask";
 			MaskTexture = Texture.Insert(Texture.IndexOf('/'), _mask) + _mask;
 
+			const string _glow = "_Glow";
+			GlowTexture = Texture.Insert(Texture.IndexOf('/'), _glow) + _glow;
+
 			RampValue = random.NextFromList(0f, 0.5f, 1f);
 		}
 	}
+
+	public static readonly Asset<Texture2D> GearTexture = Main.Assets.Request<Texture2D>("Images/UI/Creative/Research_GearC");
 
 	/// <summary> A list of all possible modifiers. </summary>
 	public static readonly List<Modifier> ModifierPool = [];
@@ -101,30 +111,40 @@ public partial class ModularGun : ModItem
 	{
 		if (!Main.dedServ) //Causes freezing
 		{
-			Main.QueueMainThreadAction(() =>
-			{
-				(TextureSlice, TextureSlice)[] slices = GroupSlices(
-					new(_temporaryAssets["Handle0"].Value, "Handle0", new Point(20, 4), "A", GroupFlags.Exclusive),
-					new(_temporaryAssets["Handle1"].Value, "Handle1", new Point(20, 4), "A", GroupFlags.Exclusive),
-					new(_temporaryAssets["Handle2"].Value, "Handle2", new Point(20, 4), "A", GroupFlags.Exclusive),
-					new(_temporaryAssets["Handle3"].Value, "Handle3", new Point(16, 4), "A", GroupFlags.Exclusive),
-					new(_temporaryAssets["Head0"].Value, "Head0", new Point(2, 8), "A", GroupFlags.Inclusive),
-					new(_temporaryAssets["Head1"].Value, "Head1", new Point(2, 4), "A", GroupFlags.Inclusive),
-					new(_temporaryAssets["Head2"].Value, "Head2", new Point(2, 4), "A", GroupFlags.Inclusive),
-					new(_temporaryAssets["Head3"].Value, "Head3", new Point(6, 10), "A", GroupFlags.Inclusive),
+			List<(TextureSlice, TextureSlice)> composited = [];
 
-					new(_temporaryAssets["Handle0_Mask"].Value, "Handle0_Mask", new Point(20, 4), "M", GroupFlags.Exclusive), //Load all colorable masks
-					new(_temporaryAssets["Handle1_Mask"].Value, "Handle1_Mask", new Point(20, 4), "M", GroupFlags.Exclusive),
-					new(_temporaryAssets["Handle2_Mask"].Value, "Handle2_Mask", new Point(20, 4), "M", GroupFlags.Exclusive),
-					new(_temporaryAssets["Handle3_Mask"].Value, "Handle3_Mask", new Point(16, 4), "M", GroupFlags.Exclusive),
-					new(_temporaryAssets["Head0_Mask"].Value, "Head0_Mask", new Point(2, 8), "M", GroupFlags.Inclusive),
-					new(_temporaryAssets["Head1_Mask"].Value, "Head1_Mask", new Point(2, 4), "M", GroupFlags.Inclusive),
-					new(_temporaryAssets["Head2_Mask"].Value, "Head2_Mask", new Point(2, 4), "M", GroupFlags.Inclusive),
-					new(_temporaryAssets["Head3_Mask"].Value, "Head3_Mask", new Point(6, 10), "M", GroupFlags.Inclusive));
+			composited.AddRange(GroupSlices(
+				new(_temporaryAssets["Handle0"].Value, "Handle0", new Point(20, 4), GroupFlags.Exclusive),
+				new(_temporaryAssets["Handle1"].Value, "Handle1", new Point(20, 4), GroupFlags.Exclusive),
+				new(_temporaryAssets["Handle2"].Value, "Handle2", new Point(20, 4), GroupFlags.Exclusive),
+				new(_temporaryAssets["Handle3"].Value, "Handle3", new Point(16, 4), GroupFlags.Exclusive),
+				new(_temporaryAssets["Head0"].Value, "Head0", new Point(2, 8), GroupFlags.Inclusive),
+				new(_temporaryAssets["Head1"].Value, "Head1", new Point(2, 4), GroupFlags.Inclusive),
+				new(_temporaryAssets["Head2"].Value, "Head2", new Point(2, 4), GroupFlags.Inclusive),
+				new(_temporaryAssets["Head3"].Value, "Head3", new Point(6, 12), GroupFlags.Inclusive)));
 
-				TextureByName = InitializeTextures(slices);
-				_temporaryAssets = null;
-			});
+			composited.AddRange(GroupSlices( //Composite all colorable masks
+				new(_temporaryAssets["Handle0_Mask"].Value, "Handle0_Mask", new Point(20, 4), GroupFlags.Exclusive),
+				new(_temporaryAssets["Handle1_Mask"].Value, "Handle1_Mask", new Point(20, 4), GroupFlags.Exclusive),
+				new(_temporaryAssets["Handle2_Mask"].Value, "Handle2_Mask", new Point(20, 4), GroupFlags.Exclusive),
+				new(_temporaryAssets["Handle3_Mask"].Value, "Handle3_Mask", new Point(16, 4), GroupFlags.Exclusive),
+				new(_temporaryAssets["Head0_Mask"].Value, "Head0_Mask", new Point(2, 8), GroupFlags.Inclusive),
+				new(_temporaryAssets["Head1_Mask"].Value, "Head1_Mask", new Point(2, 4), GroupFlags.Inclusive),
+				new(_temporaryAssets["Head2_Mask"].Value, "Head2_Mask", new Point(2, 4), GroupFlags.Inclusive),
+				new(_temporaryAssets["Head3_Mask"].Value, "Head3_Mask", new Point(6, 12), GroupFlags.Inclusive)));
+
+			composited.AddRange(GroupSlices( //Composite all glowmasks
+				new(_temporaryAssets["Handle0"].Value, "Handle0_Glow", new Point(20, 4), GroupFlags.Exclusive | GroupFlags.Hidden),
+				new(_temporaryAssets["Handle1"].Value, "Handle1_Glow", new Point(20, 4), GroupFlags.Exclusive | GroupFlags.Hidden),
+				new(_temporaryAssets["Handle2_Glow"].Value, "Handle2_Glow", new Point(20, 4), GroupFlags.Exclusive),
+				new(_temporaryAssets["Handle3"].Value, "Handle3_Glow", new Point(16, 4), GroupFlags.Exclusive | GroupFlags.Hidden),
+				new(_temporaryAssets["Head0_Glow"].Value, "Head0_Glow", new Point(2, 8), GroupFlags.Inclusive),
+				new(_temporaryAssets["Head1_Glow"].Value, "Head1_Glow", new Point(2, 4), GroupFlags.Inclusive),
+				new(_temporaryAssets["Head2_Glow"].Value, "Head2_Glow", new Point(2, 4), GroupFlags.Inclusive),
+				new(_temporaryAssets["Head3_Glow"].Value, "Head3_Glow", new Point(6, 12), GroupFlags.Inclusive)));
+
+			Main.QueueMainThreadAction(() => TextureByName = InitializeTextures(composited.ToArray()));
+			_temporaryAssets = null;
 		}
 
 		//Populate modifier pool
@@ -133,6 +153,8 @@ public partial class ModularGun : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToBow(20, 10, true);
+		Item.damage = 10;
+		Item.knockBack = 3;
 		Item.noUseGraphic = true;
 
 		Seed = Main.rand.Next(999);
@@ -175,9 +197,11 @@ public partial class ModularGun : ModItem
 		Rectangle source = texture.Frame();
 
 		ItemSlot.DrawItem_GetColorAndScale(Item, Main.inventoryScale, ref drawColor, 32, ref source, out _, out scale);
+		origin = source.Size() / 2;
 
-		spriteBatch.Draw(texture, position, texture.Frame(), drawColor, 0, origin, scale, 0, 0);
+		spriteBatch.Draw(texture, position, source, drawColor, 0, origin, scale, 0, 0);
 		ApplyColorShader(spriteBatch, () => spriteBatch.Draw(TextureByName[Properties.MaskTexture], position, null, drawColor, 0, origin, scale, 0, 0), true);
+		spriteBatch.Draw(TextureByName[Properties.GlowTexture], position, source, Color.White, 0, origin, scale, 0, 0);
 
 		return false;
 	}
@@ -191,8 +215,35 @@ public partial class ModularGun : ModItem
 		float _scale = scale;
 
 		ApplyColorShader(spriteBatch, () => Item.DrawInWorld(lightColor, _rotation, _scale, TextureByName[Properties.MaskTexture]));
+		Item.DrawInWorld(Color.White, rotation, scale, TextureByName[Properties.GlowTexture]);
+
 		return false;
 	}
+
+	/*public override void PostDrawTooltip(ReadOnlyCollection<DrawableTooltipLine> lines)
+	{
+		const float icon_scale = 1f;
+
+		Texture2D texture = Main.Assets.Request<Texture2D>("Images/UI/Creative/Research_GearC").Value; //GearTexture.Value;
+		DrawableTooltipLine firstLine = lines[0];
+
+		string text = $"({Seed.ToString()})";
+		Vector2 subFontSize = FontAssets.MouseText.Value.MeasureString(text);
+
+		Vector2 fontSize = firstLine.Font.MeasureString(firstLine.Text);
+		Vector2 position = new(firstLine.X + fontSize.X + texture.Width / 2 + 35, firstLine.Y + fontSize.Y / 2f - 3);
+		Vector2 textPosition = position + new Vector2(texture.Width / 2 + 4, 0);
+
+		Texture2D bloom = AssetLoader.LoadedTextures["Bloom"].Value;
+		Main.EntitySpriteDraw(bloom, textPosition, null, Color.LightBlue.Additive() * 0.3f, 0, bloom.Size() / 2, new Vector2(1f / bloom.Width * subFontSize.X * 1.5f, 1f / bloom.Height * subFontSize.Y), default);
+
+		Graphics.DrawOutline((offset) => 
+		Main.spriteBatch.Draw(TextureColorCache.ColorSolid(texture, Color.White), position + offset * icon_scale, null, Color.LightBlue.Additive() * 0.2f, 0, texture.Size() / 2, icon_scale, 0, 0));
+
+		Main.spriteBatch.Draw(texture, position, null, Color.White, 0, texture.Size() / 2, icon_scale, 0, 0);
+
+		Utils.DrawBorderString(Main.spriteBatch, text, textPosition, Color.LightBlue, 0.8f, 0, 0.4f);
+	}*/
 
 	public void ApplyColorShader(SpriteBatch spriteBatch, Action action, bool useUIMatrix = false) //BATCH ME
 	{
@@ -228,6 +279,6 @@ public partial class ModularGun : ModItem
 			AddModifier(ModifierPool[reader.ReadUInt16()]);
 	}
 
-	public override void SaveData(TagCompound tag) => base.SaveData(tag);
-	public override void LoadData(TagCompound tag) => base.LoadData(tag);
+	public override void SaveData(TagCompound tag) => tag[nameof(Seed)] = Seed;
+	public override void LoadData(TagCompound tag) => Seed = tag.GetInt(nameof(Seed));
 }

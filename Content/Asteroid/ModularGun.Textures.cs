@@ -7,13 +7,16 @@ namespace SpiritReforged.Content.Asteroid;
 
 public partial class ModularGun : ModItem
 {
+	[Flags]
 	public enum GroupFlags
 	{
-		Exclusive,
-		Inclusive
+		None = 0,
+		Exclusive = 1,
+		Inclusive = 2,
+		Hidden = 4
 	}
 
-	public readonly record struct TextureSlice(Texture2D Texture, string Name, Point Connection, string Group, GroupFlags Flags = GroupFlags.Exclusive);
+	public readonly record struct TextureSlice(Texture2D Texture, string Name, Point Connection, GroupFlags Flags = GroupFlags.None);
 
 	public static readonly Asset<Texture2D> ColorPalette = typeof(ModularGun).Texture("Palette");
 
@@ -48,10 +51,10 @@ public partial class ModularGun : ModItem
 		{
 			foreach (TextureSlice s_b in elements)
 			{
-				if (s_a == s_b || s_a.Group != s_b.Group)
+				if (s_a == s_b)
 					continue;
 
-				if (s_a.Flags == GroupFlags.Exclusive && s_b.Flags == GroupFlags.Inclusive)
+				if (s_a.Flags.HasFlag(GroupFlags.Exclusive) && s_b.Flags.HasFlag(GroupFlags.Inclusive))
 					result.Add((s_a, s_b));
 			}
 		}
@@ -70,31 +73,38 @@ public partial class ModularGun : ModItem
 			(int width, int height) = 
 				(parent.Texture.Width + child.Texture.Width - (parent.Texture.Width - parent.Connection.X + child.Connection.X),
 				Math.Max(parent.Texture.Height, child.Texture.Height) + Math.Abs(parent.Connection.Y - child.Connection.Y));
+
 			var localColorData = new Color[width * height]; //The color of this specific slice to sample
 			Point posDelta = child.Connection - parent.Connection;
 
-			for (int x = 0; x < parent.Texture.Width; x++)
+			if (!parent.Flags.HasFlag(GroupFlags.Hidden))
 			{
-				for (int y = 0; y < parent.Texture.Height; y++)
+				for (int x = 0; x < parent.Texture.Width; x++)
 				{
-					Color sample = SampleColor(new(x, y), parent);
-					int coordinate = x + Math.Max(posDelta.X, 0) + (y + Math.Max(posDelta.Y, 0)) * width; //x + y * width
+					for (int y = 0; y < parent.Texture.Height; y++)
+					{
+						Color sample = SampleColor(new(x, y), parent);
+						int coordinate = x + Math.Max(posDelta.X, 0) + (y + Math.Max(posDelta.Y, 0)) * width; //x + y * width
 
-					if (sample != Color.Transparent)
-						localColorData[coordinate] = sample;
+						if (sample != Color.Transparent)
+							localColorData[coordinate] = sample;
+					}
 				}
 			}
 
-			posDelta = parent.Connection - child.Connection;
-			for (int x = 0; x < child.Texture.Width; x++)
+			posDelta = parent.Connection - child.Connection; //Reverse the delta
+			if (!child.Flags.HasFlag(GroupFlags.Hidden))
 			{
-				for (int y = 0; y < child.Texture.Height; y++)
+				for (int x = 0; x < child.Texture.Width; x++)
 				{
-					Color sample = SampleColor(new(x, y), child);
-					int coordinate = x + Math.Max(posDelta.X, 0) + (y + Math.Max(posDelta.Y, 0)) * width;
+					for (int y = 0; y < child.Texture.Height; y++)
+					{
+						Color sample = SampleColor(new(x, y), child);
+						int coordinate = x + Math.Max(posDelta.X, 0) + (y + Math.Max(posDelta.Y, 0)) * width;
 
-					if (sample != Color.Transparent)
-						localColorData[coordinate] = sample;
+						if (sample != Color.Transparent)
+							localColorData[coordinate] = sample;
+					}
 				}
 			}
 
