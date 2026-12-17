@@ -101,6 +101,14 @@ ShockGlyphLightningBolt.DisplayName: Lightning Bolt
 MariglowSeed.DisplayName: Mariglow Seed
 RageHit.DisplayName: Rage Hit
 MirrorReturnPortal.DisplayName: Mirror of Return Portal
+Columbat.DisplayName: Columbat
+Columbald.DisplayName: Columbald
+EyeballMinion.DisplayName: Eyeball
+PumpkinEmberProjectile.DisplayName: Ember
+ShovelClubBoneProjectile.DisplayName: Bone
+SpareLeg.DisplayName: Spare Leg
+SpareHand.DisplayName: Spare Hand
+SpareHeart.DisplayName: Spare Heart
 GreatshieldHitbox.DisplayName: Greatshield Hitbox
 OverloaderExplosion.DisplayName: Overloader Explosion
 StoneshieldBash.DisplayName: Stoneshield Bash
@@ -111,5 +119,6 @@ RhosRyddBash.DisplayName: Rhos Rydd Bash
 RoromaraugiSwing.DisplayName: Roromaraugi Swing
 ShotProjectile.DisplayName: Shot Projectile
 ClockworkCog.DisplayName: Clockwork Cog
+MiningCharge.DisplayName: Mining Charge
 GhostShuriken.DisplayName: Ghost Shuriken
 WaterWave.DisplayName: Water Wave

@@ -62,7 +62,7 @@ public abstract class SwungProjectile : ModProjectile
 
 	public override void AI()
 	{
-		var owner = Main.player[Projectile.owner];
+		Player owner = Main.player[Projectile.owner];
 
 		Projectile.spriteDirection = Projectile.direction = owner.direction = (Projectile.velocity.X > 0) ? 1 : -1;
 		Projectile.rotation = GetRotation(out float armRotation, out Player.CompositeArmStretchAmount stretch);
@@ -121,7 +121,7 @@ public abstract class SwungProjectile : ModProjectile
 		var origin = new Vector2(4, (effects == SpriteEffects.FlipVertically) ? 9 : 30); //The handle
 		var color = Projectile.GetAlpha(lightColor) * Math.Min(Counter / SwingTime * 3, 1) * 0.5f;
 
-		DrawHeld(lightColor, origin, Projectile.rotation * SwingDirection, effects);
+		DrawHeld(lightColor, origin, Projectile.rotation, effects);
 		DrawSmear(color, Projectile.rotation - SwingArc * 0.5f * Projectile.spriteDirection, effects);
 
 		return false;
