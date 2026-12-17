@@ -38,7 +38,7 @@ public class BladedUmbrella : ModItem
 			base.AI();
 
 			if (!Main.dedServ && Counter == 1)
-				ParticleRenderers.OverPlayers.Add(_motionCone = (BasicNoiseCone)new BasicNoiseCone(Projectile.Center - Projectile.velocity * 8, Projectile.velocity, 20, new(120, 150)).SetColors(Color.HotPink.Additive(100), Color.White).SetIntensity(1).AttachTo(Projectile));
+				ParticleRenderers.OverPlayers.Add(_motionCone = (BasicNoiseCone)new BasicNoiseCone(Projectile.Center, Projectile.velocity, 20, new(120, 150)).SetColors(Color.White.Additive(100), Color.HotPink).SetIntensity(1.2f).AttachTo(Projectile));
 		}
 
 		public override float GetRotation(out float armRotation, out Player.CompositeArmStretchAmount stretch) => base.GetRotation(out armRotation, out stretch) + MathHelper.PiOver2;
@@ -47,11 +47,10 @@ public class BladedUmbrella : ModItem
 		{
 			if (hitSweetSpot)
 			{
-				_motionCone?.SetColors(Color.White.Additive(100), new(255, 185, 62));
 				for (int i = 0; i < 5; i++)
 				{
 					float magnitude = Main.rand.NextFloat();
-					ParticleRenderers.OverPlayers.Add(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.Goldenrod, 0.4f * (1f - magnitude), 30, 3));
+					ParticleRenderers.OverPlayers.Add(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.DeepPink, 0.4f * (1f - magnitude), 30, 3));
 				}
 
 				if (Projectile.frame == 0 && Main.player[Projectile.owner].HeldItem.ModItem is BladedUmbrella bladedUmbrella && ++bladedUmbrella._numHits >= 3) //Must be synced
