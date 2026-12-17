@@ -4104,3 +4104,8 @@ Bladesong: {
 		<right> to parry, rapidly striking nearby enemies
 		'''
 }
+
+BladedUmbrella: {
+	DisplayName: Bladed Umbrella
+	Tooltip: Every third sweetspot hit opens the umbrella, knocking enemies back
+}
