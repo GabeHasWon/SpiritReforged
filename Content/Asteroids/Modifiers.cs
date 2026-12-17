@@ -1,6 +1,6 @@
 ﻿using Terraria.DataStructures;
 
-namespace SpiritReforged.Content.Asteroid;
+namespace SpiritReforged.Content.Asteroids;
 
 /// <summary> Represents a modifier for an item. </summary>
 public abstract class Modifier(string identifier = null)

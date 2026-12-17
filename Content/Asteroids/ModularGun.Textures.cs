@@ -3,7 +3,7 @@ using System.Linq;
 using System.Reflection;
 using Terraria.ModLoader.Core;
 
-namespace SpiritReforged.Content.Asteroid;
+namespace SpiritReforged.Content.Asteroids;
 
 public partial class ModularGun : ModItem
 {
@@ -16,18 +16,79 @@ public partial class ModularGun : ModItem
 		Hidden = 4
 	}
 
+	public sealed class CompositeTexture(params TextureSlice[] slices)
+	{
+		public Texture2D Value => _value ??= CreateTexture();
+
+		public readonly TextureSlice[] Slices = slices;
+		private Texture2D _value;
+
+		public Texture2D CreateTexture()
+		{
+			(int width, int height) = (0, 0);
+			for (int i = 0; i < Slices.Length - 1; i++) //Initialize texture dimensions
+			{
+				TextureSlice a = Slices[i];
+				TextureSlice b = Slices[i + 1];
+
+				width = Math.Max(a.Texture.Width + b.Texture.Width - (a.Texture.Width - a.Connection.X + b.Connection.X), width);
+				height = Math.Max(Math.Max(a.Texture.Height, b.Texture.Height) + Math.Abs(a.Connection.Y - b.Connection.Y), height);
+			}
+
+			var localColorData = new Color[width * height]; //The color of this specific slice to sample
+
+			for (int i = 0; i < Slices.Length; i++) //Place color
+			{
+				TextureSlice slice = Slices[i];
+				Point posDelta = (i == Slices.Length - 1) ? Slices[i - 1].Connection - slice.Connection : Slices[i + 1].Connection - slice.Connection;
+
+				if (slice.Flags.HasFlag(GroupFlags.Hidden))
+					continue;
+
+				for (int x = 0; x < slice.Texture.Width; x++)
+				{
+					for (int y = 0; y < slice.Texture.Height; y++)
+					{
+						Color sample = SampleColor(new(x, y), slice);
+						int coordinate = x + Math.Max(posDelta.X, 0) + (y + Math.Max(posDelta.Y, 0)) * width;
+
+						if (sample != Color.Transparent)
+							localColorData[coordinate] = sample;
+					}
+				}
+			}
+
+			Texture2D textureToCache = new(Main.graphics.GraphicsDevice, width, height);
+			textureToCache.SetData(localColorData);
+
+			return textureToCache;
+
+			static Color SampleColor(Point coordinates, TextureSlice slice)
+			{
+				Color[,] fullColor2D = CreateColorData(slice.Texture); //The full color of the entire texture
+				Rectangle scissor = slice.Texture.Frame();
+				(int x, int y) = (coordinates.X + scissor.X, coordinates.Y + scissor.Y);
+
+				if (!scissor.Contains(x, y))
+					return Color.Transparent;
+
+				return fullColor2D[x, y];
+			}
+		}
+	}
+
 	public readonly record struct TextureSlice(Texture2D Texture, string Name, Point Connection, GroupFlags Flags = GroupFlags.None);
 
 	public static readonly Asset<Texture2D> ColorPalette = typeof(ModularGun).Texture("Palette");
 
 	/// <summary> A dictionary of all assembled textures by name. </summary>
-	public static Dictionary<string, Texture2D> TextureByName { get; private set; }
+	public static Dictionary<string, CompositeTexture> TextureByName { get; private set; }
 
 	private static Dictionary<string, Asset<Texture2D>> _temporaryAssets = [];
 
 	private static void LoadTextures(AssetRepository assets)
 	{
-		const string assetsDirectory = "Content/Asteroid/Textures/";
+		const string assetsDirectory = "Content/Asteroids/Textures/";
 
 		var tmodfile = (TmodFile)typeof(SpiritReforgedMod).GetProperty("File", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(SpiritReforgedMod.Instance);
 		var files = (IDictionary<string, TmodFile.FileEntry>)typeof(TmodFile).GetField("files", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(tmodfile);
@@ -62,9 +123,16 @@ public partial class ModularGun : ModItem
 		return result.ToArray();
 	}
 
-	public static Dictionary<string, Texture2D> InitializeTextures(params (TextureSlice, TextureSlice)[] slices)
+	public static Dictionary<string, CompositeTexture> InitializeComposites(params (TextureSlice, TextureSlice)[] slices)
 	{
-		Dictionary<string, Texture2D> result = [];
+		Dictionary<string, CompositeTexture> result = [];
+
+		foreach ((TextureSlice parent, TextureSlice child) in slices)
+			result.Add($"{parent.Name}/{child.Name}", new(parent, child));
+
+		return result;
+
+		/*Dictionary<string, Texture2D> result = [];
 		foreach ((TextureSlice, TextureSlice) pair in slices)
 		{
 			TextureSlice parent = pair.Item1;
@@ -126,7 +194,7 @@ public partial class ModularGun : ModItem
 				return Color.Transparent;
 
 			return fullColor2D[x, y];
-		}
+		}*/
 	}
 
 	public static Color[,] CreateColorData(Texture2D texture)

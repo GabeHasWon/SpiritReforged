@@ -6,7 +6,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent.Drawing;
 using TileHelper.Common;
 
-namespace SpiritReforged.Content.Asteroid;
+namespace SpiritReforged.Content.Asteroids;
 
 public class ScrapPrinter : ModTile, ILoadItem
 {

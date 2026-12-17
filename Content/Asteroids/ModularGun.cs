@@ -1,10 +1,6 @@
-﻿using Mono.Cecil;
-using SpiritReforged.Common.Easing;
+﻿using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
-using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
-using SpiritReforged.Common.Visuals;
-using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using Terraria.DataStructures;
@@ -12,7 +8,7 @@ using Terraria.ModLoader.IO;
 using Terraria.UI;
 using Terraria.Utilities;
 
-namespace SpiritReforged.Content.Asteroid;
+namespace SpiritReforged.Content.Asteroids;
 
 public partial class ModularGun : ModItem
 {
@@ -36,7 +32,7 @@ public partial class ModularGun : ModItem
 		{
 			if (Main.player[Projectile.owner].HeldItem.ModItem is ModularGun modularGun)
 			{
-				Texture2D texture = TextureByName[modularGun.Properties.Texture];
+				Texture2D texture = TextureByName[modularGun.Properties.Texture].Value;
 				SpriteEffects effects = (Projectile.spriteDirection == -1) ? SpriteEffects.FlipVertically : SpriteEffects.None;
 				Rectangle source = texture.Frame();
 
@@ -54,12 +50,12 @@ public partial class ModularGun : ModItem
 				Main.spriteBatch.End(); //BATCH ME
 				Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, recolorShader, Main.GameViewMatrix.TransformationMatrix);
 
-				Main.spriteBatch.Draw(TextureByName[modularGun.Properties.MaskTexture], position, source, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
+				Main.spriteBatch.Draw(TextureByName[modularGun.Properties.MaskTexture].Value, position, source, color, Projectile.rotation, origin, Projectile.scale, effects, 0);
 
 				Main.spriteBatch.End();
 				Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix);
 
-				Main.EntitySpriteDraw(TextureByName[modularGun.Properties.GlowTexture], position, source, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, effects);
+				Main.EntitySpriteDraw(TextureByName[modularGun.Properties.GlowTexture].Value, position, source, Projectile.GetAlpha(Color.White), Projectile.rotation, origin, Projectile.scale, effects);
 			}
 
 			return false;
@@ -143,7 +139,7 @@ public partial class ModularGun : ModItem
 				new(_temporaryAssets["Head2_Glow"].Value, "Head2_Glow", new Point(2, 4), GroupFlags.Inclusive),
 				new(_temporaryAssets["Head3_Glow"].Value, "Head3_Glow", new Point(6, 12), GroupFlags.Inclusive)));
 
-			Main.QueueMainThreadAction(() => TextureByName = InitializeTextures(composited.ToArray()));
+			Main.QueueMainThreadAction(() => TextureByName = InitializeComposites(composited.ToArray()));
 			_temporaryAssets = null;
 		}
 
@@ -193,29 +189,29 @@ public partial class ModularGun : ModItem
 	#region drawing
 	public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
 	{
-		Texture2D texture = TextureByName[Properties.Texture];
+		Texture2D texture = TextureByName[Properties.Texture].Value;
 		Rectangle source = texture.Frame();
 
 		ItemSlot.DrawItem_GetColorAndScale(Item, Main.inventoryScale, ref drawColor, 32, ref source, out _, out scale);
 		origin = source.Size() / 2;
 
 		spriteBatch.Draw(texture, position, source, drawColor, 0, origin, scale, 0, 0);
-		ApplyColorShader(spriteBatch, () => spriteBatch.Draw(TextureByName[Properties.MaskTexture], position, null, drawColor, 0, origin, scale, 0, 0), true);
-		spriteBatch.Draw(TextureByName[Properties.GlowTexture], position, source, Color.White, 0, origin, scale, 0, 0);
+		ApplyColorShader(spriteBatch, () => spriteBatch.Draw(TextureByName[Properties.MaskTexture].Value, position, null, drawColor, 0, origin, scale, 0, 0), true);
+		spriteBatch.Draw(TextureByName[Properties.GlowTexture].Value, position, source, Color.White, 0, origin, scale, 0, 0);
 
 		return false;
 	}
 
 	public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
 	{
-		Texture2D texture = TextureByName[Properties.Texture];
+		Texture2D texture = TextureByName[Properties.Texture].Value;
 		Item.DrawInWorld(lightColor, rotation, scale, texture);
 
 		float _rotation = rotation;
 		float _scale = scale;
 
-		ApplyColorShader(spriteBatch, () => Item.DrawInWorld(lightColor, _rotation, _scale, TextureByName[Properties.MaskTexture]));
-		Item.DrawInWorld(Color.White, rotation, scale, TextureByName[Properties.GlowTexture]);
+		ApplyColorShader(spriteBatch, () => Item.DrawInWorld(lightColor, _rotation, _scale, TextureByName[Properties.MaskTexture].Value));
+		Item.DrawInWorld(Color.White, rotation, scale, TextureByName[Properties.GlowTexture].Value);
 
 		return false;
 	}
