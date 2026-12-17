@@ -4210,3 +4210,12 @@ RubberGrenade: {
 	DisplayName: Rubber Grenade
 	Tooltip: ""
 }
+
+BlastPlating: {
+	DisplayName: Blast Plating
+	Tooltip:
+		'''
+		Reduces damage taken from explosions
+		Explosions can be used to blast jump
+		'''
+}
