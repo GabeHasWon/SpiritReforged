@@ -2,9 +2,9 @@ using SpiritReforged.Common;
 using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
+using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -46,7 +46,7 @@ public class Jian : ModItem
 			if (!Main.dedServ && Move != MoveType.Stance && Counter == 1)
 			{
 				Vector2 position = Projectile.Center + Projectile.velocity * 12;
-				ParticleHandler.SpawnParticle(_motionCone = (BasicNoiseCone)new BasicNoiseCone(position, Projectile.velocity, 14, new(90, 150)).SetColors(Color.White.Additive(100), Color.Goldenrod).SetIntensity(2).AttachTo(Projectile));
+				ParticleRenderers.OverPlayers.Add(_motionCone = (BasicNoiseCone)new BasicNoiseCone(position, Projectile.velocity, 14, new(90, 150)).SetColors(Color.White.Additive(100), Color.Goldenrod).SetIntensity(2).AttachTo(Projectile));
 			}
 		}
 
@@ -105,7 +105,7 @@ public class Jian : ModItem
 				for (int i = 0; i < 5; i++)
 				{
 					float magnitude = Main.rand.NextFloat();
-					ParticleHandler.SpawnParticle(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.PaleVioletRed, 0.4f * (1f - magnitude), 30, 3));
+					ParticleRenderers.OverPlayers.Add(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.PaleVioletRed, 0.4f * (1f - magnitude), 30, 3));
 				}
 
 				_motionCone?.SetColors(Color.White.Additive(100), Color.PaleVioletRed);

@@ -1,7 +1,7 @@
 using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
+using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles;
 using Terraria.Audio;
 
@@ -30,7 +30,7 @@ public abstract class RapierProjectile : SwungProjectile
 			hitSweetSpot = true;
 
 			Vector2 direction = (-Projectile.velocity).RotatedBy(Main.rand.NextFromList(-1f, -0.5f, 0.5f, 1f));
-			ParticleHandler.SpawnParticle(new CartoonHit(GetEndPosition() + direction * 20, 10, Main.rand.NextFloat(0.5f, 1.5f), direction.ToRotation() - MathHelper.PiOver2 - MathHelper.PiOver4, direction * Main.rand.NextFloat(1, 2), Color.White));
+			ParticleRenderers.OverPlayers.Add(new CartoonHit(GetEndPosition() + direction * 20, 10, Main.rand.NextFloat(0.5f, 1.5f), direction.ToRotation() - MathHelper.PiOver2 - MathHelper.PiOver4, direction * Main.rand.NextFloat(1, 2), Color.White));
 		}
 		else
 		{

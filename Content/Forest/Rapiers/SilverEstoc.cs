@@ -2,9 +2,9 @@ using SpiritReforged.Common;
 using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
+using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -35,7 +35,7 @@ public class SilverEstoc : ModItem
 			if (!Main.dedServ && Move == MoveType.Lunge && Counter == 1)
 			{
 				Vector2 position = Projectile.Center - Projectile.velocity * 8;
-				ParticleHandler.SpawnParticle(_motionCone = (BasicNoiseCone)new BasicNoiseCone(position, Projectile.velocity, 14, new(50, 150)).SetColors(Color.White.Additive(100), Color.SteelBlue).SetIntensity(2).AttachTo(Projectile));
+				ParticleRenderers.OverPlayers.Add(_motionCone = (BasicNoiseCone)new BasicNoiseCone(position, Projectile.velocity, 14, new(50, 150)).SetColors(Color.White.Additive(100), Color.SteelBlue).SetIntensity(2).AttachTo(Projectile));
 			}
 		}
 
@@ -53,10 +53,10 @@ public class SilverEstoc : ModItem
 
 				float rotation = Projectile.AngleTo(position) + Main.rand.NextFloat(-1f, 1f);
 
-				ParticleHandler.SpawnParticle(new ImpactLinePrim(position, Vector2.Zero, Color.PaleVioletRed.Additive() * 0.5f, new Vector2(0.5f, 1) * 2.5f, 5, 0) { Rotation = rotation, NoLight = true });
-				ParticleHandler.SpawnParticle(new ImpactLinePrim(position, Vector2.Zero, Color.SteelBlue.Additive(), new Vector2(0.3f, 1) * 2, 5, 0) { Rotation = rotation, NoLight = true });
-				ParticleHandler.SpawnParticle(new ImpactLinePrim(position, Vector2.Zero, Color.White.Additive(), new Vector2(0.3f, 1) * 1.5f, 5, 0) { Rotation = rotation, NoLight = true });
-				ParticleHandler.SpawnParticle(new LightBurst(position, 0, Color.PaleVioletRed.Additive(), 0.4f, 10) { noLight = true });
+				ParticleRenderers.OverPlayers.Add(new ImpactLinePrim(position, Vector2.Zero, Color.PaleVioletRed.Additive() * 0.5f, new Vector2(0.5f, 1) * 2.5f, 5, 0) { Rotation = rotation, NoLight = true });
+				ParticleRenderers.OverPlayers.Add(new ImpactLinePrim(position, Vector2.Zero, Color.SteelBlue.Additive(), new Vector2(0.3f, 1) * 2, 5, 0) { Rotation = rotation, NoLight = true });
+				ParticleRenderers.OverPlayers.Add(new ImpactLinePrim(position, Vector2.Zero, Color.White.Additive(), new Vector2(0.3f, 1) * 1.5f, 5, 0) { Rotation = rotation, NoLight = true });
+				ParticleRenderers.OverPlayers.Add(new LightBurst(position, 0, Color.PaleVioletRed.Additive(), 0.4f, 10) { noLight = true });
 
 				SoundEngine.PlaySound(SoundID.Research with { Pitch = 0.9f }, Projectile.Center);
 				SoundEngine.PlaySound(SoundID.Item35, Projectile.Center);
@@ -104,7 +104,7 @@ public class SilverEstoc : ModItem
 				for (int i = 0; i < 5; i++)
 				{
 					float magnitude = Main.rand.NextFloat();
-					ParticleHandler.SpawnParticle(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.PaleVioletRed, 0.4f * (1f - magnitude), 30, 3));
+					ParticleRenderers.OverPlayers.Add(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.PaleVioletRed, 0.4f * (1f - magnitude), 30, 3));
 				}
 
 				_motionCone?.SetColors(Color.White.Additive(100), Color.PaleVioletRed);

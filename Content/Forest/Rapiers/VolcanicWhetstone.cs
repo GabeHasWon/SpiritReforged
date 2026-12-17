@@ -1,7 +1,6 @@
 using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.PrimitiveRendering;
 using SpiritReforged.Common.PrimitiveRendering.Trail_Components;
@@ -47,7 +46,7 @@ public class VolcanicWhetstone : ModItem, IFlagged
 
 				renderer.CreateTrail(Projectile, new VertexTrail(new StandardColorTrail(Color.Goldenrod.Additive(50) * 0.5f), new RoundCap(), position, new DefaultShader(), 5 * scale, 20 * scale));
 
-				ParticleHandler.SpawnParticle(new FireParticle(Projectile.Center, Projectile.velocity * 1.5f, [Color.White, Color.Orange, Color.Red], 1, Main.rand.NextFloat(0.05f, 0.1f), EaseFunction.EaseCircularOut, 30));
+				ParticleRenderers.UnderProjectiles.Add(new FireParticle(Projectile.Center, Projectile.velocity * 1.5f, [Color.White, Color.Orange, Color.Red], 1, Main.rand.NextFloat(0.05f, 0.1f), EaseFunction.EaseCircularOut, 30));
 
 				_createdTrail = true;
 			}

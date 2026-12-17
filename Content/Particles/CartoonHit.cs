@@ -1,13 +1,11 @@
-﻿using SpiritReforged.Common.Particle;
-using SpiritReforged.Common.Visuals;
+﻿using SpiritReforged.Common.Visuals;
+using Terraria.Graphics.Renderers;
 
 namespace SpiritReforged.Content.Particles;
 
 public class CartoonHit : Particle
 {
 	public static readonly Asset<Texture2D> Grayscale = DrawHelpers.RequestLocal<CartoonHit>("CartoonHit_Grayscale", false);
-
-	public override ParticleDrawType DrawType => ParticleDrawType.Custom;
 
 	public readonly int style;
 	private readonly bool _recolorable;

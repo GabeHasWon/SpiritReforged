@@ -2,7 +2,6 @@ using SpiritReforged.Common;
 using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.PrimitiveRendering;
 using SpiritReforged.Common.PrimitiveRendering.Trail_Components;
@@ -56,11 +55,11 @@ public class Bladesong : ModItem
 					if (!Main.dedServ && Counter == 31)
 					{
 						Vector2 position = Projectile.Center - Vector2.Normalize(Projectile.velocity) * 60;
-						ParticleHandler.SpawnParticle(new BasicNoiseCone(position, Projectile.velocity, 20, new(80, 150)).SetColors(Color.White.Additive(50), Color.Cyan.Additive()).SetIntensity(3).AttachTo(Projectile));
+						ParticleRenderers.OverPlayers.Add(new BasicNoiseCone(position, Projectile.velocity, 20, new(80, 150)).SetColors(Color.White.Additive(50), Color.Cyan.Additive()).SetIntensity(3).AttachTo(Projectile));
 					}
 
 					if (Main.rand.NextBool(3))
-						ParticleHandler.SpawnParticle(new SharpStarParticle(Projectile.Center + Main.rand.NextVector2Circular(20, 20), Projectile.velocity * 0.5f, Color.Cyan, 0.2f, 20, 0.1f));
+						ParticleRenderers.OverPlayers.Add(new SharpStarParticle(Projectile.Center + Main.rand.NextVector2Circular(20, 20), Projectile.velocity * 0.5f, Color.Cyan, 0.2f, 20, 0.1f));
 				}
 				else
 				{
@@ -155,10 +154,11 @@ public class Bladesong : ModItem
 					dust.velocity = velocity * 3;
 
 					if (Main.rand.NextBool())
-						ParticleHandler.SpawnParticle(new CompositeSmoke(Projectile.Center, velocity * Main.rand.NextFloat(3f), new Color(100, 255, 255), 20));
+						ParticleRenderers.OverPlayers.Add(new CompositeSmoke(Projectile.Center, velocity * Main.rand.NextFloat(3f), new Color(100, 255, 255) * 0.4f, 20, new(true, false, 0.1f)));
 
 					if (Main.rand.NextBool(3))
-						ParticleHandler.SpawnParticle(new SmallCompositeSmoke(Projectile.Center, velocity * Main.rand.NextFloat(3f), Color.LightBlue, 25));
+						ParticleRenderers.OverPlayers.Add(new CompositeSmoke(Projectile.Center, velocity * Main.rand.NextFloat(3f), Color.LightBlue * 0.4f, 25, new(true, false, 0.1f))
+						{ Variant = CompositeSmoke.SmallVariant });
 				}
 			}
 		}
@@ -170,11 +170,11 @@ public class Bladesong : ModItem
 				Player owner = Main.player[Projectile.owner];
 				if (!Main.dedServ)
 				{
-					ParticleHandler.SpawnParticle(new ImpactLinePrim(owner.Center, Vector2.Zero, Color.PaleVioletRed.Additive() * 0.5f, new Vector2(0.5f, 1) * 2.5f, 10, 0) { Rotation = MathHelper.PiOver2, NoLight = true });
+					ParticleRenderers.OverPlayers.Add(new ImpactLinePrim(owner.Center, Vector2.Zero, Color.PaleVioletRed.Additive() * 0.5f, new Vector2(0.5f, 1) * 2.5f, 10, 0) { Rotation = MathHelper.PiOver2, NoLight = true });
 					for (int i = 0; i < 3; i++)
 					{
-						ParticleHandler.SpawnParticle(new CompositeSmoke(Main.rand.NextVector2FromRectangle(owner.Hitbox), Vector2.UnitY * -Main.rand.NextFloat(3f), Color.LightBlue, 40));
-						ParticleHandler.SpawnParticle(new EmberParticle(Main.rand.NextVector2FromRectangle(owner.Hitbox), Vector2.UnitY * -Main.rand.NextFloat(3f), Color.Cyan, Color.PaleVioletRed, 0.5f, 30, 2));
+						ParticleRenderers.OverPlayers.Add(new CompositeSmoke(Main.rand.NextVector2FromRectangle(owner.Hitbox), Vector2.UnitY * -Main.rand.NextFloat(3f), Color.LightBlue, 40, new(true, false, 0.1f)));
+						ParticleRenderers.OverPlayers.Add(new EmberParticle(Main.rand.NextVector2FromRectangle(owner.Hitbox), Vector2.UnitY * -Main.rand.NextFloat(3f), Color.Cyan, Color.PaleVioletRed, 0.5f, 30, 2));
 					}
 
 					SoundEngine.PlaySound(SoundID.Research with { Pitch = 0.9f }, Projectile.Center);
@@ -227,7 +227,7 @@ public class Bladesong : ModItem
 				for (int i = 0; i < 5; i++)
 				{
 					float magnitude = Main.rand.NextFloat();
-					ParticleHandler.SpawnParticle(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.PaleVioletRed, 0.4f * (1f - magnitude), 30, 3));
+					ParticleRenderers.OverPlayers.Add(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.PaleVioletRed, 0.4f * (1f - magnitude), 30, 3));
 				}
 
 				Projectile.NewProjectile(Projectile.GetSource_OnHit(target), target.Center, Main.rand.NextVector2CircularEdge(1, 1), ModContent.ProjectileType<BladesongMimic>(), Projectile.damage, Projectile.knockBack, Projectile.owner, target.whoAmI);

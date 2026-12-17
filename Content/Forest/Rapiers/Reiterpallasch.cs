@@ -3,7 +3,6 @@ using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.ProjectileCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Visuals;
@@ -90,7 +89,7 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 				if (!Main.dedServ && Counter == 1)
 				{
 					Vector2 position = Projectile.Center + Projectile.velocity * 28;
-					ParticleHandler.SpawnParticle((BasicNoiseCone)new BasicNoiseCone(position, Projectile.velocity, 20, new(90, 150)).SetColors(Color.White.Additive(100), Color.Red).SetIntensity(1.5f).AttachTo(Projectile));
+					ParticleRenderers.OverPlayers.Add((BasicNoiseCone)new BasicNoiseCone(position, Projectile.velocity, 20, new(90, 150)).SetColors(Color.White.Additive(100), Color.Red).SetIntensity(1.5f).AttachTo(Projectile));
 				}
 			}
 		}
@@ -172,10 +171,10 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 				for (int i = 0; i < 5; i++)
 				{
 					float magnitude = Main.rand.NextFloat();
-					ParticleHandler.SpawnParticle(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.Silver, 0.4f * (1f - magnitude), 30, 3));
+					ParticleRenderers.OverPlayers.Add(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.Silver, 0.4f * (1f - magnitude), 30, 3));
 				}
 
-				ParticleHandler.SpawnParticle(new RoarRing(GetEndPosition(), 1, 100, 14, EaseFunction.EaseCircularOut)
+				ParticleRenderers.OverPlayers.Add(new RoarRing(GetEndPosition(), 1, 100, 14, EaseFunction.EaseCircularOut)
 				{
 					Opacity = 2f,
 					TextureStretch = new(Main.rand.NextFloat(1, 4), 0.065f),

@@ -2,7 +2,6 @@ using SpiritReforged.Common;
 using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Visuals;
@@ -51,7 +50,7 @@ public class Cinderbrand : ModItem
 				Color[] colors = [Color.White, Color.Lerp(Color.Orange, Color.PaleVioletRed, progress), Color.Lerp(Color.Red, Color.Blue, progress)];
 
 				Vector2 position = Projectile.Center + new Vector2(20 * Projectile.scale * Main.rand.NextFloat(-1, 1), -6).RotatedBy(Projectile.rotation);
-				ParticleHandler.SpawnParticle(new FireParticle(position, Projectile.velocity, colors, intensity, 0.1f, Common.Easing.EaseFunction.EaseCircularOut, 30));
+				ParticleRenderers.UnderProjectiles.Add(new FireParticle(position, Projectile.velocity, colors, intensity, 0.1f, EaseFunction.EaseCircularOut, 30));
 			}
 		}
 
@@ -106,10 +105,10 @@ public class Cinderbrand : ModItem
 				_motionCone ??= (BasicNoiseCone)new BasicNoiseCone(Projectile.Center + Projectile.velocity * 10, Projectile.velocity, 20, new(50, 150)).SetColors(Color.Orange.Additive(50), Color.OrangeRed).SetIntensity(3).AttachTo(Projectile);
 
 				_motionCone.Position += _motionCone.Velocity; //Update activity
-				_motionCone.Update();
+				_motionCone.Update(ref ParticleRenderers.OverPlayers.Settings);
 
 				if (++_motionCone.TimeActive > _motionCone.MaxTime && _motionCone.MaxTime > 0)
-					_motionCone.Kill();
+					_motionCone.ShouldBeRemovedFromRenderer = true;
 			}
 		}
 
@@ -127,9 +126,9 @@ public class Cinderbrand : ModItem
 
 				float rotation = Projectile.AngleTo(position) + Main.rand.NextFloat(-1f, 1f);
 
-				ParticleHandler.SpawnParticle(new ImpactLinePrim(position, Vector2.Zero, Color.PaleVioletRed.Additive() * 0.5f, new Vector2(0.5f, 1) * 2.5f, 5, 0) { Rotation = rotation, NoLight = true });
-				ParticleHandler.SpawnParticle(new ImpactLinePrim(position, Vector2.Zero, Color.SteelBlue.Additive(), new Vector2(0.3f, 1) * 2, 5, 0) { Rotation = rotation, NoLight = true });
-				ParticleHandler.SpawnParticle(new ImpactLinePrim(position, Vector2.Zero, Color.White.Additive(), new Vector2(0.3f, 1) * 1.5f, 5, 0) { Rotation = rotation, NoLight = true });
+				ParticleRenderers.OverPlayers.Add(new ImpactLinePrim(position, Vector2.Zero, Color.PaleVioletRed.Additive() * 0.5f, new Vector2(0.5f, 1) * 2.5f, 5, 0) { Rotation = rotation, NoLight = true });
+				ParticleRenderers.OverPlayers.Add(new ImpactLinePrim(position, Vector2.Zero, Color.SteelBlue.Additive(), new Vector2(0.3f, 1) * 2, 5, 0) { Rotation = rotation, NoLight = true });
+				ParticleRenderers.OverPlayers.Add(new ImpactLinePrim(position, Vector2.Zero, Color.White.Additive(), new Vector2(0.3f, 1) * 1.5f, 5, 0) { Rotation = rotation, NoLight = true });
 
 				SoundEngine.PlaySound(SoundID.Research with { Pitch = 0.9f }, Projectile.Center);
 				SoundEngine.PlaySound(SoundID.Item35, Projectile.Center);
@@ -182,7 +181,7 @@ public class Cinderbrand : ModItem
 				for (int i = 0; i < 5; i++)
 				{
 					float magnitude = Main.rand.NextFloat();
-					ParticleHandler.SpawnParticle(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.PaleVioletRed, 0.4f * (1f - magnitude), 30, 3));
+					ParticleRenderers.OverPlayers.Add(new EmberParticle(GetEndPosition(), Projectile.velocity.RotatedByRandom(0.5f) * magnitude * -5f, Color.PaleVioletRed, 0.4f * (1f - magnitude), 30, 3));
 				}
 
 				_motionCone?.SetColors(Color.White.Additive(100), Color.PaleVioletRed);
@@ -215,7 +214,7 @@ public class Cinderbrand : ModItem
 			return false;
 		}
 
-		void IDrawPixelated.DrawPixelated(SpriteBatch spriteBatch) => _motionCone?.CustomDraw(spriteBatch);
+		void IDrawPixelated.DrawPixelated(SpriteBatch spriteBatch) => _motionCone?.Draw(ref ParticleRenderers.OverPlayers.Settings, spriteBatch);
 	}
 
 	public override void SetStaticDefaults() => SpiritSets.IsSword[Type] = true;
