@@ -26,7 +26,7 @@ public class CartoonHit : Particle
 		style = Main.rand.Next(3);
 	}
 
-	public override void CustomDraw(SpriteBatch spriteBatch)
+	public override void Draw(ref ParticleRendererSettings settings,SpriteBatch spriteBatch)
 	{
 		Texture2D texture = _recolorable ? Grayscale.Value : Texture;
 		Rectangle source = texture.Frame(1, 3, 0, style, 0, -2);

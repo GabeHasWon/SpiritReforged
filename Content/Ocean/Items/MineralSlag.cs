@@ -1,7 +1,7 @@
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat.Classic;
-using SpiritReforged.Common.Particle;
+using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles;
 using Terraria.Utilities;
 
@@ -42,18 +42,18 @@ public class MineralSlag : ModItem
 	public override void ExtractinatorUse(int extractinatorBlockType, ref int resultType, ref int resultStack)
 	{
 		var choice = new WeightedRandom<ItemData>();
-		choice.Add(new ItemData(ItemID.GoldCoin), .09f);
-		choice.Add(new ItemData(ItemID.SilverCoin, Main.rand.Next(3) + 1), .7f);
+		choice.Add(new ItemData(ItemID.GoldCoin), 0.09f);
+		choice.Add(new ItemData(ItemID.SilverCoin, Main.rand.Next(3) + 1), 0.7f);
 		choice.Add(new ItemData(ItemID.CopperCoin, Main.rand.Next(40) + 1), 1.25f);
 
 		choice.Add(new ItemData(ItemID.CopperOre, Main.rand.Next(3) + 1));
 		choice.Add(new ItemData(ItemID.TinOre, Main.rand.Next(3) + 1));
 		choice.Add(new ItemData(ItemID.IronOre, Main.rand.Next(3) + 1));
 		choice.Add(new ItemData(ItemID.LeadOre, Main.rand.Next(3) + 1));
-		choice.Add(new ItemData(ItemID.SilverOre, Main.rand.Next(3) + 1), .8f);
-		choice.Add(new ItemData(ItemID.TungstenOre, Main.rand.Next(3) + 1), .8f);
-		choice.Add(new ItemData(ItemID.GoldOre, Main.rand.Next(3) + 1), .5f);
-		choice.Add(new ItemData(ItemID.PlatinumOre, Main.rand.Next(3) + 1), .5f);
+		choice.Add(new ItemData(ItemID.SilverOre, Main.rand.Next(3) + 1), 0.8f);
+		choice.Add(new ItemData(ItemID.TungstenOre, Main.rand.Next(3) + 1), 0.8f);
+		choice.Add(new ItemData(ItemID.GoldOre, Main.rand.Next(3) + 1), 0.5f);
+		choice.Add(new ItemData(ItemID.PlatinumOre, Main.rand.Next(3) + 1), 0.5f);
 
 		resultType = ((ItemData)choice).itemType;
 		resultStack = ((ItemData)choice).stack;
@@ -114,7 +114,7 @@ public class MineralSlagPickup : MineralSlag
 						var color = Color.Lerp(Color.Yellow, Color.Orange, Main.rand.NextFloat());
 						float magnitude = Main.rand.NextFloat();
 
-						ParticleHandler.SpawnParticle(new GlowParticle(Item.Bottom, Vector2.UnitY * -magnitude,
+						ParticleRenderers.UnderProjectiles.Add(new GlowParticle(Item.Bottom, Vector2.UnitY * -magnitude,
 							color, (1f - magnitude) * 0.5f, Main.rand.Next(30, 120), 5, extraUpdateAction: delegate (Particle p)
 							{
 								p.Velocity = p.Velocity.RotatedBy(Main.rand.NextFloat(-0.1f, 0.1f));
