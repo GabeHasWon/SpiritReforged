@@ -1,7 +1,6 @@
 using SpiritReforged.Common.BuffCommon;
 using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Visuals;
@@ -68,7 +67,7 @@ public class VajraSwing : SwungProjectile, IDrawPixelated
 				if (Progress < 0.5f && Main.rand.NextBool())
 				{
 					Vector2 velocity = Vector2.UnitY.RotatedBy(Projectile.rotation) * Main.rand.NextFloat(2f) * SwingDirection;
-					ParticleHandler.SpawnParticle(new EmberParticle(GetEndPosition(-10) + Main.rand.NextVector2Circular(5, 5), velocity, Color.Goldenrod, Color.PaleVioletRed, Main.rand.NextFloat(0.1f, 0.5f), 25, 3));
+					ParticleRenderers.UnderProjectiles.Add(new EmberParticle(GetEndPosition(-10) + Main.rand.NextVector2Circular(5, 5), velocity, Color.Goldenrod, Color.PaleVioletRed, Main.rand.NextFloat(0.1f, 0.5f), 25, 3));
 				}
 			}
 		}
@@ -84,10 +83,10 @@ public class VajraSwing : SwungProjectile, IDrawPixelated
 			_noiseCone.TimeActive++;
 			_noiseCone.Position += _noiseCone.Velocity;
 
-			_noiseCone.Update();
+			_noiseCone.Update(ref ParticleRenderers.UnderProjectiles.Settings);
 
 			if (_noiseCone.TimeActive > _noiseCone.MaxTime && _noiseCone.MaxTime > 0)
-				_noiseCone.Kill();
+				_noiseCone.ShouldBeRemovedFromRenderer = true;
 		}
 	}
 
@@ -132,7 +131,7 @@ public class VajraSwing : SwungProjectile, IDrawPixelated
 				SoundEngine.PlaySound(SoundID.Item1 with { Pitch = -1 }, Projectile.Center);
 
 			if (!Main.dedServ)
-				ParticleHandler.SpawnParticle(new EmberParticle(Main.rand.NextVector2FromRectangle(owner.Hitbox), owner.velocity * Main.rand.NextFloat(0.1f, 0.2f), Color.Goldenrod, Color.PaleVioletRed, Main.rand.NextFloat(0.1f, 1), 25, 3));
+				ParticleRenderers.UnderProjectiles.Add(new EmberParticle(Main.rand.NextVector2FromRectangle(owner.Hitbox), owner.velocity * Main.rand.NextFloat(0.1f, 0.2f), Color.Goldenrod, Color.PaleVioletRed, Main.rand.NextFloat(0.1f, 1), 25, 3));
 		}
 
 		if (Progress > 0.4f)
@@ -145,7 +144,7 @@ public class VajraSwing : SwungProjectile, IDrawPixelated
 			}
 
 			for (int i = 0; i < 2; i++)
-				ParticleHandler.SpawnParticle(new CompositeSmoke(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity, Color.PaleGoldenrod * 0.7f, 15, false));
+				ParticleRenderers.UnderProjectiles.Add(new CompositeSmoke(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity, Color.PaleGoldenrod * 0.4f, 15, new(false, false, 0.1f)));
 		}
 	}
 
@@ -218,8 +217,8 @@ public class VajraSwing : SwungProjectile, IDrawPixelated
 				SoundEngine.PlaySound(ShockGlyph.ElectricSting, target.Center);
 				SoundEngine.PlaySound(ShockGlyph.ElectricZap, target.Center);
 
-				ParticleHandler.SpawnParticle(new SharpStarParticle(target.Center, Vector2.Zero, Color.Goldenrod, Color.PaleVioletRed, 1, 14));
-				ParticleHandler.SpawnParticle(new SharpStarParticle(target.Center, Vector2.Zero, Color.White.Additive(), 0.5f, 14));
+				ParticleRenderers.UnderProjectiles.Add(new SharpStarParticle(target.Center, Vector2.Zero, Color.Goldenrod, Color.PaleVioletRed, 1, 14));
+				ParticleRenderers.UnderProjectiles.Add(new SharpStarParticle(target.Center, Vector2.Zero, Color.White.Additive(), 0.5f, 14));
 			}
 
 			target.AddBuff(buffType, 480);
@@ -286,6 +285,6 @@ public class VajraSwing : SwungProjectile, IDrawPixelated
 			spriteBatch.Draw(bloom, position, null, Color.White.Additive() * opacity, 0, bloom.Size() / 2, 0.05f, 0, 0);
 		}
 
-		_noiseCone?.CustomDraw(spriteBatch);
+		_noiseCone?.Draw(ref ParticleRenderers.UnderProjectiles.Settings, spriteBatch);
 	}
 }

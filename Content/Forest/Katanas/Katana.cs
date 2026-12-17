@@ -4,17 +4,12 @@ using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
 using SpiritReforged.Common.ModCompat.Replacement;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Visuals;
-using SpiritReforged.Content.Granite.Armor;
-using SpiritReforged.Content.Jungle.Bamboo.Items;
 using SpiritReforged.Content.Particles;
-using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace SpiritReforged.Content.Forest.Katanas;
 
@@ -61,7 +56,7 @@ public class Katana : ModItem, IDrawHeld
 							if (Projectile.owner == Main.myPlayer)
 								ScreenshakeHelper.Shake(Projectile.Center, Vector2.UnitY, 6f, 3, 20);
 
-							ParticleHandler.SpawnParticle(new TexturedPulseCircle(owner.Bottom + new Vector2(0, 5), Color.Silver.Additive() * 0.3f, 0.2f, 220, 10, "Scorch", new Vector2(2), EaseFunction.EaseCircularOut).WithSkew(0.5f, MathHelper.PiOver2));
+							ParticleRenderers.UnderProjectiles.Add(new TexturedPulseCircle(owner.Bottom + new Vector2(0, 5), Color.Silver.Additive() * 0.3f, 0.2f, 220, 10, "Scorch", new Vector2(2), EaseFunction.EaseCircularOut).WithSkew(0.5f, MathHelper.PiOver2));
 
 							for (int i = 0; i < 20; i++)
 							{

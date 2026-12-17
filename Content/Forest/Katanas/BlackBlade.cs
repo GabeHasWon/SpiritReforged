@@ -2,13 +2,13 @@ using SpiritReforged.Common;
 using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.ModCompat;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.Graphics.Renderers;
 
 namespace SpiritReforged.Content.Forest.Katanas;
 
@@ -21,8 +21,6 @@ public class BlackBlade : ModItem, IDrawHeld
 
 	public class BlackSmokeParticle : Particle
 	{
-		public override ParticleDrawType DrawType => ParticleDrawType.Custom;
-
 		public BlackSmokeParticle(Vector2 position, int duration, float scale = 1, float rotation = 0, Vector2? velocity = null)
 		{
 			Position = position;
@@ -34,14 +32,14 @@ public class BlackBlade : ModItem, IDrawHeld
 			Velocity = velocity ?? new Vector2(-2).RotatedBy(rotation);
 		}
 
-		public override void CustomDraw(SpriteBatch spriteBatch)
+		public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
 		{
 			Texture2D texture = Texture;
 			Rectangle source = texture.Frame(1, 5, 0, (int)(Progress * 5), 0, -2);
 			Velocity *= 0.98f;
 
 			float rotation = Rotation;
-			spriteBatch.Draw(texture, Position - Main.screenPosition, source, Lighting.GetColor(Position.ToTileCoordinates()).MultiplyRGB(Color.Gray), rotation, source.Size() / 2, Scale, 0, 0);
+			spriteBatch.Draw(texture, Position + settings.AnchorPosition, source, Lighting.GetColor(Position.ToTileCoordinates()).MultiplyRGB(Color.Gray), rotation, source.Size() / 2, Scale, 0, 0);
 		}
 	}
 
@@ -101,7 +99,7 @@ public class BlackBlade : ModItem, IDrawHeld
 						dust.velocity = Projectile.velocity * 3;
 					}
 
-					ParticleHandler.SpawnParticle(new SmokeCloud(Projectile.Center, Projectile.velocity, Color.Black, 0.15f, EaseFunction.EaseCircularIn, 10)
+					ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(Projectile.Center, Projectile.velocity, Color.Black, 0.15f, EaseFunction.EaseCircularIn, 10)
 					{
 						TertiaryColor = Color.PaleVioletRed
 					});
@@ -129,7 +127,7 @@ public class BlackBlade : ModItem, IDrawHeld
 					float angle = Main.rand.NextFloat(-1f, 1f);
 					Vector2 velocity = (Projectile.velocity * -Main.rand.NextFloat(2)).RotatedBy(angle);
 
-					ParticleHandler.SpawnParticle(new BlackSmokeParticle(position, 20, Main.rand.NextFloat(0.5f, 1), velocity.ToRotation() + MathHelper.PiOver2, velocity));
+					ParticleRenderers.UnderProjectiles.Add(new BlackSmokeParticle(position, 20, Main.rand.NextFloat(0.5f, 1), velocity.ToRotation() + MathHelper.PiOver2, velocity));
 					var dust = Dust.NewDustPerfect(position, DustID.Ash, Main.rand.NextVector2Circular(2, 2), 150);
 					dust.noGravity = true;
 					dust.fadeIn = 1.2f;

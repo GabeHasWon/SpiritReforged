@@ -3,7 +3,6 @@ using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PrimitiveRendering;
 using SpiritReforged.Common.PrimitiveRendering.Trail_Components;
 using SpiritReforged.Common.PrimitiveRendering.Trails;
@@ -91,8 +90,8 @@ public class GhostBlade : ModItem, IDrawHeld
 			if (Main.dedServ)
 				return;
 
-			ParticleHandler.SpawnParticle(new PulseCircle(Projectile.Center, Color.Cyan.Additive(), 0.2f, 100, 14, EaseFunction.EaseCubicOut));
-			ParticleHandler.SpawnParticle(new PulseCircle(Projectile.Center, Color.White.Additive(), 0.1f, 100, 14, EaseFunction.EaseCubicOut));
+			ParticleRenderers.UnderProjectiles.Add(new PulseCircle(Projectile.Center, Color.Cyan.Additive(), 0.2f, 100, 14, EaseFunction.EaseCubicOut));
+			ParticleRenderers.UnderProjectiles.Add(new PulseCircle(Projectile.Center, Color.White.Additive(), 0.1f, 100, 14, EaseFunction.EaseCubicOut));
 
 			for (int i = 0; i < 8; i++)
 				Dust.NewDustPerfect(Projectile.Center, DustID.BlueTorch, Main.rand.NextVector2Circular(4, 4), Scale: 2).noGravity = true;

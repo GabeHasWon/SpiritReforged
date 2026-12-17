@@ -4,7 +4,6 @@ using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
 using SpiritReforged.Common.ModCompat.Replacement;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.VerletChains;
@@ -150,8 +149,8 @@ public class Muramasa : ModItem, IDrawHeld
 
 				if (Progress < 0.5f && Main.rand.NextBool(3))
 				{
-					ParticleHandler.SpawnParticle(new EmberParticle(Vector2.Lerp(Projectile.Center, GetEndPosition(), Main.rand.NextFloat(0.2f, 1f)), Projectile.velocity, Color.Cyan, 0.5f, 15, 2));
-					ParticleHandler.SpawnParticle(new CompositeSmoke(Vector2.Lerp(Projectile.Center, GetEndPosition(), Main.rand.NextFloat(0.2f, 1f)), Projectile.velocity, Color.Cyan, 20));
+					ParticleRenderers.UnderProjectiles.Add(new EmberParticle(Vector2.Lerp(Projectile.Center, GetEndPosition(), Main.rand.NextFloat(0.2f, 1f)), Projectile.velocity, Color.Cyan, 0.5f, 15, 2));
+					ParticleRenderers.UnderProjectiles.Add(new CompositeSmoke(Vector2.Lerp(Projectile.Center, GetEndPosition(), Main.rand.NextFloat(0.2f, 1f)), Projectile.velocity, Color.Cyan, 20));
 				}
 			}
 		}
