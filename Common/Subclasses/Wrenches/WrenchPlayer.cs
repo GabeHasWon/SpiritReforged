@@ -66,7 +66,7 @@ public sealed class WrenchPlayer : ModPlayer
 				Color lerpColor = Color.Lerp(Color.Yellow, increase ? Color.White : Color.PaleVioletRed, lerp) * opacity;
 				Vector2 iconOffset = new Vector2(0, lerp * (increase ? 5 : -5)) + Vector2.UnitY * EaseFunction.EaseSine.Ease((float)Main.timeForVisualEffects / 50f);
 
-				DrawHelpers.DrawOutline(default, default, default, default, (offset) =>
+				Graphics.DrawOutline((offset) =>
 				{
 					Texture2D solid = TextureColorCache.ColorSolid(texture, Color.White);
 					float outlineOpacity = EaseFunction.EaseCubicOut.Ease(1f - Math.Min(wrenchPlayer._uiDisplayTime / (float)inactive_fade_time, 1));

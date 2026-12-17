@@ -19,7 +19,7 @@ public class StickyHoneyParticle(Vector2 position, Vector2 velocity, float scale
 		else
 			fade = 1f - (Progress - 0.25f) / 0.75f;
 
-		DrawHelpers.DrawOutline(offset =>
+		Graphics.DrawOutline(offset =>
 			spriteBatch.Draw(texture, Position + anchorPosition + offset, frame, Color.Orange * 0.5f * fade, rotation, frame.Size() / 2, Scale, 0, 0));
 
 		spriteBatch.Draw(texture, Position + anchorPosition, frame, Color.White * fade, rotation, frame.Size() / 2, Scale, 0, 0);

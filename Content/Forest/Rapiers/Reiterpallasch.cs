@@ -202,7 +202,7 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 			if (Move == MoveType.Flourish && Progress > 0.5f)
 			{
 				float opacity = 1f - (Progress - 0.5f) / 0.2f;
-				DrawHelpers.DrawOutline(Main.spriteBatch, default, default, default, (outlineOffset) =>
+				Graphics.DrawOutline((outlineOffset) =>
 				{
 					Color color = Color.Red.Additive() * opacity;
 					DrawHeld(color, new Vector2(0, TextureAssets.Projectile[Type].Value.Height) + new Vector2(-offset, offset) + outlineOffset, Projectile.rotation);
@@ -224,7 +224,7 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 		public override bool? CanDamage() => (Move == MoveType.Basic && Counter <= 5) ? null : false;
 	}
 
-	private static readonly Asset<Texture2D> ShellTexture = DrawHelpers.RequestLocal<Reiterpallasch>("ReiterpallaschShell", false);
+	private static readonly Asset<Texture2D> ShellTexture = typeof(Reiterpallasch).Texture("ReiterpallaschShell");
 
 	public const int MaxShells = 3;
 	public int shells;
@@ -315,7 +315,7 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 
 			Texture2D texture = ShellTexture.Value;
 
-			DrawHelpers.DrawOutline(default, default, default, default, (offset) =>
+			Graphics.DrawOutline((offset) =>
 			{
 				Color outlineColor = Main.playerInventory ? Color.DodgerBlue : Color.Yellow;
 				spriteBatch.Draw(TextureColorCache.ColorSolid(texture, Color.White), position.Floor() + offset, null, outlineColor, (float)Math.Sin(positional / 20f) * 0.1f, texture.Size() / 2, drawScale, 0, 0);

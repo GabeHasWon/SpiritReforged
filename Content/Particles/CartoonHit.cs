@@ -5,7 +5,7 @@ namespace SpiritReforged.Content.Particles;
 
 public class CartoonHit : Particle
 {
-	public static readonly Asset<Texture2D> Grayscale = DrawHelpers.RequestLocal<CartoonHit>("CartoonHit_Grayscale", false);
+	public static readonly Asset<Texture2D> Grayscale = typeof(CartoonHit).Texture("CartoonHit_Grayscale");
 
 	public readonly int style;
 	private readonly bool _recolorable;

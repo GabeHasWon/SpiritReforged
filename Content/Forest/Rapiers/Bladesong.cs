@@ -85,7 +85,7 @@ public class Bladesong : ModItem
 			Texture2D texture = TextureAssets.Projectile[Type].Value;
 			Vector2 origin = new(texture.Width - Projectile.width / 2, 0 - Projectile.height / 2);
 
-			DrawHelpers.DrawOutline(default, default, default, default, (offset) =>
+			Graphics.DrawOutline((offset) =>
 				Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + offset, null, Projectile.GetAlpha(Color.Cyan).Additive(100), Projectile.rotation + MathHelper.PiOver4, origin, Projectile.scale, 0));
 
 			Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition - Projectile.velocity * 2, null, Projectile.GetAlpha(Color.Cyan).Additive(), Projectile.rotation + MathHelper.PiOver4, origin, Projectile.scale, 0);
