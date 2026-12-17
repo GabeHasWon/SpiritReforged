@@ -160,7 +160,7 @@ public class CompositeSmoke : Particle, CompositeRenderer.ICompositeRendering
 	{
 		Texture2D texture = Texture;
 		Rectangle frame = Texture.Frame(6, 5, Variant, (int)MathHelper.Lerp(0, 5, Progress));
-		Vector2 position = Position - Main.screenPosition + Vector2.UnitY * Main.screenHeight * layer;
+		Vector2 position = Position - Main.screenPosition + new Vector2(0, Main.screenHeight * layer);
 		Color color = Color;
 
 		if (_settings.UseLightColor)
