@@ -141,5 +141,3 @@ DamageClasses: {
 
 BackpackPickupEnabled: Автоматический подбор предметов: ВКЛ
 BackpackPickupDisabled: Автоматический подбор предметов: ВЫКЛ
-
-// GreatshieldClass_Class.DisplayName: greatshieldclass damage

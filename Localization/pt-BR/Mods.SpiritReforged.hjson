@@ -129,13 +129,7 @@ EcotoneEdges: {
 	SaltFlats: "{$Ecotones.SaltFlatsEcotone}"
 }
 
-DamageClasses.HybridDamageClass.DisplayName: Classe de Dano Hibrido
 DamageClasses: {
-	HybridDamageClass.DisplayName: Classe de Dano Hibrido
-	// GreatshieldClass.DisplayName: "{$LegacyTooltip.2}"
-	// WrenchClass.DisplayName: "{$LegacyTooltip.53}"
-	// MagazineDamageClass.DisplayName: "{$LegacyTooltip.3}"
-	// ShotgunClass.DisplayName: "{$LegacyTooltip.3}"
 	HybridDamageClass.DisplayName: Classe de Dano Hibrido
 	// GreatshieldClass.DisplayName: Greatshield Class
 	// WrenchClass.DisplayName: Wrench Class
@@ -143,5 +137,3 @@ DamageClasses: {
 
 // BackpackPickupEnabled: Direct pickup: Enabled
 // BackpackPickupDisabled: Direct pickup: Disabled
-
-// GreatshieldClass_Class.DisplayName: greatshieldclass damage
