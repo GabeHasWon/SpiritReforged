@@ -8,7 +8,7 @@ public class ShieldResourceOverlay : ModResourceOverlay
 	public const string FancyFolder = "Images/UI/PlayerResourceSets/FancyClassic/";
 	public const string BarsFolder = "Images/UI/PlayerResourceSets/HorizontalBars/";
 
-	private static readonly Asset<Texture2D> _resource = DrawHelpers.RequestLocal<ShieldResourceOverlay>("ShieldResource", false);
+	private static readonly Asset<Texture2D> _resource = typeof(ShieldResourceOverlay).Texture("ShieldResource");
 	private static readonly Dictionary<string, Asset<Texture2D>> _assetCache = [];
 
 	public override bool PreDrawResource(ResourceOverlayDrawContext context)

@@ -118,7 +118,7 @@ public class Onimaru : ModItem, IDrawHeld
 		}
 	}
 
-	public static readonly Asset<Texture2D> HeldTexture = DrawHelpers.RequestLocal<Onimaru>("Onimaru_Held", false);
+	public static readonly Asset<Texture2D> HeldTexture = typeof(Onimaru).Texture("Onimaru_Held");
 	private float _swingArc;
 
 	public override void SetStaticDefaults() => SpiritSets.IsSword[Type] = SpiritSets.IsKatana[Type] = true;

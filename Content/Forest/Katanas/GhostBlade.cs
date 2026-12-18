@@ -135,7 +135,7 @@ public class GhostBlade : ModItem, IDrawHeld
 		}
 	}
 
-	public static readonly Asset<Texture2D> HeldTexture = DrawHelpers.RequestLocal<GhostBlade>("GhostBlade_Held", false);
+	public static readonly Asset<Texture2D> HeldTexture = typeof(GhostBlade).Texture("GhostBlade_Held");
 	private float _swingArc;
 
 	public override void SetStaticDefaults() => SpiritSets.IsSword[Type] = SpiritSets.IsKatana[Type] = true;

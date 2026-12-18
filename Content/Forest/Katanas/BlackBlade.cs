@@ -157,7 +157,7 @@ public class BlackBlade : ModItem, IDrawHeld
 			{
 				Color color = Color.Black;
 
-				DrawHelpers.DrawOutline(Main.spriteBatch, default, default, default, (offset) =>
+				Graphics.DrawOutline((offset) =>
 					DrawHeld(color * (1f - Progress * 2) * 2, origin + offset, Projectile.rotation, effects, frame));
 			}
 
@@ -167,7 +167,7 @@ public class BlackBlade : ModItem, IDrawHeld
 		}
 	}
 
-	public static readonly Asset<Texture2D> HeldTexture = DrawHelpers.RequestLocal<BlackBlade>("BlackBlade_Held", false);
+	public static readonly Asset<Texture2D> HeldTexture = typeof(BlackBlade).Texture("BlackBlade_Held");
 	private float _swingArc;
 
 	public override void SetStaticDefaults() => SpiritSets.IsSword[Type] = SpiritSets.IsKatana[Type] = true;

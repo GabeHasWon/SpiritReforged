@@ -36,7 +36,7 @@ public class FlyParticle : Particle
 		else
 			fade = 1f - (Progress - 0.5f) / 0.5f;
 
-		DrawHelpers.DrawOutline(offset =>
+		Graphics.DrawOutline(offset =>
 			spriteBatch.Draw(texture, Position + anchorPosition + offset, null, Color.Black * fade * 0.3f, rotation, texture.Size() / 2, Scale, 0, 0));
 
 		spriteBatch.Draw(texture, Position + anchorPosition, null, Lighting.GetColor(Position.ToTileCoordinates()) * fade, rotation, texture.Size() / 2, Scale, 0, 0);

@@ -126,7 +126,7 @@ public class Katana : ModItem, IDrawHeld
 
 	public static readonly SoundStyle Swing = new("SpiritReforged/Assets/SFX/Item/KatanaSwing", 3);
 
-	public static readonly Asset<Texture2D> HeldTexture = DrawHelpers.RequestLocal<Katana>("Katana_Held", false);
+	public static readonly Asset<Texture2D> HeldTexture = typeof(Katana).Texture("Katana_Held");
 	private float _swingArc;
 
 	public override void SetStaticDefaults()

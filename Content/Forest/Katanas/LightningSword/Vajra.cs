@@ -16,7 +16,7 @@ public class Vajra : ModItem, IDrawHeld
 {
 	public sealed class LightningVisualNPC : GlobalNPC
 	{
-		public static readonly Asset<Texture2D> Electricity = DrawHelpers.RequestLocal<Vajra>("VajraMark", false);
+		public static readonly Asset<Texture2D> Electricity = typeof(Vajra).Texture("VajraMark");
 
 		public override void HitEffect(NPC npc, NPC.HitInfo hit)
 		{
@@ -49,14 +49,14 @@ public class Vajra : ModItem, IDrawHeld
 			Texture2D texture = Electricity.Value;
 			Rectangle source = texture.Frame(1, 4, 0, (int)Main.timeForVisualEffects / 4 % 4);
 
-			DrawHelpers.DrawOutline(spriteBatch, default, default, default, (offset) =>
+			Graphics.DrawOutline((offset) =>
 				spriteBatch.Draw(texture, npc.Center - screenPos + offset, source, npc.GetAlpha(Color.White).Additive() * 0.3f, 0, source.Size() / 2, 1, 0, 0));
 
 			spriteBatch.Draw(texture, npc.Center - screenPos, source, npc.GetAlpha(Color.White), 0, source.Size() / 2, 1, 0, 0);
 		}
 	}
 
-	public static readonly Asset<Texture2D> HeldTexture = DrawHelpers.RequestLocal<Vajra>("Vajra_Held", false);
+	public static readonly Asset<Texture2D> HeldTexture = typeof(Vajra).Texture("Vajra_Held");
 	private float _swingArc;
 
 	public override void SetStaticDefaults() => SpiritSets.IsSword[Type] = SpiritSets.IsKatana[Type] = true;

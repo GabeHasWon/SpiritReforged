@@ -1,5 +1,10 @@
+using SpiritReforged.Common;
 using SpiritReforged.Common.ItemCommon;
+using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.PlayerCommon;
+using SpiritReforged.Common.Visuals;
+using SpiritReforged.Content.Particles;
+using Terraria.Audio;
 
 namespace SpiritReforged.Content.Forest.Katanas;
 
@@ -12,12 +17,20 @@ public class ShinobiHeadband : ModItem, IFlagged
 
 		public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
 		{
-			if (Player.HasFlag<ShinobiHeadband>() && proj.whoAmI == Player.heldProj && ++_hitCount >= 3)
+			if (!Player.HasFlag<ShinobiHeadband>())
+				return;
+
+			DashSwordPlayer dashPlayer = Player.GetModPlayer<DashSwordPlayer>();
+			if (SpiritSets.IsKatana[Player.HeldItem.type] && proj.whoAmI == Player.heldProj && !dashPlayer.Dashing && ++_hitCount >= 3)
 			{
 				_hitCount = 0;
-				Player.GetModPlayer<DashSwordPlayer>().internalCooldown = 0;
+				dashPlayer.internalCooldown = 0;
 
-				CombatText.NewText(Player.getRect(), Color.Yellow, "Refresh (Debug)");
+				SoundEngine.PlaySound(Katana.Swing with { Pitch = 0.6f });
+				SoundEngine.PlaySound(SoundID.MaxMana with { PitchVariance = 0.2f });
+
+				for (int i = 0; i < 4; i++)
+					ParticleRenderers.OverPlayers.Add(new ImpactLinePrim(Main.rand.NextVector2FromRectangle(Player.Hitbox), -Vector2.UnitY, Color.PaleGoldenrod.Additive(), new Vector2(0.5f, 1f) * 0.5f, Main.rand.Next(10, 30), 0.97f, Player));
 			}
 		}
 	}

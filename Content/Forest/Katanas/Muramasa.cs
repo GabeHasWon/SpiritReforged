@@ -63,7 +63,7 @@ public class Muramasa : ModItem, IDrawHeld
 			for (int i = 1; i <= 5; i++)
 				Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition - Projectile.velocity * i, null, Projectile.GetAlpha(Color.CadetBlue.Additive(80)) * (1f - i / 5f), Projectile.rotation, texture.Size() / 2, Projectile.scale, 0);
 
-			DrawHelpers.DrawOutline(default, default, default, default, (offset) =>
+			Graphics.DrawOutline((offset) =>
 				Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + offset * Projectile.scale, null, Projectile.GetAlpha(Color.Cyan.Additive()), Projectile.rotation, texture.Size() / 2, Projectile.scale, 0));
 
 			Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, Projectile.GetAlpha(Color.White.Additive()), Projectile.rotation, texture.Size() / 2, Projectile.scale, 0);
@@ -181,7 +181,7 @@ public class Muramasa : ModItem, IDrawHeld
 
 			if (State.HasFlag(EnchantedState.Active))
 			{
-				DrawHelpers.DrawOutline(default, default, default, default, (offset) =>
+				Graphics.DrawOutline((offset) =>
 					DrawHeld(Color.Cyan.Additive() * (1f - Progress), new Vector2(0, (effects == SpriteEffects.FlipVertically) ? 0 : TextureAssets.Projectile[Type].Value.Height) + offset, Projectile.rotation, effects));
 			}
 
@@ -212,7 +212,7 @@ public class Muramasa : ModItem, IDrawHeld
 
 				if (State.HasFlag(EnchantedState.Active))
 				{
-					DrawHelpers.DrawOutline(default, default, default, default, (offset) =>
+					Graphics.DrawOutline((offset) =>
 						spriteBatch.Draw(smear, smearDrawPosition + offset * 0.45f, source, Projectile.GetAlpha(lightColor.MultiplyRGB(Color.DodgerBlue)).Additive(), rotation, origin, 0.45f, effects, 0));
 
 					spriteBatch.Draw(smear, smearDrawPosition, source, Projectile.GetAlpha(lightColor.MultiplyRGB(Color.White)).Additive(), rotation, origin, 0.45f, effects, 0);
@@ -230,7 +230,7 @@ public class Muramasa : ModItem, IDrawHeld
 
 	public override string Texture => "Terraria/Images/Item_" + ItemID.Muramasa;
 
-	public static readonly Asset<Texture2D> HeldTexture = DrawHelpers.RequestLocal<Muramasa>("Muramasa_Held", false);
+	public static readonly Asset<Texture2D> HeldTexture = typeof(Muramasa).Texture("Muramasa_Held");
 	private float _swingArc;
 	private float _freeRotation;
 

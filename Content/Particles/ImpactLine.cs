@@ -23,8 +23,8 @@ public class ImpactLine : Particle
 		Position = position;
 		Velocity = velocity;
 		Color = color;
-		_scaleMod = scale;
 		MaxTime = timeLeft;
+		_scaleMod = scale;
 		_ent = attatchedEntity;
 		_acceleration = acceleration;
 		_action = extraUpdateAction;
@@ -38,9 +38,6 @@ public class ImpactLine : Particle
 	public override void Update(ref ParticleRendererSettings settings)
 	{
 		base.Update(ref settings);
-
-		float opacity = EaseFunction.EaseQuadOut.Ease(EaseFunction.EaseSine.Ease(Progress));
-		Color *= opacity;
 
 		if (Velocity != Vector2.Zero)
 			Rotation = Velocity.ToRotation() + MathHelper.PiOver2;
@@ -61,22 +58,23 @@ public class ImpactLine : Particle
 		}
 
 		_action?.Invoke(this);
-
 		Velocity *= _acceleration;
 	}
 
 	public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
 	{
 		float progress = EaseFunction.EaseSine.Ease(Progress);
-		var scale = new Vector2(0.5f, progress) * _scaleMod;
-		var offset = Vector2.Zero;
-		var tex = Texture;
-		var origin = new Vector2(tex.Width / 2, tex.Height / 2);
+		Vector2 scale = new Vector2(0.5f, progress) * _scaleMod;
+		Texture2D tex = Texture;
+		Vector2 origin = tex.Size() / 2;
 
-		Color uColor = Color;
+		Color color = Color;
+		float opacity = EaseFunction.EaseQuadOut.Ease(EaseFunction.EaseSine.Ease(Progress));
+		color *= opacity;
+
 		if (UseLightColor)
-			uColor = Color.MultiplyRGBA(Lighting.GetColor(Position.ToTileCoordinates()));
+			color = Color.MultiplyRGBA(Lighting.GetColor(Position.ToTileCoordinates()));
 
-		spriteBatch.Draw(tex, Position + offset - Main.screenPosition, null, uColor * (progress / 5 + 0.8f), Rotation, origin, scale, SpriteEffects.None, 0);
+		spriteBatch.Draw(tex, Position + settings.AnchorPosition, null, color * (progress / 5 + 0.8f), Rotation, origin, scale, SpriteEffects.None, 0);
 	}
 }

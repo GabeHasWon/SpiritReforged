@@ -10,7 +10,7 @@ namespace SpiritReforged.Common.Subclasses.Wrenches;
 
 public class ScrapPickup : ModItem, IDrawPixelated
 {
-	public static readonly Asset<Texture2D> WorldIcon = DrawHelpers.RequestLocal<ScrapPickup>("ScrapPickup_World", false);
+	public static readonly Asset<Texture2D> WorldIcon = typeof(ScrapPickup).Texture("ScrapPickup_World");
 
 	private VertexTrail _trail;
 	private int _timeSinceGrabbed;
@@ -105,14 +105,14 @@ public class ScrapPickup : ModItem, IDrawPixelated
 
 	public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
 	{
-		Texture2D texture = DrawHelpers.RequestLocal<ScrapPickup>("ScrapPickup_World", false).Value; //WorldIcon.Value;
+		Texture2D texture = WorldIcon.Value;
 		Rectangle source = texture.Frame(3, 1, whoAmI % 3, 0, -2, 0);
 		Vector2 position = Item.Center - Main.screenPosition + Vector2.UnitY * EaseFunction.EaseSine.Ease(Item.timeSinceItemSpawned / 50f);
 
 		float itemRotation = rotation;
 		float itemScale = scale;
 
-		DrawHelpers.DrawOutline(default, default, default, default, (offset) =>
+		Graphics.DrawOutline((offset) =>
 		{
 			float opacity = Math.Max(_timeSinceGrabbed / 30f, 1f - Item.timeSinceItemSpawned / 30f);
 			Texture2D solid = TextureColorCache.ColorSolid(texture, Color.White);

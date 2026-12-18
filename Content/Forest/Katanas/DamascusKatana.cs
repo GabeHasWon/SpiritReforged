@@ -49,7 +49,7 @@ public class DamascusKatana : ModItem, IDrawHeld
 			Rectangle source = (SwingArc == 0) ? TextureAssets.Projectile[Type].Frame(1, Main.projFrames[Type], 0, Main.projFrames[Type] - 1, 0, -2) : default;
 
 			if (Secondary)
-				DrawSmear(Color.Gray, Projectile.rotation, effects);
+				DrawSmear(lightColor.MultiplyRGB(Color.Gray), Projectile.rotation, effects);
 
 			DrawHeld(lightColor, origin, Projectile.rotation, effects, source);
 
@@ -57,7 +57,7 @@ public class DamascusKatana : ModItem, IDrawHeld
 		}
 	}
 
-	public static readonly Asset<Texture2D> HeldTexture = DrawHelpers.RequestLocal<DamascusKatana>("DamascusKatana_Held", false);
+	public static readonly Asset<Texture2D> HeldTexture = typeof(DamascusKatana).Texture("DamascusKatana_Held");
 	private float _swingArc;
 
 	public override void SetStaticDefaults() => SpiritSets.IsSword[Type] = SpiritSets.IsKatana[Type] = true;
@@ -69,6 +69,7 @@ public class DamascusKatana : ModItem, IDrawHeld
 		Item.damage = 12;
 		Item.knockBack = 3;
 		Item.autoReuse = true;
+		Item.UseSound = Katana.Swing with { Pitch = 0.5f };
 		MoRHelper.SetSlashBonus(Item);
 	}
 
