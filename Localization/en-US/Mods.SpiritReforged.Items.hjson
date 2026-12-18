@@ -3861,7 +3861,7 @@ SavannaPlanterBoxItem: {
 
 TrellisAshwoodItem: {
 	DisplayName: Ash Wood Trellis
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}" 
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
 TrellisDynastyWoodItem: {
