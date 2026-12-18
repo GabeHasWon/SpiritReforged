@@ -3964,8 +3964,8 @@ TrellisTwoAshwoodItem: {
 	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
-LushWoodTrellisTwoItem: {
-	// DisplayName: Crossed Lush Wood Trellis
+TrellisTwoDynastyWoodItem: {
+	// DisplayName: Crossed Dynasty Wood Trellis
 	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
@@ -4040,11 +4040,6 @@ SuperExtendoMags: {
 	// Tooltip: ""
 }
 
-TrellisTwoDynastyWoodItem: {
-	// DisplayName: Crossed Dynasty Wood Trellis
-	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
-}
-
 Lumberjack: {
 	// DisplayName: Lumberjack
 	// Tooltip: ""
@@ -4065,6 +4060,10 @@ C4Item: {
 }
 
 AvariceRing: {
-	// Tooltip: ""
-	// DisplayName: Avarice Ring
+	// DisplayName: Ring of Avarice
+	/* Tooltip:
+		'''
+		{$ItemTooltip.GreedyRing}
+		{$Mods.SpiritReforged.Items.PearlString.Tooltip}
+		''' */
 }

@@ -3932,8 +3932,8 @@ LushWoodTrellisItem: {
 }
 
 LushWoodTrellisTwoItem: {
-	DisplayName: Crossed Lush Wood Trellis
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	// DisplayName: Crossed Lush Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
 TrellisSpookyWoodVanillaItem: {
@@ -3976,9 +3976,9 @@ TrellisTwoAshwoodItem: {
 	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
-LushWoodTrellisTwoItem: {
-	// DisplayName: Crossed Lush Wood Trellis
-	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+TrellisTwoDynastyWoodItem: {
+	DisplayName: Квадратный трельяж из восточного дерева
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
 Roromaraugi: {
@@ -4052,11 +4052,6 @@ SuperExtendoMags: {
 	// Tooltip: ""
 }
 
-TrellisTwoDynastyWoodItem: {
-	DisplayName: Квадратный трельяж из восточного дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
-}
-
 Lumberjack: {
 	// DisplayName: Lumberjack
 	// Tooltip: ""
@@ -4077,6 +4072,10 @@ C4Item: {
 }
 
 AvariceRing: {
-	// Tooltip: ""
-	// DisplayName: Avarice Ring
+	// DisplayName: Ring of Avarice
+	/* Tooltip:
+		'''
+		{$ItemTooltip.GreedyRing}
+		{$Mods.SpiritReforged.Items.PearlString.Tooltip}
+		''' */
 }

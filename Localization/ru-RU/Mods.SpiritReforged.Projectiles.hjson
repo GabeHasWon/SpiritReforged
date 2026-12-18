@@ -111,8 +111,6 @@ SpareHand.DisplayName: Запасная рука
 SpareHeart.DisplayName: Запасное сердце
 NuclearBomb.DisplayName: Ядерная бомба
 GnarledRodBobber.DisplayName: Поплавок
-// NuclearBomb.DisplayName: Nuclear Bomb
-// GnarledRodBobber.DisplayName: Gnarled Rod Bobber
 // GreatshieldHitbox.DisplayName: Greatshield Hitbox
 // OverloaderExplosion.DisplayName: Overloader Explosion
 // StoneshieldBash.DisplayName: Stoneshield Bash
