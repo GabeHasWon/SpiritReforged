@@ -109,6 +109,8 @@ ShovelClubBoneProjectile.DisplayName: 骨头
 SpareLeg.DisplayName: 备用腿
 SpareHand.DisplayName: 备用手
 SpareHeart.DisplayName: 备用心
+NuclearBomb.DisplayName: 核弹
+GnarledRodBobber.DisplayName: 曲枝钓竿浮标
 // GreatshieldHitbox.DisplayName: Greatshield Hitbox
 // OverloaderExplosion.DisplayName: Overloader Explosion
 // StoneshieldBash.DisplayName: Stoneshield Bash

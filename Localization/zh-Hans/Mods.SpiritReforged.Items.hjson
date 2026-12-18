@@ -3175,6 +3175,7 @@ ChromaticWax: {
 	Gain: 被附魔的武器将获得：[c/{0}:{1}]
 	Target: 只能附魔于武器上
 	RightClick: 手持此雕文并右键你想要附魔的武器
+	# {0} - glyph prefix, {1} - item name
 	// GlyphPrefixing: "{0} {1}"
 }
 
@@ -3355,7 +3356,7 @@ CharmcasterHat: {
 }
 
 CharmcasterLeggings: {
-	DisplayName: 魔石法师护胫
+	DisplayName: 魔石法师护腿
 	Tooltip: ""
 }
 
@@ -3914,6 +3915,52 @@ RhosRydd: {
 }
 
 LushWoodTrellisItem: {
+	DisplayName: 葱郁木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+LushWoodTrellisTwoItem: {
+	DisplayName: 十字葱郁木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisSpookyWoodVanillaItem: {
+	DisplayName: 阴森木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoSpookyWoodVanillaItem: {
+	DisplayName: 十字阴森木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+GnarledRod: {
+	DisplayName: 曲枝钓竿
+	Tooltip: "{$ItemTooltip.CratePotion}"
+}
+
+GoldJerboaItem: {
+	DisplayName: 金跳鼠
+	Tooltip: ""
+}
+
+SavannaPlanterBoxItem: {
+	DisplayName: 稀树平原种植盆
+	Tooltip: ""
+}
+
+TrellisAshwoodItem: {
+	// DisplayName: Trellis Ashwood Item
+	// Tooltip: ""
+}
+
+TrellisDynastyWoodItem: {
+	// DisplayName: Trellis Dynasty Wood Item
+	// Tooltip: ""
+}
+
+TrellisTwoAshwoodItem: {
+	// DisplayName: Trellis Two Ashwood Item
 	// DisplayName: Lush Wood Trellis
 	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
@@ -3994,6 +4041,8 @@ SuperExtendoMags: {
 	// Tooltip: ""
 }
 
+TrellisTwoDynastyWoodItem: {
+	// DisplayName: Trellis Two Dynasty Wood Item
 Lumberjack: {
 	// DisplayName: Lumberjack
 	// Tooltip: ""
