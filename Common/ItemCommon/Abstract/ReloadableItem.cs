@@ -183,6 +183,9 @@ public abstract class ReloadableItem : ModItem, IReloadable
 	public void SequenceReload(Player player, int startTime, int endTime, Action<Player> repeatingAction = null)
 	{
 		int capacity = Magazine.GetFullCapacity(player);
+		if (ReloadInfo.capacity >= capacity) // dont load more shells if we finished reload
+			return;
+
 		int duration = Magazine.GetReloadDuration(player);
 		int reloadTime = duration - ReloadInfo.reloadTime;
 
