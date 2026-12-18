@@ -32,7 +32,7 @@ public class Slug : ModItem, IShotgunAmmo
 	public Projectile OnShoot(Item item, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int type, int damage, float knockback, int index)
 	{
 		damage = (int)(damage * (1f + (Modifiers.GetShotCount(player) - 1) * 0.1f)); //Provide a 10% damage increase for every shot after the first
-		float spread = Modifiers.GetShotSpread(player);
+		float spread = Modifiers.GetShotSpread(player) * 0.05f; // slugs are very accurate, 5% of spread
 		Vector2 inateVelocity = velocity = position.DirectionTo(PlayerMouseHandler.GetMouse(player.whoAmI)) * velocity.Length(); //Velocity unaffected by spread
 
 		for (int i = 0; i < 5; i++)
@@ -61,7 +61,7 @@ public class SlugProjectile : ModProjectile
 	public const int TIME_TILL_FIRE_FADEOUT = 120;
 	public const int FADE_OUT_TIME = 30;
 
-	int fadeOutTimer;
+	protected int fadeOutTimer;
 
 	public override string Texture => AssetLoader.EmptyTexture;
 
@@ -164,7 +164,7 @@ public class SlugProjectile : ModProjectile
 		return false;
 	}
 
-	protected void BaseDraw(ref Color lightColor)
+	protected virtual void BaseDraw(ref Color lightColor)
 	{
 		var tex = BaseTexture.Value;
 		var texWhite = TextureColorCache.ColorSolid(tex, Color.White);
