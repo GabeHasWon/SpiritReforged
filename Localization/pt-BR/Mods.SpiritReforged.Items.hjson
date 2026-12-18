@@ -3162,7 +3162,8 @@ ChromaticWax: {
 	Gain: O encantamento que sua irá ganhar vai ser: [c/{0}:{1}]
 	Target: Pode ser aplicado apenas em armas
 	RightClick: Segure este glifo e clique com o botão direito do mouse sobre a arma que você quer encantar
-	// GlyphPrefixing: "{0} {1}"
+	# {0} - glyph prefix, {1} - item name
+	GlyphPrefixing: ({0}) {1}
 }
 
 BlazeGlyph: {
@@ -3747,7 +3748,7 @@ LookerClub: {
 }
 
 PumpkinClub: {
-	// DisplayName: Smack-o-Lantern
+	// DisplayName: Smack 'O Lantern
 	// Tooltip: Charged strikes split into flaming chunks
 }
 
@@ -3910,6 +3911,52 @@ LushWoodTrellisTwoItem: {
 	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
+TrellisSpookyWoodVanillaItem: {
+	// DisplayName: Spooky Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoSpookyWoodVanillaItem: {
+	// DisplayName: Crossed Spooky Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+GnarledRod: {
+	// DisplayName: Gnarled Rod
+	// Tooltip: "{$ItemTooltip.CratePotion}"
+}
+
+GoldJerboaItem: {
+	// DisplayName: Gold Jerboa
+	// Tooltip: ""
+}
+
+SavannaPlanterBoxItem: {
+	// DisplayName: Savanna Planter Box
+	// Tooltip: ""
+}
+
+TrellisAshwoodItem: {
+	// DisplayName: Trellis Ashwood Item
+	// Tooltip: ""
+}
+
+TrellisDynastyWoodItem: {
+	// DisplayName: Trellis Dynasty Wood Item
+	// Tooltip: ""
+}
+
+TrellisTwoAshwoodItem: {
+	// DisplayName: Trellis Two Ashwood Item
+	// DisplayName: Lush Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+LushWoodTrellisTwoItem: {
+	// DisplayName: Crossed Lush Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
 Roromaraugi: {
 	// DisplayName: Roromaraugi
 	/* Tooltip:
@@ -3981,6 +4028,8 @@ SuperExtendoMags: {
 	// Tooltip: ""
 }
 
+TrellisTwoDynastyWoodItem: {
+	// DisplayName: Trellis Two Dynasty Wood Item
 Lumberjack: {
 	// DisplayName: Lumberjack
 	// Tooltip: ""

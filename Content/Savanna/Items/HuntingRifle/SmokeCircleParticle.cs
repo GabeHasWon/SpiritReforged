@@ -7,8 +7,6 @@ namespace SpiritReforged.Content.Savanna.Items.HuntingRifle;
 
 public class SmokeCircleParticle : Particle
 {
-	private readonly int _maxTime;
-
 	private readonly float _secondaryRotation;
 
 	private readonly Vector2 _scrollOffset;
@@ -21,7 +19,7 @@ public class SmokeCircleParticle : Particle
 		Color = color;
 		Scale = scale;
 		Rotation = rotation;
-		_maxTime = maxTime;
+		MaxTime = maxTime;
 
 		_secondaryRotation = rotation + Main.rand.NextFloat(-0.2f, 0.2f);
 		_scrollOffset = new(Main.rand.NextFloat(), Main.rand.NextFloat());
@@ -31,14 +29,14 @@ public class SmokeCircleParticle : Particle
 	public override void Update(ref ParticleRendererSettings settings)
 	{
 		base.Update(ref settings);
-		Scale += 1f / _maxTime * 0.3f;
+		Scale += 1f / MaxTime * 0.3f;
 	}
 
 	public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
 	{
 		var tex = TextureAssets.GlowMask[239].Value;
-		float progress = TimeActive / (float)_maxTime;
-		var size = new Vector2(.25f * tex.Width, 1f * tex.Height) * Scale;
+		float progress = TimeActive / (float)MaxTime;
+		var size = new Vector2(0.25f * tex.Width, 1f * tex.Height) * Scale;
 
 		Effect effect = AssetLoader.LoadedShaders["DistortDissipateTexture"].Value;
 		Color baseColor = ((TimeActive < 3) ? Color * 1.5f : Color);
@@ -49,7 +47,7 @@ public class SmokeCircleParticle : Particle
 		effect.Parameters["intensity"].SetValue(1f);
 
 		effect.Parameters["uTexture"].SetValue(tex);
-		effect.Parameters["texExponent"].SetValue(.25f);
+		effect.Parameters["texExponent"].SetValue(0.25f);
 
 		effect.Parameters["noise"].SetValue(TextureAssets.Extra[ExtrasID.MagicMissileTrailErosion].Value);
 		effect.Parameters["secondaryNoise"].SetValue(AssetLoader.LoadedTextures["noise"].Value);
