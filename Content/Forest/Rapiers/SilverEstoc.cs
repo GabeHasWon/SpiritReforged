@@ -156,6 +156,8 @@ public class SilverEstoc : ModItem
 
 	public override bool AltFunctionUse(Player player) => true;
 
+	public override bool MeleePrefix() => true;
+
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
 		SilverEstocSwing.MoveType moveType = (player.altFunctionUse == 2) ? SilverEstocSwing.MoveType.Stance : SilverEstocSwing.MoveType.Lunge;
@@ -165,8 +167,6 @@ public class SilverEstoc : ModItem
 	}
 
 	public override void ModifyTooltips(List<TooltipLine> tooltips) => tooltips.RemoveAll(static x => x.Mod == "Terraria" && x.Name == "CritChance"); //Remove the line indicating crit chance
-
-	public override bool MeleePrefix() => true;
 
 	public override void AddRecipes() => CreateRecipe().AddRecipeGroup(RecipeGroupID.Wood, 4).AddIngredient(ItemID.SilverBar, 6).AddTile(TileID.Anvils).Register();
 }

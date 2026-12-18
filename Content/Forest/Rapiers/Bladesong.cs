@@ -293,6 +293,8 @@ public class Bladesong : ModItem
 
 	public override bool AltFunctionUse(Player player) => true;
 
+	public override bool MeleePrefix() => true;
+
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
 		BladesongSwing.MoveType moveType = (player.altFunctionUse == 2) ? BladesongSwing.MoveType.Stance : BladesongSwing.MoveType.Swing;

@@ -22,5 +22,7 @@ public class TungstenSabre : SilverEstoc
 		MoRHelper.SetSlashBonus(Item);
 	}
 
+	public override bool MeleePrefix() => true;
+
 	public override void AddRecipes() => CreateRecipe().AddRecipeGroup(RecipeGroupID.Wood, 4).AddIngredient(ItemID.TungstenBar, 6).AddTile(TileID.Anvils).Register();
 }
