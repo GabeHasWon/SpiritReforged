@@ -197,3 +197,8 @@ ClockworkCog_Buff: {
 	// DisplayName: Clockwork Cog
 	// Description: The tiny cog fights for you!
 }
+
+OffBalance: {
+	// DisplayName: Off Balance
+	// Description: Mods.SpiritReforged.Buffs.OffBalance.Description
+}

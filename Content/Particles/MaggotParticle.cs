@@ -39,7 +39,7 @@ public class MaggotParticle : Particle
 		float fade = 1f - Progress;
 		Vector2 anchorPosition = settings.AnchorPosition;
 
-		DrawHelpers.DrawOutline(offset =>
+		Graphics.DrawOutline(offset =>
 			spriteBatch.Draw(texture, Position + anchorPosition + offset, source, Color.Black * fade * 0.2f, rotation, source.Size() / 2, Scale, 0, 0));
 
 		spriteBatch.Draw(texture, Position + anchorPosition, source, Lighting.GetColor(Position.ToTileCoordinates()) * fade, rotation, source.Size() / 2, Scale, 0, 0);

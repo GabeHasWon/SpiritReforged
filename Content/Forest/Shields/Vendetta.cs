@@ -49,7 +49,7 @@ public class Vendetta : ModItem, IFlagged
 	}
 
 	public const float DAMAGE_BONUS = 0.2f;
-	public static readonly Asset<Texture2D> MarkTexture = DrawHelpers.RequestLocal<Vendetta>("Vendetta_Mark", false);
+	public static readonly Asset<Texture2D> MarkTexture = typeof(Vendetta).Texture("Vendetta_Mark");
 
 	public static int BuffType { get; private set; }
 

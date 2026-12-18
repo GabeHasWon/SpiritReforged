@@ -100,7 +100,7 @@ SingularCollapse.DisplayName: Singularity
 ShockGlyphLightningBolt.DisplayName: Lightning Bolt
 MariglowSeed.DisplayName: Mariglow Seed
 RageHit.DisplayName: Rage Hit
-MirrorReturnPortal.DisplayName: Mirror of Return Portal
+MirrorReturnPortal.DisplayName: Mirror Return Portal
 Columbat.DisplayName: Columbat
 Columbald.DisplayName: Columbald
 EyeballMinion.DisplayName: Eyeball
@@ -122,3 +122,5 @@ RoromaraugiSwing.DisplayName: Roromaraugi Swing
 ShotProjectile.DisplayName: Shot Projectile
 ClockworkCog.DisplayName: Clockwork Cog
 MiningCharge.DisplayName: Mining Charge
+CinderWave.DisplayName: Cinder Wave
+WhetstoneSpark.DisplayName: Whetstone Spark

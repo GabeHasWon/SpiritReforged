@@ -299,7 +299,7 @@ public class ClockworkCog : BaseMinion, IDrawPixelated
 		}
 		else //Draw an outline while spinning up
 		{
-			DrawHelpers.DrawOutline(default, default, default, default, (offset) =>
+			Graphics.DrawOutline((offset) =>
 				Main.EntitySpriteDraw(TextureColorCache.ColorSolid(texture, Color.White), center + offset, source,
 				Projectile.GetAlpha(Color.Goldenrod) * (Counter / WINDUP_TIME) * 0.2f, Projectile.rotation, source.Size() / 2, Projectile.scale, 0));
 		}

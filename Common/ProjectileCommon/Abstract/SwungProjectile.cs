@@ -31,6 +31,7 @@ public abstract class SwungProjectile : ModProjectile
 	public int Counter;
 
 	private IConfiguration _config;
+	private bool _appliedMeleeScale;
 
 	/// <summary> Gets <see cref="_config"/> and automatically casts the result. </summary>
 	public T GetConfig<T>() where T : IConfiguration => (T)_config;
@@ -61,6 +62,14 @@ public abstract class SwungProjectile : ModProjectile
 	public override void AI()
 	{
 		Player owner = Main.player[Projectile.owner];
+
+		if (!_appliedMeleeScale) //Adjust scale on spawn
+		{
+			if (owner.HeldItem.DamageType.CountsAsClass(DamageClass.Melee))
+				Projectile.scale *= owner.GetAdjustedItemScale(owner.HeldItem);
+
+			_appliedMeleeScale = true;
+		}
 
 		Projectile.spriteDirection = Projectile.direction = owner.direction = (Projectile.velocity.X > 0) ? 1 : -1;
 		Projectile.rotation = GetRotation(out float armRotation, out Player.CompositeArmStretchAmount stretch);
@@ -160,7 +169,7 @@ public abstract class SwungProjectile : ModProjectile
 		return PreNewProjectile.New(source, position, velocity, type, damage, knockback, owner.whoAmI, ai0, ai1, ai2, (p) => (p.ModProjectile as SwungProjectile).SwingArc = swingArc);
 	}
 
-	public Vector2 GetEndPosition(int add = 0) => Projectile.Center + new Vector2(ScaledReach + add, 0).RotatedBy(GetAbsoluteAngle());
+	public Vector2 GetEndPosition(int extraReach = 0, float? rotation = null) => Projectile.Center + new Vector2(ScaledReach + extraReach, 0).RotatedBy(rotation ?? GetAbsoluteAngle());
 
 	public Player.CompositeArmStretchAmount ProgressiveStretch() => (int)(Progress * 4f) switch
 	{

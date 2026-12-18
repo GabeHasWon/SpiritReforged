@@ -58,7 +58,7 @@ public class StickyBloodParticle : Particle
 		else
 			fade = 1f - (Progress - 0.25f) / 0.75f;
 
-		DrawHelpers.DrawOutline(offset =>
+		Graphics.DrawOutline(offset =>
 			spriteBatch.Draw(texture, Position + anchorPosition + offset, frame, Color.DarkRed * 0.5f * fade, rotation, frame.Size() / 2, Scale, 0, 0));
 
 		spriteBatch.Draw(texture, Position + anchorPosition, frame, Color.White * fade * 0.75f, rotation, frame.Size() / 2, Scale, 0, 0);

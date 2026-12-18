@@ -136,7 +136,7 @@ public class CeremonialDaggerSwing : SwungProjectile
 
 		base.AI();
 
-		if (Stab)
+		if (Stab && Counter == 1)
 		{
 			if (Counter == 1)
 				ParticleRenderers.OverPlayers.Add(new BasicNoiseCone(Projectile.Center - Projectile.velocity * 30, Projectile.velocity * 3, 20, new(75, 150)).SetColors(Color.SandyBrown, new Color(200, 160, 90)).SetIntensity(2));
