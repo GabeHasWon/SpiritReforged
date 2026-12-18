@@ -136,18 +136,6 @@ public abstract class ReloadableItem : ModItem, IReloadable
 
 	public sealed override void HoldStyle(Player player, Rectangle heldItemFrame)
 	{
-		if (ReloadInfo.IsReloading(player))
-		{
-			float rotation = ReloadInfo.LastRotation;
-			int direction = ReloadInfo.LastDirection;
-
-			if (direction == -1)
-				rotation -= MathHelper.Pi;
-
-			player.itemRotation = rotation;
-			player.direction = direction;
-		}
-
 		Profile?.Update();
 		ItemStyle(player, heldItemFrame, false);
 	}
