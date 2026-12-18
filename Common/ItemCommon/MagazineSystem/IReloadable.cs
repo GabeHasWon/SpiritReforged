@@ -4,6 +4,7 @@ using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.Visuals;
 using Terraria.Audio;
 using Terraria.Graphics.Renderers;
+using Terraria.ModLoader;
 
 namespace SpiritReforged.Common.ItemCommon.MagazineSystem;
 
@@ -19,7 +20,7 @@ public interface IReloadable
 	/// <param name="IdleReloadDelay"> The amount of time it takes for items to automatically reload. </param>
 	/// <param name="MinPitch"> The minimum scaling pitch of the item use sound. </param>
 	/// <param name="MaxPitch"> The maximum scaling pitch of the item use sound. </param>
-	public readonly record struct MagazineInfo(int FullCapacity, int ReloadDuration, bool ManualReload = true, bool DontConsumeAmmoOnRightClick = false, int IdleReloadDelay = 360, float MinPitch = 0f, float MaxPitch = 1f)
+	public readonly record struct MagazineInfo(int FullCapacity, int ReloadDuration, bool ManualReload = true, int IdleReloadDelay = 360, float MinPitch = 0f, float MaxPitch = 1f)
 	{
 		/// <summary> Gets <see cref="FullCapacity"/> with respect to player buffs. </summary>
 		public readonly int GetFullCapacity(Player player) => (int)player.GetModPlayer<MagazinePlayer>().magazineScale.ApplyTo(FullCapacity);
@@ -143,19 +144,13 @@ public class ReloadableGlobalItem : GlobalItem
 
 	public override void OnConsumeAmmo(Item weapon, Item ammo, Player player)
 	{
-		if (weapon.ModItem is IReloadable iReloadable)
+		capacity = Math.Max(0, capacity - 1);
+		ConsumedAmmo = true;
+
+		if (capacity <= 0 && reloadTime <= 0)
 		{
-			if (player.altFunctionUse == 2 && iReloadable.Magazine.DontConsumeAmmoOnRightClick)
-				return;
-
-			capacity = Math.Max(0, capacity - 1);
-			ConsumedAmmo = true;
-
-			if (capacity <= 0 && reloadTime <= 0)
-			{
-				SoundEngine.PlaySound((player.selectedItem == InventorySlot) ? ReloadableItem.EmptyClipSound : ReloadableItem.EmptyMagazineSound, player.Center);
-				StartReload(player, weapon);
-			}
+			SoundEngine.PlaySound((player.selectedItem == InventorySlot) ? ReloadableItem.EmptyClipSound : ReloadableItem.EmptyMagazineSound, player.Center);
+			StartReload(player, weapon);
 		}
 	}
 

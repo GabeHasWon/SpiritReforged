@@ -27,7 +27,7 @@ public class Survivalist : ReloadableItem
 	private bool _spawnedUseEffects = false;
 	private int _cooldown;
 
-	public override IReloadable.MagazineInfo Magazine => new(5, 150, false, true);
+	public override IReloadable.MagazineInfo Magazine => new(5, 150, false);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Shell);
 
@@ -43,6 +43,8 @@ public class Survivalist : ReloadableItem
 		Item.value = Item.buyPrice(0, 3, 50, 0);
 		Item.rare = ItemRarityID.Orange;
 	}
+
+	public override bool CanConsumeAmmo(Item ammo, Player player) => player.altFunctionUse != 2;
 
 	public override bool AltFunctionUse(Player player) => _cooldown <= 0 && !ReloadInfo.IsReloading(player);
 
