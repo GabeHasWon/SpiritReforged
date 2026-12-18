@@ -2,8 +2,8 @@ using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PlayerCommon;
+using SpiritReforged.Common.Visuals;
 using SpiritReforged.Common.Visuals.Glowmasks;
 using SpiritReforged.Content.Particles;
 using Terraria.DataStructures;
@@ -68,7 +68,7 @@ public class FingerGun : ModItem
 				Rotation = 0
 			};
 
-			ParticleHandler.SpawnParticle(fire);
+			ParticleRenderers.OverPlayers.Add(fire);
 		}
 	}
 
@@ -82,6 +82,18 @@ public class FingerGun : ModItem
 
 public class FingerGunArmManager : ModPlayer
 {
+	public override void Load() => On_PlayerDrawLayers.DrawPlayer_29_OnhandAcc += StopInvalidDrawingIds;
+
+	private void StopInvalidDrawingIds(On_PlayerDrawLayers.orig_DrawPlayer_29_OnhandAcc orig, ref PlayerDrawSet drawinfo)
+	{
+		int handOn = drawinfo.drawPlayer.handon;
+
+		if (handOn >= ArmorIDs.HandOn.Count && TextureAssets.AccHandsOn[handOn] is null)
+			return;
+
+		orig(ref drawinfo);
+	}
+
 	private static bool IsFingerGunHeld(Player player) => player.HeldItem.type == ModContent.ItemType<FingerGun>();
 
 	public override void PostUpdate()
@@ -89,15 +101,13 @@ public class FingerGunArmManager : ModPlayer
 		if (!IsFingerGunHeld(Player) || !Player.ItemAnimationActive)
 			return;
 
-		// This gets either the current player's mouse or the latest netsynced version. This is the most consistent way to get another player's mouse,
-		// and tends to look almost 1:1 unless you really stare at it.
-		Vector2 mouse = Main.myPlayer == Player.whoAmI ? Main.MouseWorld : PlayerMouseHandler.MouseByWhoAmI[Player.whoAmI];
+		Vector2 mouse = PlayerMouseHandler.GetMouse(Player.whoAmI);
 
 		if (Player.ItemAnimationJustStarted && !Main.dedServ) // Spawn these here instead of in ModifyShootStats since this runs on all clients
 		{
 			Vector2 velocity = Player.DirectionTo(mouse) * Player.HeldItem.shootSpeed;
 			Vector2 handPos = Player.GetFrontHandPosition(Player.CompositeArmStretchAmount.Full, velocity.ToRotation() - MathHelper.PiOver2);
-			ParticleHandler.SpawnParticle(new LightBurst(handPos, Main.rand.NextFloatDirection(), Color.Lerp(Color.LightCyan, Color.Cyan, 0.5f).Additive(), 0.25f, 12));
+			ParticleRenderers.OverPlayers.Add(new LightBurst(handPos, Main.rand.NextFloatDirection(), Color.Lerp(Color.LightCyan, Color.Cyan, 0.5f).Additive(), 0.25f, 12));
 			float manaPercentage = Player.statMana / (float)Player.statManaMax2;
 
 			for (int i = 0; i < 5; i++)
@@ -108,12 +118,9 @@ public class FingerGunArmManager : ModPlayer
 				int maxTime = Main.rand.Next(10, 40);
 
 				var fire = new FireParticle(handPos, particleVelocity, colors, manaPercentage * manaPercentage, scale, EaseFunction.EaseCircularIn, maxTime);
-				ParticleHandler.SpawnParticle(fire);
+				ParticleRenderers.OverPlayers.Add(fire);
 			}
 		}
-
-		if (Main.netMode == NetmodeID.MultiplayerClient && Main.myPlayer == Player.whoAmI)
-			new PlayerMouseHandler.ShareMouseData((byte)Player.whoAmI, Main.MouseWorld).Send();
 
 		float animProgress = Player.itemAnimation / (float)Player.itemAnimationMax;
 		int signDirection = Math.Sign(mouse.X - Player.Center.X);

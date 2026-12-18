@@ -1,32 +1,30 @@
 ﻿using SpiritReforged.Common;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.TileCommon;
 using SpiritReforged.Common.TileCommon.Conversion;
 using SpiritReforged.Common.TileCommon.PresetTiles;
-using SpiritReforged.Common.Visuals.Glowmasks;
+using SpiritReforged.Common.Visuals;
 using SpiritReforged.Common.WorldGeneration.Noise;
 using SpiritReforged.Content.Particles;
 using SpiritReforged.Content.Savanna.Items;
 using SpiritReforged.Content.Savanna.Tiles;
+using TileHelper.Common;
 
 namespace SpiritReforged.Content.Forest.Stargrass.Tiles;
 
-[AutoloadGlowmask("Method:Content.Forest.Stargrass.Tiles.StargrassTile Glow")]
-public class StargrassTile : GrassTile, ISetConversion
+public class StargrassTile : GrassTile
 {
-	public virtual ConversionHandler.Set ConversionSet => new()
-	{
-		{ BiomeConversionID.Corruption, TileID.CorruptGrass },
-		{ BiomeConversionID.Crimson, TileID.CrimsonGrass },
-		{ BiomeConversionID.Hallow, TileID.HallowedGrass },
-		{ BiomeConversionID.PurificationPowder, TileID.Grass },
-		{ SavannaConversion.ConversionType, ModContent.TileType<SavannaGrass>() }
-	};
+	//public virtual ConversionHandler.Set ConversionSet => new()
+	//{
+	//	{ BiomeConversionID.Corruption, TileID.CorruptGrass },
+	//	{ BiomeConversionID.Crimson, TileID.CrimsonGrass },
+	//	{ BiomeConversionID.Hallow, TileID.HallowedGrass },
+	//	{ BiomeConversionID.PurificationPowder, TileID.Grass },
+	//	{ SavannaConversion.ConversionType, ModContent.TileType<SavannaGrass>() }
+	//};
 
-	public static Color Glow(object obj) 
+	public static Color GetGlowColor(int i, int j) 
 	{
-		var pos = (Point)obj;
-		float sine = (float)((Math.Sin(NoiseSystem.Perlin(pos.X * 1.2f, pos.Y * 0.2f) * 3f + Main.GlobalTimeWrappedHourly * 1.3f) + 1f) * 0.5f);
+		float sine = (float)((Math.Sin(NoiseSystem.Perlin(i * 1.2f, j * 0.2f) * 3f + Main.GlobalTimeWrappedHourly * 1.3f) + 1f) * 0.5f);
 		return Color.White * MathHelper.Lerp(0.2f, 1f, sine);
 	}
 
@@ -39,12 +37,18 @@ public class StargrassTile : GrassTile, ISetConversion
 
 		int mowType = ModContent.TileType<StargrassMowed>();
 		SpiritSets.Mowable[Type] = (Type == mowType) ? -1 : ModContent.TileType<StargrassMowed>();
+		TileHelperSets.TileGlowmask[Type] = Helpers.RequestGlowmask(this, GetGlowColor);
 
 		RegisterItemDrop(ItemID.DirtBlock);
 		AddMapEntry(new Color(28, 216, 151));
 		DustType = DustID.Flare_Blue;
 
-		this.AnchorSelfTo(TileID.Vines, TileID.VineFlowers, TileID.Plants, TileID.Plants2, TileID.DyePlants);
+		int[] mergeTypes = [TileID.Vines, TileID.VineFlowers, TileID.Plants, TileID.Plants2, TileID.DyePlants];
+		foreach (int type in mergeTypes)
+		{
+			if (TileObjectData.GetTileData(type, 0) is TileObjectData data && data.AnchorValidTiles != null)
+				data.AnchorValidTiles = [.. data.AnchorValidTiles, Type]; //Allow type to anchor to THIS type
+		}
 	}
 
 	public override void FloorVisuals(Player player)
@@ -67,7 +71,7 @@ public class StargrassTile : GrassTile, ISetConversion
 			Vector2 velocity = new Vector2(0, -1).RotatedByRandom(MathHelper.PiOver2) * Main.rand.NextFloat(0.9f, 1.5f);
 			bool left = true;
 
-			ParticleHandler.SpawnParticle(new GlowParticle(player.Bottom + new Vector2(Main.rand.Next(player.width), 0), velocity,
+			ParticleRenderers.UnderProjectiles.Add(new GlowParticle(player.Bottom + new Vector2(Main.rand.Next(player.width), 0), velocity,
 				new Color(0, 157, 227) * 0.66f, Main.rand.NextFloat(0.35f, 0.5f), 60, 10, p =>
 				{
 					p.Velocity = p.Velocity.RotatedBy(left ? 0.1f : -0.1f);

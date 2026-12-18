@@ -5,6 +5,16 @@ CommonTooltips: {
 		Você precisa esvaziar antes de tirá-la
 		'''
 	Shimmerable: "{0} Se transforma em brilho"
+	/* Wrench:
+		'''
+		Allows scrap to be collected from enemies
+		Hitting sentries grants temporary buffs at the cost of scrap
+		''' */
+	/* Greatshield:
+		'''
+		Hold <left> to block incoming damage
+		Gains increased damage with defense
+		''' */
 }
 
 Kelp: {
@@ -90,9 +100,9 @@ CascadeLeggings: {
 	Tooltip: 15% de aumento de movimento na água
 }
 
-JellyfishStaff: {
-	DisplayName: Cajado de Água-Viva
-	Tooltip: Invoca uma água-viva pequenininha para lutar por você!
+JellyfishJamJar: {
+	DisplayName: Jarro de Águas-Vivas Festejantes
+	Tooltip: Invoca Águas-Vivas pequenininhas para lutarem por você!
 }
 
 Lifesaver: {
@@ -136,7 +146,7 @@ UrchinStaff: {
 
 GarInAJar: {
 	Tooltip: ""
-	DisplayName: Gar em um Jarro
+	DisplayName: Aquário de Gar
 }
 
 GarItem: {
@@ -150,7 +160,7 @@ SavannaDirtItem: {
 }
 
 GoldGarItem: {
-	DisplayName: Gar Dourado
+	DisplayName: Gar de Ouro
 	Tooltip: ""
 }
 
@@ -398,7 +408,7 @@ MessageBottle: {
 }
 
 GoldKillifishItem: {
-	DisplayName: Peixe Killi Dourado
+	DisplayName: Peixe Killi de Ouro
 	Tooltip: ""
 }
 
@@ -1293,7 +1303,7 @@ RemedyPotion: {
 }
 
 CloudstalkBoxItem: {
-	DisplayName: Caixa de Plantio de Haste de Nuvem
+	DisplayName: Vaso de Haste de Nuvem
 	Tooltip: ""
 }
 
@@ -2103,7 +2113,7 @@ SunEarrings: {
 	DisplayName: Brinco da Dançarina Solar
 	Tooltip:
 		'''
-		   Aumenta a mana máxima em 20
+		Aumenta a mana máxima em 20
 		7% de aumento no dano por magia
 		'''
 }
@@ -2167,7 +2177,7 @@ OsmosifierItem: {
 }
 
 GoldDivingBeetleItem: {
-	DisplayName: Besouro Escavador Dourado
+	DisplayName: Besouro-Mergulhador de Ouro
 	Tooltip: ""
 }
 
@@ -2598,7 +2608,7 @@ ZigguratTorchItem: {
 }
 
 SwordStandMahoganyItem: {
-	DisplayName: Sporte de Espada de Mógno
+	DisplayName: Suporte de Espada de Mógno
 	Tooltip: "{$Mods.SpiritReforged.Items.SwordStandItem.Tooltip}"
 }
 
@@ -2854,7 +2864,7 @@ EnlilStatueItem: {
 
 SerratedClaws: {
 	DisplayName: Garras Serrilhadas
-	Tooltip: ""
+	Tooltip: "{$ItemTooltip.TungstenPickaxe}"
 }
 
 FlagRingItem: {
@@ -2967,22 +2977,22 @@ AdornedBow: {
 }
 
 BagOScarabs: {
-	DisplayName: Bolsa do Tesouro (Escarabeus)
+	DisplayName: Bolsa do Tesouro (Escaravelhaos)
 	Tooltip: ""
 }
 
 ScarabMask: {
-	DisplayName: Máscara do Escarabeus
+	DisplayName: Máscara da Escaravelhaos
 	Tooltip: ""
 }
 
 ScarabRelic: {
-	DisplayName: Relíquia do Escarabeus
+	DisplayName: Relíquia da Escaravelhaos
 	Tooltip: ""
 }
 
 ScarabTrophy: {
-	DisplayName: Troféu do Escarabeus
+	DisplayName: Troféu da Escaravelhaos
 	Tooltip: ""
 }
 
@@ -2997,7 +3007,7 @@ SpaceHeater: {
 }
 
 ScarabMusicBox: {
-	DisplayName: Caixinha de Música (Escarabeus)
+	DisplayName: Caixinha de Música (Escaravelhaos)
 	Tooltip: ""
 
 	Toggle: {
@@ -3139,6 +3149,910 @@ SaltGravestoneItem: {
 SaltGraveMarkerItem: {
 	DisplayName: Obelisco de Sal
 	Tooltip: ""
+}
+
+NotSunItemIcon: {
+	DisplayName: Ícone de Item (Não-Solar)
+	Tooltip: ""
+}
+
+ChromaticWax: {
+	DisplayName: Cera Cromática
+	Tooltip: Pode ser trocada por glifos mágicos
+	Gain: O encantamento que sua irá ganhar vai ser: [c/{0}:{1}]
+	Target: Pode ser aplicado apenas em armas
+	RightClick: Segure este glifo e clique com o botão direito do mouse sobre a arma que você quer encantar
+	# {0} - glyph prefix, {1} - item name
+	GlyphPrefixing: ({0}) {1}
+}
+
+BlazeGlyph: {
+	DisplayName: Glifo das Chamas
+	Tooltip:
+		'''
+		Dar dano faz você começar a queimar
+		Aumento de 25% de aumento nos danos e 10% na chance de ataques críticos
+		'''
+	Effect: Chamas
+	Death: "{0} foi consumido pela raiva..."
+
+	# Russian-only localization - feel free to leave unset. If your language needs gendering support, let the team know.
+	# The Effect key above is the masculine/default form
+	Gendered: {
+		Fem: Piromaníaca
+		Neutral: Piromaníaco
+		Plural: Piromaníacos
+	}
+}
+
+RadiantGlyph: {
+	DisplayName: Glifo da Fortitude
+	Tooltip: Cria uma energia enquanto você não está atacando, deixando seu próximo ataque mais forte
+	Effect: Fortitude
+
+	Gendered: {
+		Fem: Forte
+		Neutral: Forte
+		Plural: Fortes
+	}
+}
+
+StormGlyph: {
+	DisplayName: Glifo da Tempestade
+	Tooltip:
+		'''
+		Pode ser aplicado apenas em armas que lançam projéteis
+		Aumenta a velocidade de projéteis
+		Projéteis ocasionalmente irão lançar fortes rajadas de vento
+		'''
+	Effect: Brisante
+
+	Gendered: {
+		Fem: Brisada
+		Neutral: Brisado
+		Plural: Brisados
+	}
+}
+
+MoonlightGlyph: {
+	DisplayName: Glifo do Luar
+	Tooltip:
+		'''
+		Converte 20% do dano do seu item em danos por magia
+		Quanto menos mana você tem, mais forte seus ataques ficarão
+		Atacar inimigos irá absorver mana
+		'''
+	Effect: Deslumbrante
+
+	Gendered: {
+		Fem: Deslumbrada
+		Neutral: Deslumbrado
+		Plural: Deslumbrados
+	}
+}
+
+RotGlyph: {
+	DisplayName: Glifo da Podridão
+	Tooltip:
+		'''
+		Ataques lançam uma praga contagiosa
+		Essa praga pode ser transmitida para você a partir inimigos que sofrem dela
+		'''
+	Effect: Assolado
+
+	Gendered: {
+		Fem: Assolada
+		Neutral: Assolado
+		Plural: Assolados
+	}
+}
+
+ShockGlyph: {
+	DisplayName: Glifo Elétrico
+	Tooltip: Ataques críticos irão causar 25% a mais de dano e lançar raios
+	Effect: Eletrizante
+
+	Gendered: {
+		Fem: Eletrizante
+		Neutral: Eletrizante
+		Plural: Eletrizantes
+	}
+}
+
+BeeGlyph: {
+	DisplayName: Glifo de Abelha
+	Tooltip:
+		'''
+		Converte 20% do dano do item em danos por invocação
+		Acertar inimigos irá dar foco neles
+		Inimigos focados lançam abelhas ao serem atingidos por lacaios
+		'''
+	Effect: Zumbido
+
+	Gendered: {
+		Fem: Zumbido
+		Neutral: Zumbido
+		Plural: Zumbidos
+	}
+}
+
+SanguineGlyph: {
+	DisplayName: Glifo Sangrento
+	Tooltip:
+		'''
+		20% de redução nos danos
+		Ataques sugam vida dos inimigos, efeito que fica mais forte quando você está mais perto de morrer
+		Roubar vida irá te dar níveis de aumento de dano
+		'''
+	Effect: Sanguessuga
+
+	Gendered: {
+		Fem: Sanguessuga
+		Neutral: Sanguessuga
+		Plural: Sanguessugas
+	}
+}
+
+PrefixVoucher: {
+	DisplayName: Comprovante de Prefixo {0}
+	Tooltip:
+		'''
+		Pode ser usado nos seus itens com <right>
+		Aplica [c/{0}:{1}]
+		'''
+	AccessoryTooltip: Pode ser usado em acessórios com o botão direito
+	WeaponTooltip: Pode ser usado em armas com o botão direito
+}
+
+EnchantedStamp: {
+	DisplayName: Carimbo Encantado
+	Tooltip:
+		'''
+		Desbloqueia uma opção para desativar ou ativar suas habilidades no canto do inventário
+		Quando ativado, ocasionalmente irá dar efeitos de glifos em itens criados, reforjados, e saqueados
+		'''
+	Active: Encantamento ativado
+	Inactive: Encantamento desativado
+}
+
+CelestialStamp: {
+	DisplayName: Carimbo Celestial
+	Tooltip:
+		'''
+		Desbloqueia uma opção para desativar ou ativar suas habilidades no canto do inventário
+		Quando ativado, ocasionalmente irá dar efeitos de glifos em itens criados, reforjados, e saqueados
+		Adicionalmente deixa que seus itens possam ter um prefixo e um glifo neles ao mesmo tempo
+		'''
+}
+
+RageGlyph: {
+	DisplayName: Glifo da Fúria
+	Tooltip: Dano em excesso que você inflige ao matar, ou que você leva, será guardado para o próximo ataque
+	Effect: Vingativo
+
+	Gendered: {
+		Fem: Vingativa
+		Neutral: Vingativo
+		Plural: Vingativos
+	}
+}
+
+CharmcasterHat: {
+	DisplayName: Chapéu do Mestre dos Feitiços
+	Tooltip: ""
+}
+
+CharmcasterLeggings: {
+	DisplayName: Calças do Mestre dos Feitiços
+	Tooltip: ""
+}
+
+CharmcasterRobe: {
+	DisplayName: Roupão do Mestre dos Feitiços
+	Tooltip: ""
+}
+
+VoidGlyph: {
+	DisplayName: Glifo do Vazio
+	Tooltip:
+		'''
+		Ataques infligem níveis de Colapso do Vazio
+		Colapso do Vazio cria um singularidade ameaçadora que após chegar em um certo nível, ataca seus oponentes
+		'''
+	Effect: Vazio
+
+	Gendered: {
+		Fem: Vazia
+		Neutral: Vazio
+		Plural: Vazios
+	}
+}
+
+GlitterPurse: {
+	DisplayName: Bolsa de Glitter
+	Tooltip: Permanentemente aumenta a capacidade das mochilas
+	StatusText: Suas mochilas se expandem
+}
+
+MariglowSeedPouch: {
+	DisplayName: Saquinho de Sementes de Calêndula Solar
+	Tooltip: Lança um punhado de sementes que fazem Calêndulas Solares brotarem na areia
+}
+
+DisplayCaseItem: {
+	DisplayName: Caixa Demonstrativa
+	Tooltip: <right> para colocar um acessório na caixa
+}
+
+SkyPylonItem: {
+	DisplayName: Pilar do Espaço
+	Tooltip: "{$CommonItemTooltip.TeleportationPylon}"
+}
+
+CandlewickItem: {
+	DisplayName: Pavio de Vela
+	Tooltip: ""
+}
+
+WaxBlockItem: {
+	DisplayName: Bloco de Cera
+	Tooltip: ""
+}
+
+WaxPotItem: {
+	DisplayName: Vaso de Cera
+	Tooltip: ""
+}
+
+EnchantedMirrorItem: {
+	DisplayName: Espelho do Retorno
+	Tooltip: <right> para voltar para casa e criar um portal
+}
+
+MirrorItem: {
+	DisplayName: Espelho
+	Tooltip: ""
+}
+
+EnchantedWorkbenchItem: {
+	DisplayName: Prensa de Cera
+	Tooltip: ""
+}
+
+CandlewickCoil: {
+	DisplayName: Rolo de Corda de Pavio de Vela
+	Tooltip: Arremessa um pavio que pode ser usado em escalada
+}
+
+CandleBathtubItem: {
+	DisplayName: Banheira de Vela
+	Tooltip: ""
+}
+
+CandleBedItem: {
+	DisplayName: Cama de Vela
+	Tooltip: ""
+}
+
+CandleBookcaseItem: {
+	DisplayName: Estante de Vela
+	Tooltip: ""
+}
+
+CandleCandelabraItem: {
+	DisplayName: Candelabro de Vela
+	Tooltip: ""
+}
+
+CandleCandleItem: {
+	DisplayName: Vela de Vela
+	Tooltip: ""
+}
+
+CandleChairItem: {
+	DisplayName: Cadeira de Vela
+	Tooltip: ""
+}
+
+CandleChandelierItem: {
+	DisplayName: Lustre de Vela
+	Tooltip: ""
+}
+
+CandleChestItem: {
+	DisplayName: Baú de Vela
+	Tooltip: ""
+}
+
+CandleDoorItem: {
+	DisplayName: Porta de Vela
+	Tooltip: ""
+}
+
+CandleDresserItem: {
+	DisplayName: Cômoda de Vela
+	Tooltip: ""
+}
+
+CandleLampItem: {
+	DisplayName: Lâmpada de Vela
+	Tooltip: ""
+}
+
+CandleLanternItem: {
+	DisplayName: Lanterna de Vela
+	Tooltip: ""
+}
+
+CandleSinkItem: {
+	DisplayName: Pia de Vela
+	Tooltip: ""
+}
+
+CandleSofaItem: {
+	DisplayName: Sofá de Vela
+	Tooltip: ""
+}
+
+CandleTableItem: {
+	DisplayName: Mesa de Vela
+	Tooltip: ""
+}
+
+CandleToiletItem: {
+	DisplayName: Privada de Vela
+	Tooltip: ""
+}
+
+CandleWorkBenchItem: {
+	DisplayName: Bancada de Trabalho de Vela
+	Tooltip: ""
+}
+
+CandleClockItem: {
+	DisplayName: Relógio de Vela
+	Tooltip: ""
+}
+
+CandlePianoItem: {
+	DisplayName: Piano de Vela
+	Tooltip: ""
+}
+
+# You don't need to localize this, as it's only used to register a shader ID.
+ChromaticWaxShaderDummy: {
+	DisplayName: Chromatic Wax Shader Dummy
+	Tooltip: Olá parceiros de mods de cheat/receitas!
+}
+
+WaxPlatformItem: {
+	DisplayName: Plataforma de Vela
+	Tooltip: ""
+}
+
+PinSpookyFarms: {
+	// DisplayName: Fetid Farms Pin
+	// Tooltip: ""
+}
+
+PinSpookyKrampus: {
+	// DisplayName: Krampus' Workshop Pin
+	// Tooltip: ""
+}
+
+PinSpookyNose: {
+	// DisplayName: Temple of Moco Pin
+	// Tooltip: ""
+}
+
+PinSpookyRotten: {
+	// DisplayName: Rotten Depths Pin
+	// Tooltip: ""
+}
+
+StarGourdGreenCarvedItem: {
+	// DisplayName: Carved Green Stargourd
+	// Tooltip: ""
+}
+
+StarGourdLimeCarvedItem: {
+	// DisplayName: Carved Lime Stargourd
+	// Tooltip: ""
+}
+
+StarGourdOrangeLimeCarvedItem: {
+	// DisplayName: Carved Orange-Lime Stargourd
+	// Tooltip: ""
+}
+
+StarGourdOrangeCarvedItem: {
+	// DisplayName: Carved Orange Stargourd
+	// Tooltip: ""
+}
+
+StarGourdRedCarvedItem: {
+	// DisplayName: Carved Red Stargourd
+	// Tooltip: ""
+}
+
+StarGourdRottenCarvedItem: {
+	// DisplayName: Carved Rotten Stargourd
+	// Tooltip: ""
+}
+
+StarGourdWhiteCarvedItem: {
+	// DisplayName: Carved White Stargourd
+	// Tooltip: ""
+}
+
+StarGourdYellowCarvedItem: {
+	// DisplayName: Carved Yellow Stargourd
+	// Tooltip: ""
+}
+
+StarGourdYellowGreenCarvedItem: {
+	// DisplayName: Carved Yellow-Green Stargourd
+	// Tooltip: ""
+}
+
+PumpkinPailOrange: {
+	// DisplayName: Pumpkin Pail
+	/* Tooltip:
+		'''
+		{$CommonTooltips.Backpack}
+		'Classically spooky'
+		''' */
+}
+
+PumpkinPailPurple: {
+	// DisplayName: "{$PumpkinPailOrange.DisplayName}"
+	/* Tooltip:
+		'''
+		{$CommonTooltips.Backpack}
+		'Unabashedly spooky'
+		''' */
+}
+
+PumpkinPailWhite: {
+	// DisplayName: "{$PumpkinPailOrange.DisplayName}"
+	/* Tooltip:
+		'''
+		{$CommonTooltips.Backpack}
+		'Actually spooky'
+		''' */
+}
+
+TrellisOldBirchItem: {
+	// DisplayName: Crossed Old Birch Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisOldBirchTwoItem: {
+	// DisplayName: Old Birch Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisSpookyWoodItem: {
+	// DisplayName: Crossed Old Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisSpookyWoodTwoItem: {
+	// DisplayName: Old Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+DhampirQuestItem: {
+	// DisplayName: Sad Little Bat
+	/* Tooltip:
+		'''
+		You feel an instinctual need to care for it
+		Attracts a certain creature in the salt flats while in your inventory
+		''' */
+}
+
+UncommonSpookyPotsLowerCatacombsItem: {
+	// DisplayName: "{$Tiles.Records.LowerCatacombs.Name}"
+	// Tooltip: ""
+}
+
+UncommonSpookyPotsUpperCatacombsItem: {
+	// DisplayName: "{$Tiles.Records.UpperCatacombs.Name}"
+	// Tooltip: ""
+}
+
+UncommonSpookyPotsKrampusItem: {
+	// DisplayName: "{$Tiles.Records.Krampus.Name}"
+	// Tooltip: ""
+}
+
+UncommonSpookyPotsTarPitsItem: {
+	// DisplayName: "{$Tiles.Records.TarPits.Name}"
+	// Tooltip: ""
+}
+
+UncommonSpookyPotsRottenDepthsItem: {
+	// DisplayName: "{$Tiles.Records.RottenDepths.Name}"
+	// Tooltip: ""
+}
+
+UncommonSpookyPotsFetidFarmsItem: {
+	// DisplayName: "{$Tiles.Records.FetidFarms.Name}"
+	// Tooltip: ""
+}
+
+UncommonSpookyPotsNoseTempleItem: {
+	// DisplayName: "{$Tiles.Records.NoseTemple.Name}"
+	// Tooltip: ""
+}
+
+UncommonSpookyPotsSpiderGrottoItem: {
+	// DisplayName: "{$Tiles.Records.SpiderGrotto.Name}"
+	// Tooltip: ""
+}
+
+UncommonSpookyPotsSpookyForestItem: {
+	// DisplayName: "{$Tiles.Records.SpookyForest.Name}"
+	// Tooltip: ""
+}
+
+FruitBrownie: {
+	// DisplayName: Fruit Brownie
+	// Tooltip: "'This is edible, but just not a brownie'"
+}
+
+SandBrownie: {
+	// DisplayName: Sand Brownie
+	// Tooltip: "'At least it's not glass?'"
+}
+
+MummyQuestItem: {
+	// DisplayName: Ancient Crown
+	/* Tooltip:
+		'''
+		This is a disproportionally small crown
+		Attracts a certain creature on top of the ziggurat while in your inventory
+		''' */
+}
+
+BallOfBandages: {
+	// DisplayName: Ball Of Bandages
+	/* Tooltip:
+		'''
+		Little Eye may be interested in this
+		'Uniquely odd to hold'
+		''' */
+}
+
+DhampirCompletionItem: {
+	// DisplayName: Dhampir Ear
+	/* Tooltip:
+		'''
+		Little Eye may be interested in this
+		'Yeowch!'
+		''' */
+}
+
+MummyBandageScrap: {
+	// DisplayName: Mummy Bandage Scrap
+	// Tooltip: Little Eye wants a ball of these...for some reason
+}
+
+LookerClub: {
+	// DisplayName: Looker
+	/* Tooltip:
+		'''
+		Charged strikes burst into temporary eyeball minions
+		These minions count as both melee and summon damage
+		''' */
+}
+
+PumpkinClub: {
+	// DisplayName: Smack 'O Lantern
+	// Tooltip: Charged strikes split into flaming chunks
+}
+
+ShovelClub: {
+	// DisplayName: Gravemaker
+	/* Tooltip:
+		'''
+		Charged strikes unearth skeletal remains
+		Aim those remains with the cursor
+		''' */
+}
+
+DhampirPaintingItem: {
+	// DisplayName: Dhampir at Dusk
+	// Tooltip: "'S. Pookie'"
+}
+
+MummyPaintingItem: {
+	// DisplayName: Sparkling Gourds
+	// Tooltip: "'S. Pookie'"
+}
+
+DhampirCape: {
+	// DisplayName: Weathered Cape
+	/* Tooltip:
+		'''
+		Reduces gravity and removes fall damage
+		Reduces aggro
+		Hides the player when the accessory is hidden
+		'It looks about as good as it feels to wear'
+		''' */
+}
+
+DhampirRelic: {
+	// DisplayName: Dhampir Relic
+	// Tooltip: ""
+}
+
+MummyRelic: {
+	// DisplayName: Mummiath Relic
+	// Tooltip: ""
+}
+
+GiantThornWallItem: {
+	// DisplayName: Giant Thorn Wall
+	// Tooltip: ""
+}
+
+StonePillarItem: {
+	// DisplayName: Stone Pillar
+	// Tooltip: ""
+}
+
+HerosMemorialStatueMossyItem: {
+	// DisplayName: "{$Mods.SpiritReforged.Items.HerosMemorialStatueItem.DisplayName}"
+	// Tooltip: "{$Mods.SpiritReforged.Items.HerosMemorialStatueItem.Tooltip}"
+}
+
+GloomyStatueItem: {
+	// DisplayName: Gloomy Statue
+	// Tooltip: ""
+}
+
+BoxOfSpareLimbs: {
+	// DisplayName: Box Of Spare Limbs
+	/* Tooltip:
+		'''
+		Getting hit spawns a spare limb to fight for you
+		A leg will hop at nearby enemies, and a hand will grab for nearby enemies, and nothing else
+		''' */
+}
+
+ScrapPickup: {
+	// DisplayName: Scrap
+	/* Tooltip:
+		'''
+		Used by various wrenches on sentries
+		'Sharp! (ow)'
+		''' */
+}
+
+CopperSpanner: {
+	// DisplayName: Copper Spanner
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+TinSpanner: {
+	// DisplayName: Tin Spanner
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+MagnetiteWrench: {
+	// DisplayName: Magnetite Wrench
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+LargeWrench: {
+	// DisplayName: Comically Large Wrench
+	/* Tooltip:
+		'''
+		{$CommonTooltips.Wrench}
+		Charged strikes move sentries to the cursor position
+		''' */
+}
+
+Overloader: {
+	// DisplayName: Overloader
+	/* Tooltip:
+		'''
+		Allows scrap to be collected from enemies
+		Hitting sentries consumes all scrap to create an explosion
+		''' */
+}
+
+StoneGreatshield: {
+	// DisplayName: Stonemason Greatshield
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+SpikedScutumPurple: {
+	// DisplayName: Spiked Scutum
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+SpikedScutumRed: {
+	// DisplayName: "{$SpikedScutumPurple.DisplayName}"
+	// Tooltip: "{$SpikedScutumPurple.Tooltip}"
+}
+
+Firewall: {
+	// DisplayName: Firewall
+	/* Tooltip:
+		'''
+		Hold <left> to block incoming damage and breath fire
+		Gains increased damage with defense
+		''' */
+}
+
+KiteShield: {
+	// DisplayName: Kite Shield
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+RhosRydd: {
+	// DisplayName: Rhos Rydd
+	/* Tooltip:
+		'''
+		Hold <left> to block incoming damage and perform a short-ranged dash
+		Gains increased damage with defense
+		''' */
+}
+
+LushWoodTrellisItem: {
+	// DisplayName: Lush Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+LushWoodTrellisTwoItem: {
+	// DisplayName: Crossed Lush Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisSpookyWoodVanillaItem: {
+	// DisplayName: Spooky Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoSpookyWoodVanillaItem: {
+	// DisplayName: Crossed Spooky Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+GnarledRod: {
+	// DisplayName: Gnarled Rod
+	// Tooltip: "{$ItemTooltip.CratePotion}"
+}
+
+GoldJerboaItem: {
+	// DisplayName: Gold Jerboa
+	// Tooltip: ""
+}
+
+SavannaPlanterBoxItem: {
+	// DisplayName: Savanna Planter Box
+	// Tooltip: ""
+}
+
+TrellisAshwoodItem: {
+	// DisplayName: Ash Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisDynastyWoodItem: {
+	// DisplayName: Dynasty Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoAshwoodItem: {
+	// DisplayName: Crossed Ash Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoDynastyWoodItem: {
+	// DisplayName: Crossed Dynasty Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+Roromaraugi: {
+	// DisplayName: Roromaraugi
+	/* Tooltip:
+		'''
+		Hold <left> to parry incoming damage
+		Gains increased damage with defense
+		''' */
+}
+
+StaminaRing: {
+	// DisplayName: Ring of Stamina
+	/* Tooltip:
+		'''
+		Increases Greatshield guard by {0}
+		Increases Greatshield guard regeneration speed by {1}%
+		''' */
+}
+
+Vendetta: {
+	// DisplayName: Vendetta
+	/* Tooltip:
+		'''
+		Enemies that damage you are marked for a limited time
+		Marked enemies take {0}% more damage
+		''' */
+}
+
+Pepperbox: {
+	// DisplayName: Pepperbox
+	// Tooltip: ""
+}
+
+ShotgunAmmoType: {
+	// DisplayName: Shotgun Ammo Type
+	// Tooltip: ""
+}
+
+Shot: {
+	// DisplayName: Shot
+	// Tooltip: ""
+}
+
+ClockworkCane: {
+	// DisplayName: Clockwork Cane
+	/* Tooltip:
+		'''
+		Summons a spinning cog to dash at your enemies
+		Collects scrap from enemies while holding a wrench
+		''' */
+}
+
+ChokeTube: {
+	// DisplayName: Choke Tube
+	// Tooltip: Reduces the spread of shotgun weapons by 50%
+}
+
+LastWord: {
+	// DisplayName: Last Word
+	// Tooltip: The last bullet in your magazine deals 50% more damage
+}
+
+Buckshot: {
+	// DisplayName: Buckshot
+	// Tooltip: ""
+}
+
+SuperExtendoMags: {
+	// DisplayName: Super Extendo Mags
+	// Tooltip: ""
+}
+
+Lumberjack: {
+	// DisplayName: Lumberjack
+	// Tooltip: ""
+}
+
+Trickaxe: {
+	// DisplayName: Trickaxe
+	/* Tooltip:
+		'''
+		Mining tiles grants charges
+		<right> to fire an explosive charge
+		''' */
+}
+
+C4Item: {
+	// DisplayName: C4
+	// Tooltip: Destroys walls in a radius when interacted with
+}
+
+AvariceRing: {
+	// DisplayName: Ring of Avarice
+	/* Tooltip:
+		'''
+		{$ItemTooltip.GreedyRing}
+		{$Mods.SpiritReforged.Items.PearlString.Tooltip}
+		''' */
 }
 
 ScarabStaff: {

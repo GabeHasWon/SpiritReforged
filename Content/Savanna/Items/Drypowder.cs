@@ -1,5 +1,4 @@
-﻿using SpiritReforged.Common.TileCommon.Conversion;
-using SpiritReforged.Common.TileCommon.Tree;
+﻿using SpiritReforged.Common.TileCommon.Tree;
 using SpiritReforged.Content.Savanna.Tiles;
 using SpiritReforged.Content.Savanna.Tiles.AcaciaTree;
 using SpiritReforged.Content.Savanna.Walls;
@@ -55,7 +54,7 @@ internal class DrypowderSpray : ModProjectile
 		}
 
 		Point pt = Projectile.Center.ToTileCoordinates();
-		WorldGen.Convert(pt.X, pt.Y, SavannaConversion.ConversionType, 3);
+		WorldGen.Convert(pt.X, pt.Y, SavannaConversion.ConversionType, 3, true, true);
 	}
 
 	public override bool? CanCutTiles() => false;

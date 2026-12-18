@@ -1,7 +1,6 @@
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
-using SpiritReforged.Common.Particle;
 using SpiritReforged.Common.PrimitiveRendering;
 using SpiritReforged.Common.TileCommon;
 using SpiritReforged.Common.Visuals;
@@ -48,7 +47,7 @@ public class SaltBlockReflective : SaltBlock
 
 				if (t.Slope != SlopeType.Solid || t.IsHalfBlock)
 				{
-					TileExtensions.DrawSloped(i, j, texture, Color.White, Vector2.Zero);
+					TileMethods.DrawSloped(i, j, texture, Color.White, Vector2.Zero);
 					continue;
 				}
 
@@ -85,6 +84,15 @@ public class SaltBlockReflective : SaltBlock
 			if (Reflections.Detail > 1)
 			{
 				//Reflections.DrawBlack(Main.instance, true);
+				if (Reflections.Detail > 2)
+				{
+					spriteBatch.End();
+					spriteBatch.Begin(SpriteSortMode.FrontToBack, BlendState.AlphaBlend, default, default, RasterizerState.CullCounterClockwise, default, Main.BackgroundViewMatrix.TransformationMatrix);
+
+					ParticleRenderers.DrawParticles(spriteBatch, ParticleRenderers.UnderWalls);
+					spriteBatch.RestartToDefault();
+				}
+
 				spriteBatch.Draw(Main.instance.wallTarget, Main.sceneWallPos - Main.screenPosition, Color.White);
 				
 				if (Reflections.Detail > 2)
@@ -99,6 +107,9 @@ public class SaltBlockReflective : SaltBlock
 					CrossMod.Fables.Instance.Call("vfx.customDrawLayers.drawBehindNonSolidTiles");
 
 				spriteBatch.Draw(Main.instance.tile2Target, Main.sceneTile2Pos - Main.screenPosition, Color.White);
+
+				if (Reflections.Detail > 2)
+					ParticleRenderers.DrawParticles(spriteBatch, ParticleRenderers.UnderSolids);
 
 				DrawOrderSystem.DrawNonsolid();
 				spriteBatch.End();
@@ -128,6 +139,17 @@ public class SaltBlockReflective : SaltBlock
 			{
 				spriteBatch.BeginDefault();
 				spriteBatch.Draw(Main.instance.tileTarget, Main.sceneTilePos - Main.screenPosition, Color.White);
+				if (Reflections.Detail > 2)
+				{
+					spriteBatch.End();
+					spriteBatch.Begin(SpriteSortMode.FrontToBack, BlendState.AlphaBlend, default, default, RasterizerState.CullCounterClockwise, default, Main.GameViewMatrix.TransformationMatrix);
+					
+					ParticleRenderers.DrawParticles(spriteBatch, ParticleRenderers.OverSolids);
+					
+					spriteBatch.End();
+					spriteBatch.BeginDefault();
+				}
+
 				DrawOrderSystem.DrawSolid();
 				spriteBatch.End();
 
@@ -185,7 +207,6 @@ public class SaltBlockReflective : SaltBlock
 				Main.instance.DrawItems();
 				Reflections.DrawRain();
 				Reflections.DrawGore(Main.instance);
-				ParticleHandler.DrawAllParticles(Main.spriteBatch, x => true);
 				spriteBatch.End();
 				Reflections.DrawDust(Main.instance);
 				spriteBatch.BeginDefault();
@@ -197,13 +218,16 @@ public class SaltBlockReflective : SaltBlock
 				Main.instance.DrawInfernoRings();
 			}
 
+			if (Reflections.Detail > 1 && CrossMod.Fables.Enabled)
+				CrossMod.Fables.Instance.Call("vfx.customDrawLayers.drawabovewater");
+
 			spriteBatch.End();
 			gd.SetRenderTarget(null);
 			Main.GameViewMatrix.Zoom = storedZoom;
 			Reflections.DrawingReflection = false;
 		}
 
-		public void DrawNPCsAndProjsBehindTiles(SpriteBatch spriteBatch)
+		public static void DrawNPCsAndProjsBehindTiles(SpriteBatch spriteBatch)
 		{
 			if (Reflections.Detail > 2)
 				Reflections.DrawCachedProjs(Main.instance, Main.instance.DrawCacheProjsBehindNPCsAndTiles);
@@ -213,7 +237,7 @@ public class SaltBlockReflective : SaltBlock
 			spriteBatch.End();
 		}
 
-	public void RenderNormalTarget(SpriteBatch spriteBatch)
+		public void RenderNormalTarget(SpriteBatch spriteBatch)
 		{
 			Vector2 scale = Vector2.One;
 			var gradient = CreateTilemap(16, 255 * 3);
@@ -261,10 +285,9 @@ public class SaltBlockReflective : SaltBlock
 				s.Parameters["backgroundComposite"].SetValue(SaltBGStyle.backgroundTarget.Target);
 
 				Matrix mainMatrix = Main.Transform;
-				mainMatrix.Decompose(out Vector3 matrixScale, out Quaternion matrixRotation, out Vector3 matrixTranslation);
+				mainMatrix.Decompose(out Vector3 matrixScale, out _, out _);
 
 				s.Parameters["backgroundCompositeScale"].SetValue(matrixScale);
-				//s.Parameters["backgroundCompositeMatrix"].SetValue(inverse);
 			}
 
 			s.Parameters["skyColor"].SetValue(SaltSky.GetSkyGradient(1f)[1].ToVector4() * Main.ColorOfTheSkies.ToVector4());
@@ -332,13 +355,12 @@ public class SaltBlockReflective : SaltBlock
 		}
 	}
 
-	public static readonly Asset<Texture2D> TileReflectiveMask = DrawHelpers.RequestLocal(typeof(SaltBlockReflective), "SaltBlockReflectiveMap", false);
+	public static readonly Asset<Texture2D> TileReflectiveMask = Graphics.Tex("SpiritReforged/Content/SaltFlats/Tiles/Salt/SaltBlockReflectiveMap");
 	private static SaltGridOverlay Overlay;
 
 	public override void AddItemRecipes(ModItem item)
 	{
 		base.AddItemRecipes(item);
-
 		item.CreateRecipe().AddIngredient(ModContent.GetInstance<SaltBlockDull>().AutoItemType()).AddCondition(Condition.NearWater).Register();
 	}
 

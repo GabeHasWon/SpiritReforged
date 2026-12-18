@@ -5,6 +5,16 @@ CommonTooltips: {
 		取下背包前需要清空背包
 		'''
 	Shimmerable: "{0} 在微光中转化"
+	/* Wrench:
+		'''
+		Allows scrap to be collected from enemies
+		Hitting sentries grants temporary buffs at the cost of scrap
+		''' */
+	/* Greatshield:
+		'''
+		Hold <left> to block incoming damage
+		Gains increased damage with defense
+		''' */
 }
 
 Kelp: {
@@ -76,22 +86,22 @@ TubewormItem: {
 }
 
 CascadeChestplate: {
-	DisplayName: 珊瑚猎人护胸
+	DisplayName: 海礁猎人护胸
 	Tooltip: 50%击退抗性
 }
 
 CascadeHelmet: {
-	DisplayName: 珊瑚猎人头盔
+	DisplayName: 海礁猎人头盔
 	Tooltip: 使你获得水下呼吸能力
 }
 
 CascadeLeggings: {
-	DisplayName: 珊瑚猎人护胫
+	DisplayName: 海礁猎人护胫
 	Tooltip: 在水中时增加15%移动速度
 }
 
-JellyfishStaff: {
-	DisplayName: 水母法杖
+JellyfishJamJar: {
+	DisplayName: 水母果酱罐
 	Tooltip: 召唤一只小水母为你而战！
 }
 
@@ -99,7 +109,7 @@ Lifesaver: {
 	DisplayName: 救生圈
 	Tooltip:
 		'''
-		召唤可骑行的蝠鲼坐骑
+		召唤一只可骑乘的蝠鲼坐骑
 		蝠鲼不能在陆地上移动，但可以漂浮在液体上
 		'''
 }
@@ -120,7 +130,7 @@ OceanPendant: {
 }
 
 ReefSpear: {
-	DisplayName: 珊瑚穿刺者
+	DisplayName: 海礁穿刺者
 	Tooltip: 右键投掷三叉戟，增加主攻击造成的伤害
 }
 
@@ -296,7 +306,7 @@ SteamedMussels: {
 
 JellyCandle: {
 	DisplayName: 水母蜡烛
-	Tooltip: 召唤漂浮水母跟着你
+	Tooltip: 召唤一只漂浮水母跟着你
 }
 
 SmallDriftwoodItem: {
@@ -392,7 +402,7 @@ MessageBottle: {
 	DisplayName: 瓶中信
 	Tooltip:
 		'''
-		召唤木筏坐骑
+		召唤一个木筏坐骑
 		在木筏上时增加渔力
 		'''
 }
@@ -430,7 +440,7 @@ KoiTotem: {
 
 FairyWhistle: {
 	DisplayName: 仙灵哨
-	Tooltip: 召唤保护仙灵环绕在你的身边
+	Tooltip: 召唤一个保护仙灵环绕在你的身边
 }
 
 TermiteItem: {
@@ -440,7 +450,7 @@ TermiteItem: {
 
 StarPowder: {
 	DisplayName: 星之尘
-	Tooltip: 扔在草地上，用星光为草地注能！
+	Tooltip: 扔在草地上，用星光灌注草地！
 }
 
 TermiteJar: {
@@ -452,7 +462,7 @@ ButterflyStaff: {
 	DisplayName: 缥缈幻蝶杖
 	Tooltip:
 		'''
-		召唤魔法幻蝶为你而战
+		召唤一只魔法幻蝶为你而战
 		“由完美的樱花形成”
 		'''
 }
@@ -469,7 +479,7 @@ PoolNoodle: {
 
 ToucaneItem: {
 	DisplayName: 巨嘴鸟手杖
-	Tooltip: 召唤愤怒的巨嘴鸟为你而战
+	Tooltip: 召唤一只愤怒的巨嘴鸟为你而战
 }
 
 QuenchPotion: {
@@ -499,7 +509,7 @@ LivingBaobabWand: {
 
 WrithingSticks: {
 	DisplayName: 扭形枝
-	Tooltip: 召唤友善的风滚草跟着你
+	Tooltip: 召唤一个友善的风滚草跟着你
 }
 
 BaobabFruit: {
@@ -1017,7 +1027,7 @@ SparrowItem: {
 
 Blunderbuss: {
 	DisplayName: 喇叭型前膛枪
-	Tooltip: 发射大量子弹
+	Tooltip: 发射一大片子弹
 }
 
 SafekeeperRing: {
@@ -1308,7 +1318,7 @@ CloudstalkBoxItem: {
 OceanSlimeBannerItem.DisplayName: 椰子史莱姆旗
 
 OceanDepthsBoxItem: {
-	DisplayName: 八音盒（海洋深处）
+	DisplayName: 八音盒（深海）
 	Tooltip: ""
 }
 
@@ -1412,7 +1422,7 @@ MudBombSticky: {
 }
 
 HideTunic: {
-	DisplayName: 隐匿束腰外衣
+	DisplayName: 皮制束腰外衣
 	Tooltip: 增加25%近战大小和击退
 }
 
@@ -1620,7 +1630,7 @@ BombCannon: {
 	Tooltip:
 		'''
 		使用炸弹作为弹药
-		大炮发射的炸弹不会破坏五块
+		大炮发射的炸弹不会破坏物块
 		“一项开创性的发明”
 		'''
 }
@@ -1840,7 +1850,7 @@ FlaskRed: {
 }
 
 TitleMusicBoxItem: {
-	DisplayName: 八音盒（魂灵主界面）
+	DisplayName: 八音盒（魂灵标题）
 	Tooltip: ""
 }
 
@@ -2654,7 +2664,7 @@ TinyDragon: {
 	DisplayName: 小龙
 	Tooltip:
 		'''
-		召唤小龙跟着你
+		召唤一只小龙跟着你
 		“最后的同类”
 		'''
 }
@@ -2785,12 +2795,12 @@ SaltCrateHardmode: {
 }
 
 SaltCrateRestored: {
-	DisplayName: 修复的盐腌匣
+	DisplayName: 复原的盐腌匣
 	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
 SaltCrateHardmodeRestored: {
-	DisplayName: 修复的盐水匣
+	DisplayName: 复原的盐水匣
 	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
@@ -2867,7 +2877,7 @@ EnlilStatueItem: {
 
 SerratedClaws: {
 	DisplayName: 锯齿爪
-	Tooltip: ""
+	Tooltip: "{$ItemTooltip.TungstenPickaxe}"
 }
 
 FlagRingItem: {
@@ -3152,6 +3162,910 @@ SaltGravestoneItem: {
 SaltGraveMarkerItem: {
 	DisplayName: 盐墓石碑
 	Tooltip: ""
+}
+
+NotSunItemIcon: {
+	// DisplayName: Not Sun Item Icon
+	// Tooltip: ""
+}
+
+ChromaticWax: {
+	DisplayName: 彩蜡
+	Tooltip: 可用于兑换魔法雕文
+	Gain: 被附魔的武器将获得：[c/{0}:{1}]
+	Target: 只能附魔于武器上
+	RightClick: 手持此雕文并右键你想要附魔的武器
+	# {0} - glyph prefix, {1} - item name
+	// GlyphPrefixing: "{0} {1}"
+}
+
+BlazeGlyph: {
+	DisplayName: 炽焰雕文
+	Tooltip:
+		'''
+		造成伤害时会将你点燃
+		基于损失的生命值，至多可增加40%伤害和20%暴击率
+		'''
+	Effect: 点燃
+	Death: "{0}被怒火吞噬了……"
+
+	# Russian-only localization - feel free to leave unset. If your language needs gendering support, let the team know.
+	# The Effect key above is the masculine/default form
+	Gendered: {
+		// Fem: Feminine
+		// Neutral: Neutral
+		// Plural: Plural
+	}
+}
+
+RadiantGlyph: {
+	DisplayName: 辐光雕文
+	Tooltip: 不造成伤害时会积蓄神圣能量，强化你的下次攻击
+	Effect: 辐光
+
+	Gendered: {
+		// Fem: ""
+		// Neutral: ""
+		// Plural: ""
+	}
+}
+
+StormGlyph: {
+	DisplayName: 风暴雕文
+	Tooltip:
+		'''
+		只能附魔于发射弹幕的武器上
+		增加弹幕速度
+		弹幕偶尔会生成强力烈风
+		'''
+	Effect: 风涌
+
+	Gendered: {
+		// Fem: ""
+		// Neutral: ""
+		// Plural: ""
+	}
+}
+
+MoonlightGlyph: {
+	DisplayName: 月光雕文
+	Tooltip:
+		'''
+		将20%的物品伤害转化为魔法伤害
+		伤害会随着魔力值的降低而增加
+		伤害敌人会汲取魔力
+		'''
+	Effect: 耀目
+
+	Gendered: {
+		// Fem: ""
+		// Neutral: ""
+		// Plural: ""
+	}
+}
+
+RotGlyph: {
+	DisplayName: 腐烂雕文
+	Tooltip:
+		'''
+		攻击会造成传染性枯萎病
+		染病的敌人也会对你造成枯萎病
+		'''
+	Effect: 枯萎
+
+	Gendered: {
+		// Fem: ""
+		// Neutral: ""
+		// Plural: ""
+	}
+}
+
+ShockGlyph: {
+	DisplayName: 雷击雕文
+	Tooltip: 暴击会造成10%额外伤害并电击附近的敌人
+	Effect: 感电
+
+	Gendered: {
+		// Fem: ""
+		// Neutral: ""
+		// Plural: ""
+	}
+}
+
+BeeGlyph: {
+	DisplayName: 蜜蜂雕文
+	Tooltip:
+		'''
+		将20%的物品伤害转化为召唤伤害
+		标记被击中的敌人
+		被标记的敌人在受到仆从的攻击时会释放蜜蜂
+		'''
+	Effect: 嗡鸣
+
+	Gendered: {
+		// Fem: ""
+		// Neutral: ""
+		// Plural: ""
+	}
+}
+
+SanguineGlyph: {
+	DisplayName: 染血雕文
+	Tooltip:
+		'''
+		降低20%伤害
+		攻击会偷取生命，偷取效果随着生命值的降低而增加
+		偷取生命时会获得衰减的可叠加增益
+		'''
+	Effect: 汲血
+
+	Gendered: {
+		// Fem: ""
+		// Neutral: ""
+		// Plural: ""
+	}
+}
+
+PrefixVoucher: {
+	DisplayName: "{0}前缀凭证"
+	Tooltip:
+		'''
+		{0}
+		附魔[c/{0}:{1}]
+		'''
+	AccessoryTooltip: 可右键对饰品使用
+	WeaponTooltip: 可右键对武器使用
+}
+
+EnchantedStamp: {
+	DisplayName: 附魔印章
+	Tooltip:
+		'''
+		解锁物品栏左侧的能力开关
+		开启时，在制作、掠夺和重铸物品时有几率获得雕文效果
+		'''
+	Active: 附魔开
+	Inactive: 附魔关
+}
+
+CelestialStamp: {
+	DisplayName: 天界印章
+	Tooltip:
+		'''
+		解锁物品栏左侧的能力开关
+		开启时，在制作、掠夺和重铸物品时有几率获得雕文效果
+		此外，允许物品同时获得前缀和雕文效果
+		'''
+}
+
+RageGlyph: {
+	DisplayName: 愤怒雕文
+	Tooltip: 击杀敌人造成的过量伤害和你受到的伤害会被存储并应用于下次攻击
+	Effect: 狂怒
+
+	Gendered: {
+		// Fem: ""
+		// Neutral: ""
+		// Plural: ""
+	}
+}
+
+CharmcasterHat: {
+	DisplayName: 魔石法师帽子
+	Tooltip: ""
+}
+
+CharmcasterLeggings: {
+	DisplayName: 魔石法师护腿
+	Tooltip: ""
+}
+
+CharmcasterRobe: {
+	DisplayName: 魔石法师长袍
+	Tooltip: ""
+}
+
+VoidGlyph: {
+	DisplayName: 虚空雕文
+	Tooltip:
+		'''
+		攻击有几率造成可叠加的虚空坍塌
+		虚空坍塌在叠加一定层数后会创造一个降低敌人防御力的伤害性奇点
+		'''
+	Effect: 空无
+
+	Gendered: {
+		// Fem: ""
+		// Neutral: ""
+		// Plural: ""
+	}
+}
+
+GlitterPurse: {
+	DisplayName: 闪亮钱袋
+	Tooltip: 永久性增加背包的物品容量
+	StatusText: 你的背包变得更大了
+}
+
+MariglowSeedPouch: {
+	DisplayName: 光盏种子袋
+	Tooltip: 撒下会在沙子上长出光盏的种子
+}
+
+DisplayCaseItem: {
+	DisplayName: 展示柜
+	Tooltip: <right>将饰品放置在展示柜中
+}
+
+SkyPylonItem: {
+	DisplayName: 天空晶塔
+	Tooltip: "{$CommonItemTooltip.TeleportationPylon}"
+}
+
+CandlewickItem: {
+	DisplayName: 烛芯绳
+	Tooltip: 可以攀爬
+}
+
+WaxBlockItem: {
+	DisplayName: 蜡块
+	Tooltip: ""
+}
+
+WaxPotItem: {
+	DisplayName: 蜡罐
+	Tooltip: ""
+}
+
+EnchantedMirrorItem: {
+	DisplayName: 返回之镜
+	Tooltip: <right>将你传送回家并创建一个传送门
+}
+
+MirrorItem: {
+	DisplayName: 镜子
+	Tooltip: ""
+}
+
+EnchantedWorkbenchItem: {
+	DisplayName: 压蜡台
+	Tooltip: ""
+}
+
+CandlewickCoil: {
+	DisplayName: 烛芯绳圈
+	Tooltip: 抛出以形成可攀爬的烛芯绳索
+}
+
+CandleBathtubItem: {
+	DisplayName: 蜡浴缸
+	Tooltip: ""
+}
+
+CandleBedItem: {
+	DisplayName: 蜡床
+	Tooltip: ""
+}
+
+CandleBookcaseItem: {
+	DisplayName: 蜡书架
+	Tooltip: ""
+}
+
+CandleCandelabraItem: {
+	DisplayName: 蜡烛台
+	Tooltip: ""
+}
+
+CandleCandleItem: {
+	DisplayName: 蜡蜡烛
+	Tooltip: ""
+}
+
+CandleChairItem: {
+	DisplayName: 蜡椅
+	Tooltip: ""
+}
+
+CandleChandelierItem: {
+	DisplayName: 蜡吊灯
+	Tooltip: ""
+}
+
+CandleChestItem: {
+	DisplayName: 蜡箱
+	Tooltip: ""
+}
+
+CandleDoorItem: {
+	DisplayName: 蜡门
+	Tooltip: ""
+}
+
+CandleDresserItem: {
+	DisplayName: 蜡梳妆台
+	Tooltip: ""
+}
+
+CandleLampItem: {
+	DisplayName: 蜡灯
+	Tooltip: ""
+}
+
+CandleLanternItem: {
+	DisplayName: 蜡灯笼
+	Tooltip: ""
+}
+
+CandleSinkItem: {
+	DisplayName: 蜡水槽
+	Tooltip: ""
+}
+
+CandleSofaItem: {
+	DisplayName: 蜡沙发
+	Tooltip: ""
+}
+
+CandleTableItem: {
+	DisplayName: 蜡桌
+	Tooltip: ""
+}
+
+CandleToiletItem: {
+	DisplayName: 蜡马桶
+	Tooltip: ""
+}
+
+CandleWorkBenchItem: {
+	DisplayName: 蜡工作台
+	Tooltip: ""
+}
+
+CandleClockItem: {
+	DisplayName: 蜡钟
+	Tooltip: ""
+}
+
+CandlePianoItem: {
+	DisplayName: 蜡钢琴
+	Tooltip: ""
+}
+
+# You don't need to localize this, as it's only used to register a shader ID.
+ChromaticWaxShaderDummy: {
+	// DisplayName: Chromatic Wax Shader Dummy
+	// Tooltip: Hello all cheat mod users!
+}
+
+WaxPlatformItem: {
+	DisplayName: 蜡平台
+	Tooltip: ""
+}
+
+PinSpookyFarms: {
+	DisplayName: 腐臭农场图钉
+	Tooltip: ""
+}
+
+PinSpookyKrampus: {
+	DisplayName: 坎卜斯工坊图钉
+	Tooltip: ""
+}
+
+PinSpookyNose: {
+	DisplayName: 鼻涕魔虫神殿图钉
+	Tooltip: ""
+}
+
+PinSpookyRotten: {
+	DisplayName: 腐烂深海图钉
+	Tooltip: ""
+}
+
+StarGourdGreenCarvedItem: {
+	DisplayName: 雕刻的绿星星葫芦
+	Tooltip: ""
+}
+
+StarGourdLimeCarvedItem: {
+	DisplayName: 雕刻的绿黄星星葫芦
+	Tooltip: ""
+}
+
+StarGourdOrangeLimeCarvedItem: {
+	DisplayName: 雕刻的绿黄橙星星葫芦
+	Tooltip: ""
+}
+
+StarGourdOrangeCarvedItem: {
+	DisplayName: 雕刻的橙星星葫芦
+	Tooltip: ""
+}
+
+StarGourdRedCarvedItem: {
+	DisplayName: 雕刻的红星星葫芦
+	Tooltip: ""
+}
+
+StarGourdRottenCarvedItem: {
+	DisplayName: 雕刻的腐烂星星葫芦
+	Tooltip: ""
+}
+
+StarGourdWhiteCarvedItem: {
+	DisplayName: 雕刻的白星星葫芦
+	Tooltip: ""
+}
+
+StarGourdYellowCarvedItem: {
+	DisplayName: 雕刻的黄星星葫芦
+	Tooltip: ""
+}
+
+StarGourdYellowGreenCarvedItem: {
+	DisplayName: 雕刻的黄绿星星葫芦
+	Tooltip: ""
+}
+
+PumpkinPailOrange: {
+	DisplayName: 南瓜桶
+	Tooltip:
+		'''
+		{$CommonTooltips.Backpack}
+		“经典惊悚风”
+		'''
+}
+
+PumpkinPailPurple: {
+	DisplayName: "{$PumpkinPailOrange.DisplayName}"
+	Tooltip:
+		'''
+		{$CommonTooltips.Backpack}
+		“直白惊悚风”
+		'''
+}
+
+PumpkinPailWhite: {
+	DisplayName: "{$PumpkinPailOrange.DisplayName}"
+	Tooltip:
+		'''
+		{$CommonTooltips.Backpack}
+		“真正惊悚风”
+		'''
+}
+
+TrellisOldBirchItem: {
+	DisplayName: 十字古老白桦藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisOldBirchTwoItem: {
+	DisplayName: 古老白桦藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisSpookyWoodItem: {
+	DisplayName: 十字古老木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisSpookyWoodTwoItem: {
+	DisplayName: 古老木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+DhampirQuestItem: {
+	DisplayName: 悲伤小蝙蝠
+	Tooltip:
+		'''
+		你本能的需要照顾它
+		在你物品栏内时会吸引盐滩的一种生物
+		'''
+}
+
+UncommonSpookyPotsLowerCatacombsItem: {
+	DisplayName: "{$Tiles.Records.LowerCatacombs.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsUpperCatacombsItem: {
+	DisplayName: "{$Tiles.Records.UpperCatacombs.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsKrampusItem: {
+	DisplayName: "{$Tiles.Records.Krampus.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsTarPitsItem: {
+	DisplayName: "{$Tiles.Records.TarPits.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsRottenDepthsItem: {
+	DisplayName: "{$Tiles.Records.RottenDepths.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsFetidFarmsItem: {
+	DisplayName: "{$Tiles.Records.FetidFarms.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsNoseTempleItem: {
+	DisplayName: "{$Tiles.Records.NoseTemple.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsSpiderGrottoItem: {
+	DisplayName: "{$Tiles.Records.SpiderGrotto.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsSpookyForestItem: {
+	DisplayName: "{$Tiles.Records.SpookyForest.Name}"
+	Tooltip: ""
+}
+
+FruitBrownie: {
+	DisplayName: 水果布朗尼
+	Tooltip: “这能吃，但根本不是布朗尼”
+}
+
+SandBrownie: {
+	DisplayName: 沙布朗尼
+	Tooltip: “至少它不是玻璃？”
+}
+
+MummyQuestItem: {
+	DisplayName: 古老皇冠
+	Tooltip:
+		'''
+		这皇冠小的不成比例
+		在你物品栏内时会吸引庙塔顶部的一种生物
+		'''
+}
+
+BallOfBandages: {
+	DisplayName: 一团绷带
+	Tooltip:
+		'''
+		小眼可能会对这个感兴趣
+		“握起来很奇怪”
+		'''
+}
+
+DhampirCompletionItem: {
+	DisplayName: 半吸血鬼耳朵
+	Tooltip:
+		'''
+		小眼可能会对这个感兴趣
+		“哎哟！”
+		'''
+}
+
+MummyBandageScrap: {
+	DisplayName: 木乃伊绷带碎片
+	Tooltip: 小眼想要一团这个……出于某种原因
+}
+
+LookerClub: {
+	DisplayName: 观看者
+	Tooltip:
+		'''
+		蓄力攻击会爆出短暂的眼球仆从
+		眼球仆从同时视为近战和召唤伤害
+		'''
+}
+
+PumpkinClub: {
+	DisplayName: 拍击南瓜灯
+	Tooltip: 蓄力攻击会分裂成火焰团块
+}
+
+ShovelClub: {
+	DisplayName: 掘墓者
+	Tooltip:
+		'''
+		蓄力攻击会掘出骷髅遗骸
+		用光标瞄准那些遗骸
+		'''
+}
+
+DhampirPaintingItem: {
+	DisplayName: 黄昏中的半吸血鬼
+	Tooltip: "'S. Pookie'"
+}
+
+MummyPaintingItem: {
+	DisplayName: 闪光葫芦
+	Tooltip: "'S. Pookie'"
+}
+
+DhampirCape: {
+	DisplayName: 风化斗蓬
+	Tooltip:
+		'''
+		降低重力并移除坠落伤害
+		降低仇恨值
+		当隐藏饰品时，隐藏玩家
+		“它看起来和穿起来的感觉一样好”
+		'''
+}
+
+DhampirRelic: {
+	DisplayName: 半吸血鬼圣物
+	Tooltip: ""
+}
+
+MummyRelic: {
+	DisplayName: 猛犸伊圣物
+	Tooltip: ""
+}
+
+GiantThornWallItem: {
+	DisplayName: 巨型荆棘墙
+	Tooltip: ""
+}
+
+StonePillarItem: {
+	DisplayName: 石柱
+	Tooltip: ""
+}
+
+HerosMemorialStatueMossyItem: {
+	DisplayName: "{$Mods.SpiritReforged.Items.HerosMemorialStatueItem.DisplayName}"
+	Tooltip: "{$Mods.SpiritReforged.Items.HerosMemorialStatueItem.Tooltip}"
+}
+
+GloomyStatueItem: {
+	DisplayName: 阴郁雕像
+	Tooltip: ""
+}
+
+BoxOfSpareLimbs: {
+	DisplayName: 备用肢体盒
+	Tooltip:
+		'''
+		受到攻击时会生成一个备用肢体为你而战
+		一条腿会跳向附近的敌人，一只手会抓住附近的敌人，然后没别的了
+		'''
+}
+
+ScrapPickup: {
+	// DisplayName: Scrap
+	/* Tooltip:
+		'''
+		Used by various wrenches on sentries
+		'Sharp! (ow)'
+		''' */
+}
+
+CopperSpanner: {
+	// DisplayName: Copper Spanner
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+TinSpanner: {
+	// DisplayName: Tin Spanner
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+MagnetiteWrench: {
+	// DisplayName: Magnetite Wrench
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+LargeWrench: {
+	// DisplayName: Comically Large Wrench
+	/* Tooltip:
+		'''
+		{$CommonTooltips.Wrench}
+		Charged strikes move sentries to the cursor position
+		''' */
+}
+
+Overloader: {
+	// DisplayName: Overloader
+	/* Tooltip:
+		'''
+		Allows scrap to be collected from enemies
+		Hitting sentries consumes all scrap to create an explosion
+		''' */
+}
+
+StoneGreatshield: {
+	// DisplayName: Stonemason Greatshield
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+SpikedScutumPurple: {
+	// DisplayName: Spiked Scutum
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+SpikedScutumRed: {
+	// DisplayName: "{$SpikedScutumPurple.DisplayName}"
+	// Tooltip: "{$SpikedScutumPurple.Tooltip}"
+}
+
+Firewall: {
+	// DisplayName: Firewall
+	/* Tooltip:
+		'''
+		Hold <left> to block incoming damage and breath fire
+		Gains increased damage with defense
+		''' */
+}
+
+KiteShield: {
+	// DisplayName: Kite Shield
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+RhosRydd: {
+	// DisplayName: Rhos Rydd
+	/* Tooltip:
+		'''
+		Hold <left> to block incoming damage and perform a short-ranged dash
+		Gains increased damage with defense
+		''' */
+}
+
+LushWoodTrellisItem: {
+	DisplayName: 葱郁木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+LushWoodTrellisTwoItem: {
+	// DisplayName: Crossed Lush Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisSpookyWoodVanillaItem: {
+	DisplayName: 阴森木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoSpookyWoodVanillaItem: {
+	DisplayName: 十字阴森木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+GnarledRod: {
+	DisplayName: 曲枝钓竿
+	Tooltip: "{$ItemTooltip.CratePotion}"
+}
+
+GoldJerboaItem: {
+	DisplayName: 金跳鼠
+	Tooltip: ""
+}
+
+SavannaPlanterBoxItem: {
+	DisplayName: 稀树平原种植盆
+	Tooltip: ""
+}
+
+TrellisAshwoodItem: {
+	DisplayName: 灰烬木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisDynastyWoodItem: {
+	DisplayName: 王朝木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoAshwoodItem: {
+	DisplayName: 十字灰烬木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoDynastyWoodItem: {
+	DisplayName: 十字王朝木藤架
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+Roromaraugi: {
+	// DisplayName: Roromaraugi
+	/* Tooltip:
+		'''
+		Hold <left> to parry incoming damage
+		Gains increased damage with defense
+		''' */
+}
+
+StaminaRing: {
+	// DisplayName: Ring of Stamina
+	/* Tooltip:
+		'''
+		Increases Greatshield guard by {0}
+		Increases Greatshield guard regeneration speed by {1}%
+		''' */
+}
+
+Vendetta: {
+	// DisplayName: Vendetta
+	/* Tooltip:
+		'''
+		Enemies that damage you are marked for a limited time
+		Marked enemies take {0}% more damage
+		''' */
+}
+
+Pepperbox: {
+	// DisplayName: Pepperbox
+	// Tooltip: ""
+}
+
+ShotgunAmmoType: {
+	// DisplayName: Shotgun Ammo Type
+	// Tooltip: ""
+}
+
+Shot: {
+	// DisplayName: Shot
+	// Tooltip: ""
+}
+
+ClockworkCane: {
+	// DisplayName: Clockwork Cane
+	/* Tooltip:
+		'''
+		Summons a spinning cog to dash at your enemies
+		Collects scrap from enemies while holding a wrench
+		''' */
+}
+
+ChokeTube: {
+	// DisplayName: Choke Tube
+	// Tooltip: Reduces the spread of shotgun weapons by 50%
+}
+
+LastWord: {
+	// DisplayName: Last Word
+	// Tooltip: The last bullet in your magazine deals 50% more damage
+}
+
+Buckshot: {
+	// DisplayName: Buckshot
+	// Tooltip: ""
+}
+
+SuperExtendoMags: {
+	// DisplayName: Super Extendo Mags
+	// Tooltip: ""
+}
+
+Lumberjack: {
+	// DisplayName: Lumberjack
+	// Tooltip: ""
+}
+
+Trickaxe: {
+	// DisplayName: Trickaxe
+	/* Tooltip:
+		'''
+		Mining tiles grants charges
+		<right> to fire an explosive charge
+		''' */
+}
+
+C4Item: {
+	// DisplayName: C4
+	// Tooltip: Destroys walls in a radius when interacted with
+}
+
+AvariceRing: {
+	// DisplayName: Ring of Avarice
+	/* Tooltip:
+		'''
+		{$ItemTooltip.GreedyRing}
+		{$Mods.SpiritReforged.Items.PearlString.Tooltip}
+		''' */
 }
 
 ScarabStaff: {

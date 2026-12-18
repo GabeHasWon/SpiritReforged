@@ -92,10 +92,13 @@ public class BlunderbussProj : ModProjectile
 		Volume = 0.25f,
 		Pitch = -0.5f
 	};
-	private static readonly Asset<Texture2D> FlashTexture = DrawHelpers.RequestLocal(typeof(Blunderbuss), "Blunderbuss_Flash", false);
+
+	private static readonly Asset<Texture2D> FlashTexture = Graphics.Tex("SpiritReforged/Content/Ocean/Items/Blunderbuss/Blunderbuss_Flash");
 
 	public override LocalizedText DisplayName => Language.GetText("Mods.SpiritReforged.Items.Blunderbuss.DisplayName");
 	public override string Texture => base.Texture.Replace("Proj", string.Empty);
+
+	public override void SetStaticDefaults() => HeldProjectileSet.HeldProjectile[Type] = true;
 
 	public override void SetDefaults()
     {

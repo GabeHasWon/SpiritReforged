@@ -5,6 +5,16 @@ CommonTooltips: {
 		Перед снятием из него необходимо достать все предметы
 		'''
 	Shimmerable: "{0} Можно трансмутировать в мерцании"
+	/* Wrench:
+		'''
+		Allows scrap to be collected from enemies
+		Hitting sentries grants temporary buffs at the cost of scrap
+		''' */
+	/* Greatshield:
+		'''
+		Hold <left> to block incoming damage
+		Gains increased damage with defense
+		''' */
 }
 
 Kelp: {
@@ -32,11 +42,11 @@ RawFish: {
 }
 
 SunkenTreasure: {
-	DisplayName: Затонувшее сокровище
+	DisplayName: Затонувшие сокровища
 	Tooltip:
 		'''
 		{$CommonItemTooltip.RightClickToOpen}
-		«Возможно, внутри всё ещё полно ценных сокровищ»
+		«Возможно, внутри всё ещё полно ценностей»
 		'''
 }
 
@@ -90,8 +100,8 @@ CascadeLeggings: {
 	Tooltip: Увеличивает скорость передвижения в воде на 15%
 }
 
-JellyfishStaff: {
-	DisplayName: Посох медузы
+JellyfishJamJar: {
+	DisplayName: Банка с медузным джемом
 	Tooltip: Призывает крошку-медузу сражаться за вас!
 }
 
@@ -134,13 +144,13 @@ SkullSentry: {
 }
 
 UrchinStaff: {
-	DisplayName: Метатель морских ежей
+	DisplayName: Ёжeметатель
 	Tooltip: ""
 }
 
 GarInAJar: {
 	Tooltip: ""
-	DisplayName: Панцирник в банке
+	DisplayName: Аквариум с панцирником
 }
 
 GarItem: {
@@ -163,7 +173,7 @@ Sushi: {
 	Tooltip:
 		'''
 		{$BuffDescription.WellFed}
-		Позволяют дышать под водой
+		Позволяет дышать под водой
 		«Холодные и свежие!»
 		'''
 }
@@ -173,7 +183,7 @@ Nigiri: {
 	Tooltip:
 		'''
 		{$BuffDescription.WellFed}
-		Позволяют свободно передвигаться в жидкостях
+		Позволяет свободно передвигаться в жидкостях
 		«Точное искусство»
 		'''
 }
@@ -203,7 +213,11 @@ CrystalFish: {
 
 RawMeat: {
 	DisplayName: Сырое мясо
-	Tooltip: «Оно съедобно... но не лучше ли сначала его приготовить?»
+	Tooltip:
+		'''
+		{$BuffDescription.WellFed}
+		«Оно съедобно... но не лучше ли сначала его приготовить?»
+		'''
 }
 
 CookedMeat: {
@@ -252,7 +266,7 @@ DiverLegs: {
 
 SailorCap: {
 	DisplayName: Бескозырка
-	Tooltip: «Отдать паруса!»
+	Tooltip: «Все на борт!»
 }
 
 StrippedBambooItem: {
@@ -301,17 +315,17 @@ JellyCandle: {
 
 SmallDriftwoodItem: {
 	DisplayName: Маленькая коряга
-	Tooltip: «Приятна для глаз»
+	Tooltip: «Выглядит эстетично»
 }
 
 MediumDriftwoodItem: {
 	DisplayName: Средняя коряга
-	Tooltip: «Приятна для глаз»
+	Tooltip: «Выглядит эстетично»
 }
 
 LargeDriftwoodItem: {
 	DisplayName: Большая коряга
-	Tooltip: «Приятна для глаз»
+	Tooltip: «Выглядит эстетично»
 }
 
 DriftwoodChestplate: {
@@ -360,7 +374,7 @@ DoubleJumpPotion: {
 }
 
 FlightPotion: {
-	DisplayName: Зелье парения
+	DisplayName: Зелье высокого полёта
 	Tooltip: Увеличивает время полёта на 25%
 }
 
@@ -463,7 +477,7 @@ PoolNoodle: {
 		'''
 		3 ед. урона от метки призывателя
 		{$CommonItemTooltip.Whips}
-		Атаки миньонов по отмеченным врага создают взрывы пузырей
+		Атаки миньонов по отмеченным врагам иногда будут создавать взрывы пузырей
 		'''
 }
 
@@ -532,7 +546,7 @@ CustardApple: {
 }
 
 BeachUmbrellaItem: {
-	DisplayName: Пляжный зонт
+	DisplayName: Пляжный зонтик
 	Tooltip: ""
 }
 
@@ -622,7 +636,7 @@ SafariVest: {
 
 SunStaff: {
 	DisplayName: Скипетр рассвета
-	Tooltip: Обрушивает солнечный свет перед вами
+	Tooltip: Обрушивает перед вами солнечный свет
 }
 
 SavannaMusicBoxItem: {
@@ -666,7 +680,7 @@ DrywoodClockItem: {
 }
 
 DrywoodDresserItem: {
-	DisplayName: Комод из из сухого дерева
+	DisplayName: Комод из сухого дерева
 	Tooltip: ""
 }
 
@@ -857,22 +871,22 @@ BotanistLegs: {
 
 BeachTowel: {
 	DisplayName: Пляжное полотенце
-	Tooltip: «Сохраняет вашу сухость, но не вздумайте прыгать с ним в воду!»
+	Tooltip: «Сохраняет вашу сухость, но только не вздумайте прыгать с ним в воду!»
 }
 
 BikiniBottom: {
-	DisplayName: Трусики
+	DisplayName: Трусики бикини
 	Tooltip: «Долой броню, свободу трусикам!»
 }
 
 BikiniTop: {
-	DisplayName: Бюстгальтер
-	Tooltip: «Вопреки ожиданиям, он действительно не предоставляет никакой защиты»
+	DisplayName: Бюстгальтер бикини
+	Tooltip: «Вопреки ожиданиям, он действительно не даёт никакой защиты»
 }
 
 SwimmingTrunks: {
 	DisplayName: Плавки
-	Tooltip: «Хотя они особо не защищают, они, определённо, выглядят стильно»
+	Tooltip: «Хоть они особо не защищают, выглядят они, безусловно, очень стильно»
 }
 
 TintedGlasses: {
@@ -884,7 +898,7 @@ WheatgrassSeedPouch: {
 	DisplayName: Мешочек с семенами пырея
 	Tooltip:
 		'''
-		На земле, на которой будет рассыпаны семена, моментально вырастет пырей
+		Рассыпает семена, из которых моментально вырастает пырей
 		«Пересыпаются и шуршат в руках»
 		'''
 }
@@ -894,7 +908,7 @@ RoyalKhopesh: {
 	Tooltip:
 		'''
 		Нажмите ПКМ, чтобы метнуть хопеш
-		Повторно нажмите ПКМ, чтобы притянуть к себе поражённого врага и усилить следующую атаку
+		Нажмите ЛКМ или ПКМ после броска, чтобы притянуть к себе поражённого врага и усилить следующую атаку
 		'''
 }
 
@@ -938,7 +952,7 @@ SavannaCrateHardmode: {
 }
 
 SavannaCrate: {
-	DisplayName: Ящик саванны
+	DisplayName: Степной ящик
 	Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
 }
 
@@ -971,12 +985,12 @@ DrywoodWallItem: {
 }
 
 ZiplineGun: {
-	DisplayName: Рельсострел
+	DisplayName: Тросомёт
 	Tooltip:
 		'''
-		Создаёт рельсы, по которым могут перемещаться игроки
-		Рельсы можно полностью убрать, нажав ПКМ
-		Нажмите ЛКМ по одному концу рельс, чтобы убрать только его
+		Создаёт трос, по которому могут перемещаться игроки
+		Тросы можно полностью убрать, нажав ПКМ
+		Нажмите ЛКМ по одному концу троса, чтобы убрать только его
 		'''
 	AssistantOn: Нажмите ПКМ, чтобы включить предпросмотр
 	AssistantOff: Нажмите ПКМ, чтобы отключить предпросмотр
@@ -996,7 +1010,7 @@ RogueCrest: {
 	Tooltip:
 		'''
 		Призывает ржавый меч, не занимающий слоты миньонов, сражаться за вас
-		Меч может наложить дебафф «{$Buffs.OpenWounds.DisplayName}» на поражённых врагов
+		Меч может наложить на врага дебафф «{$Buffs.OpenWounds.DisplayName}»
 		Атаки по врагам с этим дебаффом оружием ближнего боя вызывают у них кровотечение
 		'''
 }
@@ -1005,7 +1019,7 @@ GildedScarab: {
 	DisplayName: Позолоченный скарабей
 	Tooltip:
 		'''
-		Увеличивает защиту после получения урона
+		Ненадолго увеличивает защиту после получения урона
 		Чем больше урона было получено, тем выше будет бонус к защите
 		'''
 }
@@ -1021,7 +1035,7 @@ Blunderbuss: {
 }
 
 SafekeeperRing: {
-	DisplayName: Кольцо хранителя
+	DisplayName: Кольцо-оберег
 	Tooltip:
 		'''
 		Немного увеличивает урон по нежити
@@ -1032,17 +1046,17 @@ SafekeeperRing: {
 PeevedTumblerBannerItem.DisplayName: Знамя раздражённого перекати-поля
 
 LeatherHood: {
-	DisplayName: Капюшон застрельщика
+	DisplayName: Капюшон меткого стрелка
 	Tooltip: Увеличивает шанс критического удара на 5%
 }
 
 LeatherLegs: {
-	DisplayName: Ботинки застрельщика
+	DisplayName: Ботинки меткого стрелка
 	Tooltip: ""
 }
 
 LeatherPlate: {
-	DisplayName: Нагрудник застрельщика
+	DisplayName: Куртка меткого стрелка
 	Tooltip: ""
 }
 
@@ -1050,9 +1064,9 @@ ExplorerTreadsItem: {
 	DisplayName: Ботинки исследователя
 	Tooltip:
 		'''
-		Даёт 50% шанс уклониться от урона ловушки
-		Получение урона от ловушки даёт короткий бафф, увеличивающий скорость передвижения
-		«С такими ботинками даже исследование храмов превращаются в обычную прогулку»
+		Даёт 50% шанс избежать урона от ловушки
+		Получение урона от ловушки даёт короткий бафф, увеличивающий мобильность
+		«С такими ботинками даже исследование храмов превращается в обычную прогулку»
 		'''
 }
 
@@ -1060,7 +1074,7 @@ LeatherCloakItem: {
 	DisplayName: Кожаный плащ
 	Tooltip:
 		'''
-		Даёт невосприимчивость к дебаффу «{$BuffName.WindPushed}» во время песчаных бурь 
+		Даёт невосприимчивость к дебаффу «{$BuffName.WindPushed}» во время песчаных бурь
 		Увеличивает скорость передвижения на 5% и ускорение на 15%
 		'''
 }
@@ -1095,11 +1109,11 @@ DriftwoodFenceItem: {
 }
 
 ArcaneNecklaceGold: {
-	DisplayName: Арканное ожерелье
+	DisplayName: Мистическое ожерелье
 	Tooltip:
 		'''
 		Увеличивает максимальный запас маны на 20 ед.
-		С поражённых врагов могут выпасть звёзды маны
+		С поражённых врагов иногда будут выпадать звёзды маны
 		'''
 }
 
@@ -1154,7 +1168,7 @@ PinCuriosity: {
 }
 
 PinSky: {
-	DisplayName: Небесная булавка
+	DisplayName: Булавка небес
 	Tooltip: ""
 }
 
@@ -1272,7 +1286,7 @@ NightSky: {
 }
 
 Pearlberry: {
-	DisplayName: Жемчужика
+	DisplayName: Жемчужника
 	Tooltip:
 		'''
 		{$BuffDescription.WellFed}
@@ -1292,7 +1306,7 @@ DriftwoodHammer: {
 }
 
 RemedyPotion: {
-	DisplayName: Иммунное зелье
+	DisplayName: Зелье иммунитета
 	Tooltip:
 		'''
 		Даёт невосприимчивость к следующим дебаффам:
@@ -1313,7 +1327,7 @@ OceanDepthsBoxItem: {
 }
 
 OstrichPants: {
-	DisplayName: Страусиные штаны
+	DisplayName: Штаны в форме страуса
 	Tooltip: «Словно живые!»
 }
 
@@ -1348,7 +1362,7 @@ WayfarerHead: {
 }
 
 WayfarerBody: {
-	DisplayName: Рубашка странника
+	DisplayName: Рюкзак странника
 	Tooltip: Увеличивает скорость передвижения на 5%
 }
 
@@ -1359,14 +1373,14 @@ WayfarerLegs: {
 
 AncientKoiTotem: {
 	DisplayName: Древний тотем кои
-	Tooltip: "{$Mods.SpiritReforged.Items.KoiTotem.Tooltip}"
+	Tooltip: "{$Items.KoiTotem.Tooltip}"
 }
 
 BoomShroom: {
-	DisplayName: Взрывогриб
+	DisplayName: Взрывной гриб
 	Tooltip:
 		'''
-		Вся метательная взрывчатка увеличивается в размере... и мощности
+		Вся метательная взрывчатка значительно увеличивается в размере... и мощности
 		Увеличивает задержку между бросками
 		'''
 }
@@ -1378,7 +1392,7 @@ ClayBomb: {
 
 ClayBombSticky: {
 	DisplayName: Липкая глиняная бомба
-	Tooltip: "{$Mods.SpiritReforged.Items.ClayBomb.Tooltip}"
+	Tooltip: "{$Items.ClayBomb.Tooltip}"
 }
 
 SandBomb: {
@@ -1388,17 +1402,17 @@ SandBomb: {
 
 SandBombSticky: {
 	DisplayName: Липкая песчаная бомба
-	Tooltip: "{$Mods.SpiritReforged.Items.SandBomb.Tooltip}"
+	Tooltip: "{$Items.SandBomb.Tooltip}"
 }
 
 CoarseBomb: {
-	DisplayName: Грубая земляная бомба
+	DisplayName: Бомба грубой земли
 	Tooltip: Вызывает небольшой взрыв, разбрасывающий грубую землю
 }
 
 CoarseBombSticky: {
-	DisplayName: Липкая грубая земляная бомба
-	Tooltip: "{$Mods.SpiritReforged.Items.CoarseBomb.Tooltip}"
+	DisplayName: Липкая бомба грубой земли
+	Tooltip: "{$Items.CoarseBomb.Tooltip}"
 }
 
 MudBomb: {
@@ -1408,7 +1422,7 @@ MudBomb: {
 
 MudBombSticky: {
 	DisplayName: Липкая грязевая бомба
-	Tooltip: "{$Mods.SpiritReforged.Items.MudBomb.Tooltip}"
+	Tooltip: "{$Items.MudBomb.Tooltip}"
 }
 
 HideTunic: {
@@ -1421,7 +1435,7 @@ PotteryWheelItem: {
 	Tooltip:
 		'''
 		Используется для создания декоративных горшков
-		Нажмите ПКМ по установленному кругу, чтобы просмотреть доступные рецепты
+		Нажмите ПКМ по размещённому кругу, чтобы просмотреть доступные рецепты
 		'''
 }
 
@@ -1611,7 +1625,7 @@ OganessonMossBrickWallItem: {
 }
 
 ScryingPotItem: {
-	DisplayName: Гадальный горшок
+	DisplayName: Горшок предвидения
 	Tooltip: ""
 }
 
@@ -1649,38 +1663,38 @@ WheezerStatueItem: {
 }
 
 FlaskArgon: {
-	DisplayName: Флакон с аргоновым мхом
+	DisplayName: Колба с аргоновым мхом
 	Tooltip: Распространяет светящийся мох при столкновении
 }
 
 FlaskHelium: {
-	DisplayName: Флакон с гелиевым мхом
-	Tooltip: "{$Mods.SpiritReforged.Items.FlaskArgon.Tooltip}"
+	DisplayName: Колба с гелиевым мхом
+	Tooltip: "{$Items.FlaskArgon.Tooltip}"
 }
 
 FlaskKrypton: {
-	DisplayName: Флакон с криптоновым мхом
-	Tooltip: "{$Mods.SpiritReforged.Items.FlaskArgon.Tooltip}"
+	DisplayName: Колба с криптоновым мхом
+	Tooltip: "{$Items.FlaskArgon.Tooltip}"
 }
 
 FlaskNeon: {
-	DisplayName: Флакон с неоновым мхом
-	Tooltip: "{$Mods.SpiritReforged.Items.FlaskArgon.Tooltip}"
+	DisplayName: Колба с неоновым мхом
+	Tooltip: "{$Items.FlaskArgon.Tooltip}"
 }
 
 FlaskOganesson: {
-	DisplayName: Флакон с оганесоновым мхом
-	Tooltip: "{$Mods.SpiritReforged.Items.FlaskArgon.Tooltip}"
+	DisplayName: Колба с оганесоновым мхом
+	Tooltip: "{$Items.FlaskArgon.Tooltip}"
 }
 
 FlaskRadon: {
-	DisplayName: Флакон с радоновым мхом
-	Tooltip: "{$Mods.SpiritReforged.Items.FlaskArgon.Tooltip}"
+	DisplayName: Колба с радоновым мхом
+	Tooltip: "{$Items.FlaskArgon.Tooltip}"
 }
 
 FlaskXenon: {
-	DisplayName: Флакон с ксеноновым мхом
-	Tooltip: "{$Mods.SpiritReforged.Items.FlaskArgon.Tooltip}"
+	DisplayName: Колба с ксеноновым мхом
+	Tooltip: "{$Items.FlaskArgon.Tooltip}"
 }
 
 BiomePotsGraniteItem: {
@@ -1752,12 +1766,12 @@ BassSlapper: {
 
 Shockhammer: {
 	DisplayName: Ударный молот
-	Tooltip: При полном заряде выпускает ударную волну, протягивающуюся по земле
+	Tooltip: Полностью заряженные удары создают ударную волну, протягивающуюся по земле
 }
 
 Bowlder: {
 	DisplayName: Глыба
-	Tooltip: При полном заряде запускают смертоносную катящуюся глыбу
+	Tooltip: Полностью заряженные удары запускают смертоносную катящуюся глыбу
 }
 
 BoStaff: {
@@ -1785,22 +1799,22 @@ ZenithPotsItem: {
 }
 
 ZenithPotsPaleItem: {
-	DisplayName: "{$Mods.SpiritReforged.Items.ZenithPotsItem.DisplayName}"
+	DisplayName: "{$Items.ZenithPotsItem.DisplayName}"
 	Tooltip: ""
 }
 
 OtherworldSavannaMusicBoxItem: {
-	DisplayName: Иноминая музыкальная шкатулка (Дневная саванна)
+	DisplayName: Иномирная музыкальная шкатулка (Саванна)
 	Tooltip: ""
 }
 
 OtherworldSavannaNightMusicBoxItem: {
-	DisplayName: Иноминая музыкальная шкатулка (Ночная саванна)
+	DisplayName: Иномирная музыкальная шкатулка (Ночная саванна)
 	Tooltip: ""
 }
 
 SavannaSandstormOtherworldMusicBoxItem: {
-	DisplayName: Иноминая музыкальная шкатулка (Пыльная буря)
+	DisplayName: Иномирная музыкальная шкатулка (Пыльная буря)
 	Tooltip: ""
 }
 
@@ -1810,32 +1824,32 @@ SavannaTorchItem: {
 }
 
 FlaskBlue: {
-	DisplayName: Флакон с синим мхом
+	DisplayName: Колба с синим мхом
 	Tooltip: Распространяет мох при столкновении
 }
 
 FlaskBrown: {
-	DisplayName: Флакон с коричневым мхом
+	DisplayName: Колба с коричневым мхом
 	Tooltip: "{$Items.FlaskBlue.Tooltip}"
 }
 
 FlaskGreen: {
-	DisplayName: Флакон с зелёным мхом
+	DisplayName: Колба с зелёным мхом
 	Tooltip: "{$Items.FlaskBlue.Tooltip}"
 }
 
 FlaskLava: {
-	DisplayName: Флакон с лавовым мхом
+	DisplayName: Колба с лавовым мхом
 	Tooltip: "{$Items.FlaskBlue.Tooltip}"
 }
 
 FlaskPurple: {
-	DisplayName: Флакон с пурпурным мхом
+	DisplayName: Колба с пурпурным мхом
 	Tooltip: "{$Items.FlaskBlue.Tooltip}"
 }
 
 FlaskRed: {
-	DisplayName: Флакон с красным мхом
+	DisplayName: Колба с красным мхом
 	Tooltip: "{$Items.FlaskBlue.Tooltip}"
 }
 
@@ -1845,7 +1859,7 @@ TitleMusicBoxItem: {
 }
 
 Drypowder: {
-	DisplayName: Сухой порошок
+	DisplayName: Осушающий порошок
 	Tooltip: Распространяет саванну
 }
 
@@ -1917,8 +1931,8 @@ JinxBow: {
 	DisplayName: Лук сглаза
 	Tooltip:
 		'''
-		Стреляет по врагам стрелами, не расходующими боеприпасы и имеющие шанс наложить метку сглаза
-		Атаки по отмеченным врагам стрелковым оружием выпустят из лука мощную магическую стрелу
+		Стреляет по врагам стрелами из вашего инвентаря и иногда накладывает на них метку
+		При попадании стрелковым оружием по отмеченному врагу, лук выпустит мощную магическую стрелу
 		'''
 }
 
@@ -1937,13 +1951,13 @@ VexpowderBlue: {
 	Tooltip:
 		'''
 		{$Items.Flarepowder.Tooltip}
-		Накладывает дебафф «{$BuffName.Confused}» на поражённых врагов
+		Накладывает на врагов дебафф «{$BuffName.Confused}»
 		'''
 }
 
 VexpowderRed: {
-	DisplayName: "{$Mods.SpiritReforged.Items.VexpowderBlue.DisplayName}"
-	Tooltip: "{$Mods.SpiritReforged.Items.VexpowderBlue.Tooltip}"
+	DisplayName: "{$Items.VexpowderBlue.DisplayName}"
+	Tooltip: "{$Items.VexpowderBlue.Tooltip}"
 }
 
 BreakawayChair: {
@@ -1952,17 +1966,17 @@ BreakawayChair: {
 }
 
 AncientMarksmanHood: {
-	DisplayName: Древний капюшон застрельщика
+	DisplayName: Древний капюшон меткого стрелка
 	Tooltip: "{$Items.LeatherHood.Tooltip}"
 }
 
 AncientMarksmanLegs: {
-	DisplayName: Древние ботинки застрельщика
+	DisplayName: Древние ботинки меткого стрелка
 	Tooltip: ""
 }
 
 AncientMarksmanPlate: {
-	DisplayName: Древний нагрудник застрельщика
+	DisplayName: Древняя куртка меткого стрелка
 	Tooltip: ""
 }
 
@@ -1971,7 +1985,7 @@ RollingPotsItem: {
 	Tooltip: ""
 }
 
-MossSlimeBannerItem.DisplayName: Знамя мшистого слизня
+MossSlimeBannerItem.DisplayName: Знамя слизня со мхом
 
 InvisibleLure: {
 	DisplayName: Невидимая приманка
@@ -2056,7 +2070,7 @@ HardlightVisor: {
 	DisplayName: Твёрдосветовой визор
 	Tooltip: ""
 	AltDisplayName: Твердосветовой визор
-	AltTooltip: «Не путать с твёрдосветовой визором»
+	AltTooltip: «Не путать с твёрдосветовым визором»
 }
 
 PolishedAmberItem: {
@@ -2087,7 +2101,7 @@ RedSandstoneBrickCrackedItem: {
 WalkieTalkie: {
 	DisplayName: Рация
 	Tooltip: Позволяет поговорить с рыбаком где угодно
-	Disabled: Но на другом конце никого нет...
+	Disabled: На другом конце никого нет...
 }
 
 ScryingLens: {
@@ -2134,7 +2148,7 @@ CeremonialDagger: {
 	DisplayName: Церемониальный нож
 	Tooltip:
 		'''
-		Может наносить урон городским НИПам
+		Можно использовать для приношения городских НИПов в жертву
 		Атака ПКМ всегда наносит критические удары, но только по врагам с кровотечением
 		'''
 }
@@ -2307,12 +2321,12 @@ RuinedSandstonePillarItem: {
 
 GlidingItem: {
 	DisplayName: Картина «Планирование»
-	Tooltip: «Тикс Э. Лун»
+	Tooltip: «Тикс А. Лун»
 }
 
 ViciousFlamingoItem: {
 	DisplayName: Картина «Свирепый фламинго»
-	Tooltip: «Тикс Э. Лун»
+	Tooltip: «Тикс А. Лун»
 }
 
 SaltWallItem: {
@@ -2457,67 +2471,67 @@ TrellisItem: {
 
 TrellisBorealItem: {
 	DisplayName: Трельяж из северного дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisEbonwoodItem: {
 	DisplayName: Трельяж из эбонитового дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisMahoganyItem: {
 	DisplayName: Трельяж из красного дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisPalmItem: {
 	DisplayName: Трельяж из пальмового дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisPearlwoodItem: {
 	DisplayName: Трельяж из жемчужного дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisShadewoodItem: {
 	DisplayName: Трельяж из мрачного дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisTwoItem: {
 	DisplayName: Квадратный трельяж
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisTwoBorealItem: {
 	DisplayName: Квадратный трельяж из северного дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisTwoEbonwoodItem: {
 	DisplayName: Квадратный трельяж из эбонитового дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisTwoMahoganyItem: {
 	DisplayName: Квадратный трельяж из красного дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisTwoPalmItem: {
 	DisplayName: Квадратный трельяж из пальмового дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisTwoPearlwoodItem: {
 	DisplayName: Квадратный трельяж из жемчужного дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisTwoShadewoodItem: {
 	DisplayName: Квадратный трельяж из мрачного дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 ChainLoopItem: {
@@ -2527,7 +2541,7 @@ ChainLoopItem: {
 
 GoldChainLoopItem: {
 	DisplayName: Подвесная золотая цепь
-	Tooltip: "{$Mods.SpiritReforged.Items.ChainLoopItem.Tooltip}"
+	Tooltip: "{$Items.ChainLoopItem.Tooltip}"
 }
 
 SaltPlatformItem: {
@@ -2541,12 +2555,12 @@ MahakalaMaskBlue: {
 }
 
 MahakalaMaskRed: {
-	DisplayName: "{$Mods.SpiritReforged.Items.MahakalaMaskBlue.DisplayName}"
-	Tooltip: "{$Mods.SpiritReforged.Items.MahakalaMaskBlue.Tooltip}"
+	DisplayName: "{$Items.MahakalaMaskBlue.DisplayName}"
+	Tooltip: "{$Items.MahakalaMaskBlue.Tooltip}"
 }
 
 RedSandstoneSlabItem: {
-	DisplayName: Красная песчаниковая плитка
+	DisplayName: Красная песчаниковая плита
 	Tooltip: ""
 }
 
@@ -2556,7 +2570,7 @@ CenserItem: {
 }
 
 CarvedLapisWallItem: {
-	DisplayName: Стена из резного лазурита
+	DisplayName: Резная лазуритовая стена
 	Tooltip: ""
 }
 
@@ -2572,26 +2586,26 @@ LapisPotsItem: {
 
 TrellisDrywoodItem: {
 	DisplayName: Трельяж из сухого дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 TrellisTwoDrywoodItem: {
 	DisplayName: Квадратный трельяж из сухого дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
 }
 
 BronzeGrateItem: {
-	DisplayName: Стена из бронзовой решётки
+	DisplayName: Бронзовая решётчатая стена
 	Tooltip: ""
 }
 
 BronzePlatingItem: {
-	DisplayName: Бронзовое покрытие
+	DisplayName: Бронзовая обшивка
 	Tooltip: ""
 }
 
 BronzePlatingWallItem: {
-	DisplayName: Стена с бронзовым покрытием
+	DisplayName: Стена с бронзовой обшивкой
 	Tooltip: ""
 }
 
@@ -2607,12 +2621,12 @@ ZigguratTorchItem: {
 
 SwordStandMahoganyItem: {
 	DisplayName: Подставка для меча из красного дерева
-	Tooltip: "{$Mods.SpiritReforged.Items.SwordStandItem.Tooltip}"
+	Tooltip: "{$Items.SwordStandItem.Tooltip}"
 }
 
 SwordStandSandstoneItem: {
 	DisplayName: Песчаниковая подставка для меча
-	Tooltip: "{$Mods.SpiritReforged.Items.SwordStandItem.Tooltip}"
+	Tooltip: "{$Items.SwordStandItem.Tooltip}"
 }
 
 RedSandstoneBrickForegroundWallItem: {
@@ -2700,7 +2714,7 @@ ZigguratMusicBoxItem: {
 }
 
 PinSaltFlat: {
-	DisplayName: Солончаковая булавка
+	DisplayName: Булавка солончаковых равнин
 	Tooltip: ""
 }
 
@@ -2730,7 +2744,7 @@ ScarabAltarItem: {
 }
 
 RedSandstoneBrickCrackedWallItem: {
-	DisplayName: Стена из потрескавшегося красного песчаникового кирпича
+	DisplayName: Потрескавшаяся стена из красного песчаникового кирпича
 	Tooltip: ""
 }
 
@@ -2750,12 +2764,12 @@ SaltPanelWallItem: {
 }
 
 SaltPlateWallItem: {
-	DisplayName: Стена из соляной плитки
+	DisplayName: Стена из соляной плиты
 	Tooltip: ""
 }
 
 SaltFireplaceItem: {
-	DisplayName: Солончаковый камин
+	DisplayName: Соляной камин
 	Tooltip: ""
 }
 
@@ -2770,7 +2784,7 @@ SaltPanelItem: {
 }
 
 SaltPlateItem: {
-	DisplayName: Соляная плитка
+	DisplayName: Соляная плита
 	Tooltip: ""
 }
 
@@ -2821,12 +2835,12 @@ SaltCampfireItem: {
 }
 
 SaltFountainItem: {
-	DisplayName: Фонтан солончаковой воды
+	DisplayName: Фонтан воды солончаковых равнин
 	Tooltip: ""
 }
 
 SaltskipperQuestFish: {
-	Description: Солончаковые равнины выглядят безумно! Почти невозможно отличить где заканчивается соль и начинается вода. Когда я наконец закинул крючок в воду, рядом со мной из воды выскочила какая-то противная рыба, которая начала дышать НА СУШЕ! Она будет отличным домашним питомцем, так что поймай её для меня!
+	Description: Солончаковые равнины выглядят безумно! Почти невозможно отличить, где заканчивается соль и начинается вода. Когда я наконец закинул крючок в воду, рядом со мной из воды выскочила какая-то противная рыба, которая начала дышать НА СУШЕ! Она будет отличным домашним питомцем, так что поймай её для меня!
 	CatchLocation: Солончаковые равнины
 	DisplayName: Солоноводный прыгун
 	Tooltip: «Водится в солончаковых равнинах»
@@ -2851,8 +2865,8 @@ GooBlockItem: {
 }
 
 WindshearScepter: {
-	DisplayName: Скипетр ветрового сдвига
-	Tooltip: Выпускает пронзающий ветряной шквал
+	DisplayName: Скипетр порыва ветра
+	Tooltip: Выпускает пронзающий ветровой шквал
 }
 
 SaltTallGateItem: {
@@ -2862,12 +2876,12 @@ SaltTallGateItem: {
 
 EnlilStatueItem: {
 	DisplayName: Статуя Энлиля
-	Tooltip: Увеличивает вертикальную подвижность, если размещена поблизости
+	Tooltip: Увеличивает вертикальную мобильность, если размещена поблизости
 }
 
 SerratedClaws: {
-	DisplayName: Зазубренные клешни
-	Tooltip: ""
+	DisplayName: Зазубренные когти
+	Tooltip: "{$ItemTooltip.TungstenPickaxe}"
 }
 
 FlagRingItem: {
@@ -2876,7 +2890,7 @@ FlagRingItem: {
 }
 
 CobbledBrickWallItem: {
-	DisplayName: Стена из мощённого кирпича
+	DisplayName: Мощёная кирпичная стена
 	Tooltip: ""
 }
 
@@ -2926,7 +2940,7 @@ BedouinCowl: {
 }
 
 BedouinLeggings: {
-	DisplayName: Бедуинские поножи
+	DisplayName: Бедуинские штаны
 	Tooltip: Увеличивает скорость передвижения на 10%
 }
 
@@ -2961,7 +2975,7 @@ CarrotCake: {
 }
 
 AvianRitualMask: {
-	DisplayName: Ритуальная маска птаха
+	DisplayName: Ритуальная маска птицы
 	Tooltip: ""
 }
 
@@ -2971,7 +2985,7 @@ BullRitualMask: {
 }
 
 AdornedBow: {
-	DisplayName: Злачёный большой лук
+	DisplayName: Позолоченный большой лук
 	Tooltip:
 		'''
 		Зарядите, чтобы совершить усиленный выстрел
@@ -3029,7 +3043,7 @@ LocustCrook: {
 	Tooltip:
 		'''
 		Призывает стража
-		Забрасывает посох, привлекающий саранчу, которая заражающую врагов
+		Забрасывает посох, привлекающий саранчу, которая заражает врагов
 		'''
 }
 
@@ -3048,15 +3062,15 @@ ScarabLightPetItem: {
 }
 
 BeetleLicense: {
-	DisplayName: Жучий паспорт
+	DisplayName: Лицензия на жука
 	Tooltip:
 		'''
 		Используйте, чтобы заселить в городе жука
 		Жук уже есть?
-		Используйте дополнительные паспорта для запуска программы по обмену питомцами!
+		Используйте дополнительные лицензии для запуска программы по обмену питомцами!
 		Найдите своего идеального жука!
 		'''
-	LicenseUse: Паспорт телепортируется в жучью службу доставки...
+	LicenseUse: Лицензия телепортируется в жучью службу доставки...
 }
 
 GooeyHiveItem: {
@@ -3115,22 +3129,22 @@ DrywoodCrossGraveMarkerItem: {
 }
 
 ModernObeliskItem: {
-	DisplayName: Современный обелиск
+	DisplayName: Модерновый обелиск
 	Tooltip: ""
 }
 
 ModernTombscreenItem: {
-	DisplayName: Современный надгробный экран
+	DisplayName: Модерновый надгробный экран
 	Tooltip: ""
 }
 
 ModernGravestoneItem: {
-	DisplayName: Современная могильная плита
+	DisplayName: Модерновая могильная плита
 	Tooltip: ""
 }
 
 ModernHeadstoneItem: {
-	DisplayName: Современное надгробие
+	DisplayName: Модерновое надгробие
 	Tooltip: ""
 }
 
@@ -3152,6 +3166,918 @@ SaltGravestoneItem: {
 SaltGraveMarkerItem: {
 	DisplayName: Соляная могильная табличка
 	Tooltip: ""
+}
+
+NotSunItemIcon: {
+	DisplayName: Not Sun Item Icon
+	Tooltip: ""
+}
+
+ChromaticWax: {
+	DisplayName: Хроматический воск
+	Tooltip: Можно обменять на магические глифы
+	Gain: Выбранный предмет получит эффект [c/{0}:«{1}»]:
+	Target: Можно применить только к оружию
+	RightClick: Нажмите ПКМ по оружию, держа этот глиф, чтобы наложить на него зачарование
+	# {0} - glyph prefix, {1} - item name
+	GlyphPrefixing: "{0} {1}"
+}
+
+BlazeGlyph: {
+	DisplayName: Глиф пламени
+	Tooltip:
+		'''
+		Нанесение урона врагам поджигает вас
+		Урон и шанс критического удара увеличиваются в зависимости от потерянного здоровья,
+		вплоть до 40% и 20% соответственно
+		'''
+	Effect: Пылающий
+	Death: Игрока {0} поглотила ярость...
+
+	# Russian-only localization - feel free to leave unset. If your language needs gendering support, let the team know.
+	# The Effect key above is the masculine/default form
+	Gendered: {
+		Fem: Пылающая
+		Neutral: Пылающее
+		Plural: Пылающие
+	}
+}
+
+RadiantGlyph: {
+	DisplayName: Глиф сияния
+	Tooltip:
+		'''
+		Пока вы не наносите урон, накапливается сияющая энергия
+		Накопив энергию, вы получите бафф, усиливающий следующую атаку
+		'''
+	Effect: Сияющий
+
+	Gendered: {
+		Fem: Сияющая
+		Neutral: Сияющее
+		Plural: Сияющие
+	}
+}
+
+StormGlyph: {
+	DisplayName: Глиф шторма
+	Tooltip:
+		'''
+		Можно применить только к оружию, выпускающему снаряды
+		Скорость снарядов увеличена
+		Снаряды будут периодически создавать сильный порыв ветра
+		'''
+	Effect: Взмывающий
+
+	Gendered: {
+		Fem: Взмывающая
+		Neutral: Взмывающее
+		Plural: Взмывающие
+	}
+}
+
+MoonlightGlyph: {
+	DisplayName: Глиф полуночи
+	Tooltip:
+		'''
+		20% урона оружия конвертировано в магический урон
+		Урон увеличивается по мере снижения запаса маны
+		Атаки по врагам восстанавливают ману
+		'''
+	Effect: Сверкающий
+
+	Gendered: {
+		Fem: Сверкающая
+		Neutral: Сверкающее
+		Plural: Сверкающие
+	}
+}
+
+RotGlyph: {
+	DisplayName: Глиф гниения
+	Tooltip:
+		'''
+		Атаки накладывают на врагов заразную скверну
+		Заражённые враги могут передать скверну как другим врагам, так и вам
+		'''
+	Effect: Скверный
+
+	Gendered: {
+		Fem: Скверная
+		Neutral: Скверное
+		Plural: Скверные
+	}
+}
+
+ShockGlyph: {
+	DisplayName: Глиф электрошока
+	Tooltip: Критические удары наносят на 10% больше урона и поражают электричеством ближайших врагов
+	Effect: Электрошоковый
+
+	Gendered: {
+		Fem: Электрошоковая
+		Neutral: Электрошоковое
+		Plural: Электрошоковые
+	}
+}
+
+BeeGlyph: {
+	DisplayName: Глиф пчелы
+	Tooltip:
+		'''
+		20% урона оружия конвертировано в урон призывателя
+		{$CommonItemTooltip.Whips}
+		Атаки миньонов по отмеченным врагам призывают атакующих пчёл
+		'''
+	Effect: Жужжащий
+
+	Gendered: {
+		Fem: Жужжащая
+		Neutral: Жужжащее
+		Plural: Жужжащие
+	}
+}
+
+SanguineGlyph: {
+	DisplayName: Глиф крови
+	Tooltip:
+		'''
+		-20% к наносимому урону
+		Атаки по врагам высасывают их здоровье, причём тем больше, чем ниже ваше текущее здоровье
+		Высасывание здоровья даёт суммирующийся бафф, увеличивающий урон
+		'''
+	Effect: Высасывающий
+
+	Gendered: {
+		Fem: Высасывающая
+		Neutral: Высасывающее
+		Plural: Высасывающие
+	}
+}
+
+PrefixVoucher: {
+	DisplayName: Ваучер префикса «{0}»
+	Tooltip:
+		'''
+		{0}
+		Выбранный предмет получит эффект [c/{0}:«{1}»]:
+		'''
+	AccessoryTooltip: Нажмите ПКМ по аксессуару, держа этот ваучер, чтобы наложить на него префикс
+	WeaponTooltip: Нажмите ПКМ по оружию, держа этот ваучер, чтобы наложить на него префикс
+}
+
+EnchantedStamp: {
+	DisplayName: Зачарованный штамп
+	Tooltip:
+		'''
+		Разблокирует переключатель слева от инвентаря
+		Когда он включён, созданное, найденное или перекованное оружие иногда будет получать эффект случайного глифа
+		'''
+	Active: Зачарования: ВКЛ
+	Inactive: Зачарования: ВЫКЛ
+}
+
+CelestialStamp: {
+	DisplayName: Неземной штамп
+	Tooltip:
+		'''
+		{$Items.EnchantedStamp.Tooltip}
+		Оружие также сможет иметь одновременно и префикс, и эффект глифа
+		'''
+}
+
+RageGlyph: {
+	DisplayName: Глиф ярости
+	Tooltip:
+		'''
+		Лишний урон, нанесённый при добивающей атаке,
+		а также полученный вами урон накапливаются и наносятся при следующей атаке
+		'''
+	Effect: Мстительный
+
+	Gendered: {
+		Fem: Мстительная
+		Neutral: Мстительное
+		Plural: Мстительные
+	}
+}
+
+CharmcasterHat: {
+	DisplayName: Шляпа колдуна
+	Tooltip: ""
+}
+
+CharmcasterLeggings: {
+	DisplayName: Штаны колдуна
+	Tooltip: ""
+}
+
+CharmcasterRobe: {
+	DisplayName: Мантия колдуна
+	Tooltip: ""
+}
+
+VoidGlyph: {
+	DisplayName: Глиф пустоты
+	Tooltip:
+		'''
+		Атаки накладывают суммирующийся эффект пустотного коллапса
+		Достаточное количество стаков пустотного коллапса создаст сингулярность, наносящую урон врагам и снижающую их защиту
+		'''
+	Effect: Пустотный
+
+	Gendered: {
+		Fem: Пустотная
+		Neutral: Пустотное
+		Plural: Пустотные
+	}
+}
+
+GlitterPurse: {
+	DisplayName: Блестящая сумочка
+	Tooltip: Навсегда увеличивает вместимость рюкзаков
+	StatusText: Размер ваших рюкзаков увеличился!
+}
+
+MariglowSeedPouch: {
+	DisplayName: Мешочек с семенами бархатца
+	Tooltip: На песке, на котором будут рассыпаны семена, моментально вырастут бархатцы
+}
+
+DisplayCaseItem: {
+	DisplayName: Витрина
+	Tooltip: Нажмите ПКМ, чтобы положить аксессуар
+}
+
+SkyPylonItem: {
+	DisplayName: Пилон небес
+	Tooltip: "{$CommonItemTooltip.TeleportationPylon}"
+}
+
+CandlewickItem: {
+	DisplayName: Фитиль
+	Tooltip: По нему можно взбираться
+}
+
+WaxBlockItem: {
+	DisplayName: Воск
+	Tooltip: ""
+}
+
+WaxPotItem: {
+	DisplayName: Восковой горшок
+	Tooltip: ""
+}
+
+EnchantedMirrorItem: {
+	DisplayName: Зеркало возвращения
+	Tooltip:
+		'''
+		Нажмите ПКМ, чтобы телепортироваться домой и создать портал
+		Используйте портал, чтобы вернуться, когда сочтёте нужным
+		'''
+}
+
+MirrorItem: {
+	DisplayName: Зеркало
+	Tooltip: ""
+}
+
+EnchantedWorkbenchItem: {
+	DisplayName: Стол для печатей
+	Tooltip: ""
+}
+
+CandlewickCoil: {
+	DisplayName: Моток фитиля
+	Tooltip: Бросьте, чтобы расправить моток фитиля
+}
+
+CandleBathtubItem: {
+	DisplayName: Свечная ванна
+	Tooltip: ""
+}
+
+CandleBedItem: {
+	DisplayName: Свечная кровать
+	Tooltip: ""
+}
+
+CandleBookcaseItem: {
+	DisplayName: Свечной книжный шкаф
+	Tooltip: ""
+}
+
+CandleCandelabraItem: {
+	DisplayName: Свечной подсвечник
+	Tooltip: ""
+}
+
+CandleCandleItem: {
+	DisplayName: Свечная свеча
+	Tooltip: ""
+}
+
+CandleChairItem: {
+	DisplayName: Свечной стул
+	Tooltip: ""
+}
+
+CandleChandelierItem: {
+	DisplayName: Свечная люстра
+	Tooltip: ""
+}
+
+CandleChestItem: {
+	DisplayName: Свечной сундук
+	Tooltip: ""
+}
+
+CandleDoorItem: {
+	DisplayName: Свечная дверь
+	Tooltip: ""
+}
+
+CandleDresserItem: {
+	DisplayName: Свечной комод
+	Tooltip: ""
+}
+
+CandleLampItem: {
+	DisplayName: Свечная напольная лампа
+	Tooltip: ""
+}
+
+CandleLanternItem: {
+	DisplayName: Свечной фонарь
+	Tooltip: ""
+}
+
+CandleSinkItem: {
+	DisplayName: Свечная раковина
+	Tooltip: ""
+}
+
+CandleSofaItem: {
+	DisplayName: Свечной диван
+	Tooltip: ""
+}
+
+CandleTableItem: {
+	DisplayName: Свечной стол
+	Tooltip: ""
+}
+
+CandleToiletItem: {
+	DisplayName: Свечной унитаз
+	Tooltip: ""
+}
+
+CandleWorkBenchItem: {
+	DisplayName: Свечной верстак
+	Tooltip: ""
+}
+
+CandleClockItem: {
+	DisplayName: Свечные напольные часы
+	Tooltip: ""
+}
+
+CandlePianoItem: {
+	DisplayName: Свечное пианино
+	Tooltip: ""
+}
+
+# You don't need to localize this, as it's only used to register a shader ID.
+ChromaticWaxShaderDummy: {
+	DisplayName: Chromatic Wax Shader Dummy
+	Tooltip: Привет всем пользователям чит-панелей!
+}
+
+WaxPlatformItem: {
+	DisplayName: Восковая платформа
+	Tooltip: ""
+}
+
+PinSpookyFarms: {
+	DisplayName: Булавка смрадных садов
+	Tooltip: ""
+}
+
+PinSpookyKrampus: {
+	DisplayName: Булавка мастерской Крампуса
+	Tooltip: ""
+}
+
+PinSpookyNose: {
+	DisplayName: Булавка Храма Шмыга
+	Tooltip: ""
+}
+
+PinSpookyRotten: {
+	DisplayName: Булавка прогнивших пучин
+	Tooltip: ""
+}
+
+StarGourdGreenCarvedItem: {
+	DisplayName: Зелёная резная звездотыква
+	Tooltip: ""
+}
+
+StarGourdLimeCarvedItem: {
+	DisplayName: Лаймовая резная звездотыква
+	Tooltip: ""
+}
+
+StarGourdOrangeLimeCarvedItem: {
+	DisplayName: Лаймово-оранжевая резная звездотыква
+	Tooltip: ""
+}
+
+StarGourdOrangeCarvedItem: {
+	DisplayName: Оранжевая резная звездотыква
+	Tooltip: ""
+}
+
+StarGourdRedCarvedItem: {
+	DisplayName: Красная резная звездотыква
+	Tooltip: ""
+}
+
+StarGourdRottenCarvedItem: {
+	DisplayName: Гнилая резная звездотыква
+	Tooltip: ""
+}
+
+StarGourdWhiteCarvedItem: {
+	DisplayName: Белая резная звездотыква
+	Tooltip: ""
+}
+
+StarGourdYellowCarvedItem: {
+	DisplayName: Жёлтая резная звездотыква
+	Tooltip: ""
+}
+
+StarGourdYellowGreenCarvedItem: {
+	DisplayName: Жёлто-зелёная резная звездотыква
+	Tooltip: ""
+}
+
+PumpkinPailOrange: {
+	DisplayName: Тыква-корзинка
+	Tooltip:
+		'''
+		{$CommonTooltips.Backpack}
+		«Классическая жуть»
+		'''
+}
+
+PumpkinPailPurple: {
+	DisplayName: "{$PumpkinPailOrange.DisplayName}"
+	Tooltip:
+		'''
+		{$CommonTooltips.Backpack}
+		«Непоколебимая жуть»
+		'''
+}
+
+PumpkinPailWhite: {
+	DisplayName: "{$PumpkinPailOrange.DisplayName}"
+	Tooltip:
+		'''
+		{$CommonTooltips.Backpack}
+		«Настоящая жуть»
+		'''
+}
+
+TrellisOldBirchItem: {
+	DisplayName: Трельяж из старой берёзы
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
+}
+
+TrellisOldBirchTwoItem: {
+	DisplayName: Квадратный трельяж из старой берёзы
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
+}
+
+TrellisSpookyWoodItem: {
+	DisplayName: Трельяж из старого дерева
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
+}
+
+TrellisSpookyWoodTwoItem: {
+	DisplayName: Квадратный трельяж из старого дерева
+	Tooltip: "{$Items.TrellisItem.Tooltip}"
+}
+
+DhampirQuestItem: {
+	DisplayName: Маленькая грустная летучая мышь
+	Tooltip:
+		'''
+		Вы испытываете к ней материнский инстинкт
+		Привлекает существо в солончаковых равнинах, пока находится в вашем инвентаре
+		'''
+}
+
+UncommonSpookyPotsLowerCatacombsItem: {
+	DisplayName: "{$Tiles.Records.LowerCatacombs.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsUpperCatacombsItem: {
+	DisplayName: "{$Tiles.Records.UpperCatacombs.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsKrampusItem: {
+	DisplayName: "{$Tiles.Records.Krampus.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsTarPitsItem: {
+	DisplayName: "{$Tiles.Records.TarPits.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsRottenDepthsItem: {
+	DisplayName: "{$Tiles.Records.RottenDepths.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsFetidFarmsItem: {
+	DisplayName: "{$Tiles.Records.FetidFarms.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsNoseTempleItem: {
+	DisplayName: "{$Tiles.Records.NoseTemple.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsSpiderGrottoItem: {
+	DisplayName: "{$Tiles.Records.SpiderGrotto.Name}"
+	Tooltip: ""
+}
+
+UncommonSpookyPotsSpookyForestItem: {
+	DisplayName: "{$Tiles.Records.SpookyForest.Name}"
+	Tooltip: ""
+}
+
+FruitBrownie: {
+	DisplayName: Фруктовый брауни
+	Tooltip: «Он съедобный. Просто это не брауни»
+}
+
+SandBrownie: {
+	DisplayName: Песчаный брауни
+	Tooltip: «Спасибо, что хоть не стеклянный?»
+}
+
+MummyQuestItem: {
+	DisplayName: Древняя корона
+	Tooltip:
+		'''
+		Непропорционально маленькая корона
+		Привлекает существо над Зиккуратом, пока находится в вашем инвентаре
+		'''
+}
+
+BallOfBandages: {
+	DisplayName: Клубок бинтов
+	Tooltip:
+		'''
+		Глазик может заинтересоваться этим
+		«Ощущается в руках очень странно»
+		'''
+}
+
+DhampirCompletionItem: {
+	DisplayName: Ухо дампира
+	Tooltip:
+		'''
+		Глазик может заинтересоваться этим
+		«Ай!»
+		'''
+}
+
+MummyBandageScrap: {
+	DisplayName: Обрывок бинта
+	Tooltip: Глазику зачем-то нужен именно клубок из бинтов...
+}
+
+LookerClub: {
+	DisplayName: Гляделка
+	Tooltip:
+		'''
+		Полностью заряженные удары призывают временные глаза-миньонов
+		Урон этих глаз считается и за урон ближнего боя, и урон призывателя
+		'''
+}
+
+PumpkinClub: {
+	DisplayName: Светильник-молотильник
+	Tooltip: Полностью заряженные удары разбрасывают пылающие ошмётки
+}
+
+ShovelClub: {
+	DisplayName: Гробокопатель
+	Tooltip: Полностью заряженные удары бросают кости в сторону курсора
+}
+
+DhampirPaintingItem: {
+	DisplayName: Картина «Дампир на закате»
+	Tooltip: «С. Пуки»
+}
+
+MummyPaintingItem: {
+	DisplayName: Картина «Мерцающие тыквы»
+	Tooltip: «С. Пуки»
+}
+
+DhampirCape: {
+	DisplayName: Обветренный плащ
+	Tooltip:
+		'''
+		Уменьшает силу гравитации и убирает урон от падения
+		Враги будут реже выбирать вас в качестве цели
+		Вы становитесь невидимыми, если отображение аксессуара отключено
+		«Выглядит так же классно, как ощущается его носить»
+		'''
+}
+
+DhampirRelic: {
+	DisplayName: Реликвия дампира
+	Tooltip: ""
+}
+
+MummyRelic: {
+	DisplayName: Реликвия мумиафа
+	Tooltip: ""
+}
+
+GiantThornWallItem: {
+	DisplayName: Стена из большой колючки
+	Tooltip: ""
+}
+
+StonePillarItem: {
+	DisplayName: Каменная колонна
+	Tooltip: ""
+}
+
+HerosMemorialStatueMossyItem: {
+	DisplayName: "{$Items.HerosMemorialStatueItem.DisplayName}"
+	Tooltip: "{$Items.HerosMemorialStatueItem.Tooltip}"
+}
+
+GloomyStatueItem: {
+	DisplayName: Мрачная статуя
+	Tooltip: ""
+}
+
+BoxOfSpareLimbs: {
+	DisplayName: Коробка с запасными частями тела
+	Tooltip:
+		'''
+		При получении вами урона призывает запасные части тела сражаться за вас
+		Нога будет топтать врагов, рука — хватать их, и больше ничего
+		'''
+}
+
+ScrapPickup: {
+	// DisplayName: Scrap
+	/* Tooltip:
+		'''
+		Used by various wrenches on sentries
+		'Sharp! (ow)'
+		''' */
+}
+
+CopperSpanner: {
+	// DisplayName: Copper Spanner
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+TinSpanner: {
+	// DisplayName: Tin Spanner
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+MagnetiteWrench: {
+	// DisplayName: Magnetite Wrench
+	// Tooltip: "{$CommonTooltips.Wrench}"
+}
+
+LargeWrench: {
+	// DisplayName: Comically Large Wrench
+	/* Tooltip:
+		'''
+		{$CommonTooltips.Wrench}
+		Charged strikes move sentries to the cursor position
+		''' */
+}
+
+Overloader: {
+	// DisplayName: Overloader
+	/* Tooltip:
+		'''
+		Allows scrap to be collected from enemies
+		Hitting sentries consumes all scrap to create an explosion
+		''' */
+}
+
+StoneGreatshield: {
+	// DisplayName: Stonemason Greatshield
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+SpikedScutumPurple: {
+	// DisplayName: Spiked Scutum
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+SpikedScutumRed: {
+	// DisplayName: "{$SpikedScutumPurple.DisplayName}"
+	// Tooltip: "{$SpikedScutumPurple.Tooltip}"
+}
+
+Firewall: {
+	// DisplayName: Firewall
+	/* Tooltip:
+		'''
+		Hold <left> to block incoming damage and breath fire
+		Gains increased damage with defense
+		''' */
+}
+
+KiteShield: {
+	// DisplayName: Kite Shield
+	// Tooltip: "{$CommonTooltips.Greatshield}"
+}
+
+RhosRydd: {
+	// DisplayName: Rhos Rydd
+	/* Tooltip:
+		'''
+		Hold <left> to block incoming damage and perform a short-ranged dash
+		Gains increased damage with defense
+		''' */
+}
+
+LushWoodTrellisItem: {
+	DisplayName: Lush Wood Trellis
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+LushWoodTrellisTwoItem: {
+	// DisplayName: Crossed Lush Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisSpookyWoodVanillaItem: {
+	DisplayName: Трельяж из жуткого дерева
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoSpookyWoodVanillaItem: {
+	DisplayName: Квадратный трельяж из жуткого дерева
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+GnarledRod: {
+	DisplayName: Сучковая удочка
+	Tooltip: Имеет повышенный шанс выловить ящик
+}
+
+GoldJerboaItem: {
+	DisplayName: Золотой тушканчик
+	Tooltip: ""
+}
+
+SavannaPlanterBoxItem: {
+	DisplayName: Кадка саванны
+	Tooltip: ""
+}
+
+TrellisAshwoodItem: {
+	DisplayName: Трельяж из пепельного дерева
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisDynastyWoodItem: {
+	DisplayName: Трельяж из восточного дерева
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoAshwoodItem: {
+	DisplayName: Квадратный трельяж из пепельного дерева
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoDynastyWoodItem: {
+	DisplayName: Квадратный трельяж из восточного дерева
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+Roromaraugi: {
+	// DisplayName: Roromaraugi
+	/* Tooltip:
+		'''
+		Hold <left> to parry incoming damage
+		Gains increased damage with defense
+		''' */
+}
+
+StaminaRing: {
+	// DisplayName: Ring of Stamina
+	/* Tooltip:
+		'''
+		Increases Greatshield guard by {0}
+		Increases Greatshield guard regeneration speed by {1}%
+		''' */
+}
+
+Vendetta: {
+	// DisplayName: Vendetta
+	/* Tooltip:
+		'''
+		Enemies that damage you are marked for a limited time
+		Marked enemies take {0}% more damage
+		''' */
+}
+
+Pepperbox: {
+	// DisplayName: Pepperbox
+	// Tooltip: ""
+}
+
+ShotgunAmmoType: {
+	// DisplayName: Shotgun Ammo Type
+	// Tooltip: ""
+}
+
+Shot: {
+	// DisplayName: Shot
+	// Tooltip: ""
+}
+
+ClockworkCane: {
+	// DisplayName: Clockwork Cane
+	/* Tooltip:
+		'''
+		Summons a spinning cog to dash at your enemies
+		Collects scrap from enemies while holding a wrench
+		''' */
+}
+
+ChokeTube: {
+	// DisplayName: Choke Tube
+	// Tooltip: Reduces the spread of shotgun weapons by 50%
+}
+
+LastWord: {
+	// DisplayName: Last Word
+	// Tooltip: The last bullet in your magazine deals 50% more damage
+}
+
+Buckshot: {
+	// DisplayName: Buckshot
+	// Tooltip: ""
+}
+
+SuperExtendoMags: {
+	// DisplayName: Super Extendo Mags
+	// Tooltip: ""
+}
+
+Lumberjack: {
+	// DisplayName: Lumberjack
+	// Tooltip: ""
+}
+
+Trickaxe: {
+	// DisplayName: Trickaxe
+	/* Tooltip:
+		'''
+		Mining tiles grants charges
+		<right> to fire an explosive charge
+		''' */
+}
+
+C4Item: {
+	// DisplayName: C4
+	// Tooltip: Destroys walls in a radius when interacted with
+}
+
+AvariceRing: {
+	// DisplayName: Ring of Avarice
+	/* Tooltip:
+		'''
+		{$ItemTooltip.GreedyRing}
+		{$Mods.SpiritReforged.Items.PearlString.Tooltip}
+		''' */
 }
 
 ScarabStaff: {

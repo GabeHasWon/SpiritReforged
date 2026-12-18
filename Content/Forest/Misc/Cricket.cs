@@ -1,6 +1,5 @@
 ﻿using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.NPCCommon.Abstract;
-using Terraria;
 using Terraria.GameContent.Bestiary;
 
 namespace SpiritReforged.Content.Forest.Misc;
@@ -12,6 +11,7 @@ public class Cricket : ModNPC, ISubstitute
 
 	public override void SetStaticDefaults()
 	{
+		NPCID.Sets.ShimmerTransformToNPC[Type] = NPCID.Shimmerfly;
 		CreateItemDefaults();
 		Main.npcFrameCount[Type] = 2;
 	}

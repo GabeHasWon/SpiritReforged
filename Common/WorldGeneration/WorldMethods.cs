@@ -91,6 +91,7 @@ public static class WorldMethods
 		return count;
 	}
 
+	public static bool AreaClear(Rectangle tileArea, bool countNonSolid = false) => AreaCount(tileArea.X, tileArea.Y, tileArea.Width, tileArea.Height, countNonSolid) == 0;
 	public static bool AreaClear(int i, int j, int width, int height, bool countNonSolid = false) => AreaCount(i, j, width, height, countNonSolid) == 0;
 
 	/// <summary> Checks whether this tile area is completely submerged in water. </summary>
@@ -151,15 +152,19 @@ public static class WorldMethods
 
 	/// <returns> Whether gen was successful. </returns>
 	public delegate bool GenDelegate(int x, int y);
+
 	/// <summary> Selects a random location within <paramref name="area"/> and calls <paramref name="del"/>. </summary>
-	/// <param name="del"></param>
+	/// <param name="del"> The action to run. </param>
 	/// <param name="count"> The desired number of items to generate. </param>
 	/// <param name="generated"> The actual number of items generated. </param>
 	/// <param name="area"> The area to select a point within. Provides a valid default area. </param>
 	/// <param name="maxTries"> The unconditional maximum number of locations that can be selected. </param>
-	public static void Generate(GenDelegate del, int count, out int generated, Rectangle area = default, int maxTries = 1000)
+	/// <param name="scale"> The scaling applied to both of <paramref name="count"/> and <paramref name="scale"/>. </param>
+	public static void Generate(GenDelegate del, float count, out int generated, Rectangle area = default, float maxTries = 1000, float scale = 1f)
 	{
 		int currentCount = 0;
+		count *= scale;
+		maxTries *= scale;
 
 		if (area == default) //Default area
 		{
