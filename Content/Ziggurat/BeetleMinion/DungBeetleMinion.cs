@@ -1,5 +1,6 @@
 ﻿using SpiritReforged.Common.BuffCommon;
 using SpiritReforged.Common.MathHelpers;
+using SpiritReforged.Common.ProjectileCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using System.IO;
 
@@ -27,7 +28,9 @@ public class DungBeetleMinion : BaseMinion
 		}
 	}
 
-	public DungBeetleMinion() : base(500, 500, new Vector2(24)) { }
+	public DungBeetleMinion() : base(500, 500, new Vector2(20)) { }
+
+	public override void SetStaticDefaults() => Main.projFrames[Type] = 7;
 
 	public override void SetDefaults()
 	{
@@ -50,6 +53,8 @@ public class DungBeetleMinion : BaseMinion
 				FlourishCounter--;
 				Projectile.rotation = FlourishCounter / FlourishCounterMax * MathHelper.Pi * Projectile.direction;
 			}
+
+			Projectile.UpdateFrame((int)Math.Clamp(Projectile.velocity.X * 10, 20, 40));
 		}
 		else
 		{
@@ -148,10 +153,10 @@ public class DungBeetleMinion : BaseMinion
 		Projectile.spriteDirection = Projectile.direction;
 
 		Texture2D texture = TextureAssets.Projectile[Type].Value;
-		Rectangle source = texture.Frame(3, 2, Child is null ? 0 : 1, 0, -2, -2);
+		Rectangle source = (Child is null) ? new Rectangle(0, 24 * Projectile.frame, 36, 24) : new Rectangle(38, 0, 28, 36);
 		SpriteEffects effects = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
-		Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), source, Projectile.GetAlpha(lightColor), Projectile.rotation, source.Size() / 2, Projectile.scale, effects);
+		Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), source with { Height = source.Height - 2 }, Projectile.GetAlpha(lightColor), Projectile.rotation, source.Size() / 2, Projectile.scale, effects);
 		return false;
 	}
 }
@@ -272,9 +277,14 @@ public class DungBall : ModProjectile
 	public override bool PreDraw(ref Color lightColor)
 	{
 		Texture2D texture = TextureAssets.Projectile[Type].Value;
-		Rectangle source = texture.Frame(3, 2, Size, 1, -2, -2);
+		Rectangle source = Size switch
+		{
+            2 => new Rectangle(68, 0, 44, 44),
+            1 => new Rectangle(68, 46, 32, 32),
+			_ => new Rectangle(68, 80, 16, 16)
+        };
 
-		Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), source, Projectile.GetAlpha(lightColor), Projectile.rotation, source.Size() / 2, Projectile.scale, 0);
+		Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), source with { Height = source.Height - 2 }, Projectile.GetAlpha(lightColor), Projectile.rotation, source.Size() / 2, Projectile.scale, 0);
 		return false;
 	}
 
