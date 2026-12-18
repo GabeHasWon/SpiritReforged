@@ -155,15 +155,15 @@ public class ReloadableGlobalItem : GlobalItem
 
 	public override void HoldStyle(Item item, Player player, Rectangle heldItemFrame)
 	{
-		if (IsReloading(player) && player.selectedItem != InventorySlot)
+		if (IsReloading(player) && player.selectedItem != InventorySlot && item.ModItem is not ReloadableItem)
 		{
-			//float rotation = LastRotation;
+			float rotation = LastRotation;
 			int direction = LastDirection;
 
-			//if (direction == -1)
-			//	rotation -= MathHelper.Pi;
+			if (direction == -1)
+				rotation -= MathHelper.Pi;
 
-			//player.itemRotation = rotation;
+			player.itemRotation = rotation;
 			player.direction = direction;
 		}
 	}

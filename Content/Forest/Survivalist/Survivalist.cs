@@ -6,6 +6,7 @@ using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles;
+using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 
@@ -232,12 +233,19 @@ public class Survivalist : ReloadableItem
 		{
 			int shootDirection = ReloadInfo.LastDirection;
 
+			if (player.altFunctionUse == 2)
+			{
+				ItemVisualHelpers.SetGunUseStyle(player, Item, shootDirection, -12, EaseFunction.EaseQuinticOut, EaseFunction.EaseOutBack(2.2f), new(66, 24), new(-18, -2), new(0.05f, 0.95f));
+
+				return;
+			}
+
 			float animProgress = 1f - player.itemAnimation / (float)player.itemAnimationMax;
 
 			if (Main.myPlayer == player.whoAmI)
 				player.direction = shootDirection;
 
-			float itemRotation = player.compositeFrontArm.rotation + 1.5707964f * player.gravDir;
+			float itemRotation = player.compositeFrontArm.rotation + MathHelper.PiOver2 * player.gravDir;
 			Vector2 itemPosition = player.MountedCenter;
 
 			if (animProgress < 0.05f)
@@ -245,7 +253,7 @@ public class Survivalist : ReloadableItem
 				float lerper = Math.Clamp(animProgress / 0.25f, 0, 1);
 				itemPosition += itemRotation.ToRotationVector2() * MathHelper.Lerp(0f, -14f, EaseFunction.EaseCircularOut.Ease(lerper));
 			}
-			else if (player.altFunctionUse != 2)
+			else
 			{
 				float interpolant = (animProgress - 0.05f) / 0.95f;
 
@@ -384,6 +392,7 @@ public class Survivalist : ReloadableItem
 	public override void ItemFrame(Player player, bool inUse)
 	{
 		float shootRotation = ReloadInfo.LastRotation;
+
 		if (inUse)
 		{
 			int shootDirection = ReloadInfo.LastDirection;
