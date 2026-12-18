@@ -3951,7 +3951,7 @@ SavannaPlanterBoxItem: {
 
 TrellisAshwoodItem: {
 	DisplayName: Ash Wood Trellis
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}" 
+	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
 TrellisDynastyWoodItem: {
@@ -4153,5 +4153,9 @@ Bladesong: {
 
 BladedUmbrella: {
 	DisplayName: Bladed Umbrella
-	Tooltip: Every third sweetspot hit opens the umbrella, knocking enemies back
+	Tooltip:
+		'''
+		Sweetspot hits deal critical damage
+		Every third sweetspot hit opens the umbrella, knocking enemies back
+		'''
 }

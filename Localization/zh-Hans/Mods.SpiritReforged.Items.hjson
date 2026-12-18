@@ -3920,8 +3920,8 @@ LushWoodTrellisItem: {
 }
 
 LushWoodTrellisTwoItem: {
-	DisplayName: 十字葱郁木藤架
-	Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+	// DisplayName: Crossed Lush Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
 TrellisSpookyWoodVanillaItem: {
@@ -3950,23 +3950,22 @@ SavannaPlanterBoxItem: {
 }
 
 TrellisAshwoodItem: {
-	// DisplayName: Trellis Ashwood Item
-	// Tooltip: ""
-}
-
-TrellisDynastyWoodItem: {
-	// DisplayName: Trellis Dynasty Wood Item
-	// Tooltip: ""
-}
-
-TrellisTwoAshwoodItem: {
-	// DisplayName: Trellis Two Ashwood Item
-	// DisplayName: Lush Wood Trellis
+	// DisplayName: Ash Wood Trellis
 	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
-LushWoodTrellisTwoItem: {
-	// DisplayName: Crossed Lush Wood Trellis
+TrellisDynastyWoodItem: {
+	// DisplayName: Dynasty Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoAshwoodItem: {
+	// DisplayName: Crossed Ash Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoDynastyWoodItem: {
+	// DisplayName: Crossed Dynasty Wood Trellis
 	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
@@ -4041,8 +4040,6 @@ SuperExtendoMags: {
 	// Tooltip: ""
 }
 
-TrellisTwoDynastyWoodItem: {
-	// DisplayName: Trellis Two Dynasty Wood Item
 Lumberjack: {
 	// DisplayName: Lumberjack
 	// Tooltip: ""
@@ -4156,5 +4153,9 @@ Bladesong: {
 
 BladedUmbrella: {
 	// DisplayName: Bladed Umbrella
-	// Tooltip: Every third sweetspot hit opens the umbrella, knocking enemies back
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage
+		Every third sweetspot hit opens the umbrella, knocking enemies back
+		''' */
 }
