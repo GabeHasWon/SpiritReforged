@@ -27,5 +27,4 @@ public class AvariceRing : ModItem
 	}
 
 	public override void AddRecipes() => CreateRecipe().AddIngredient(ItemID.GreedyRing).AddIngredient<PearlString>().AddTile(TileID.TinkerersWorkbench).Register();
-
 }

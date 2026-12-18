@@ -4018,7 +4018,6 @@ AvariceRing: {
 	Tooltip: 
 		'''
 		{$ItemTooltip.GreedyRing}
-		{$Mods.SpiritReforged.Items.PearlString.Tooltip}...
+		{$Mods.SpiritReforged.Items.PearlString.Tooltip}
 		'''
-
 }
