@@ -31,6 +31,7 @@ public abstract class SwungProjectile : ModProjectile
 	public int Counter;
 
 	private IConfiguration _config;
+	private bool _appliedMeleeScale;
 
 	/// <summary> Gets <see cref="_config"/> and automatically casts the result. </summary>
 	public T GetConfig<T>() where T : IConfiguration => (T)_config;
@@ -61,6 +62,14 @@ public abstract class SwungProjectile : ModProjectile
 	public override void AI()
 	{
 		Player owner = Main.player[Projectile.owner];
+
+		if (!_appliedMeleeScale) //Adjust scale on spawn
+		{
+			if (owner.HeldItem.DamageType.CountsAsClass(DamageClass.Melee))
+				Projectile.scale *= owner.GetAdjustedItemScale(owner.HeldItem);
+
+			_appliedMeleeScale = true;
+		}
 
 		Projectile.spriteDirection = Projectile.direction = owner.direction = (Projectile.velocity.X > 0) ? 1 : -1;
 		Projectile.rotation = GetRotation(out float armRotation, out Player.CompositeArmStretchAmount stretch);
