@@ -109,8 +109,8 @@ ShovelClubBoneProjectile.DisplayName: Кость
 SpareLeg.DisplayName: Запасная нога
 SpareHand.DisplayName: Запасная рука
 SpareHeart.DisplayName: Запасное сердце
-// NuclearBomb.DisplayName: Nuclear Bomb
-// GnarledRodBobber.DisplayName: Gnarled Rod Bobber
+NuclearBomb.DisplayName: Ядерная бомба
+GnarledRodBobber.DisplayName: Поплавок
 // GreatshieldHitbox.DisplayName: Greatshield Hitbox
 // OverloaderExplosion.DisplayName: Overloader Explosion
 // StoneshieldBash.DisplayName: Stoneshield Bash
