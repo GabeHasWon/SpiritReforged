@@ -154,25 +154,6 @@ public class SilverEstoc : ModItem
 		MoRHelper.SetSlashBonus(Item);
 	}
 
-	#region duo
-	public override bool CanRightClick() => Main.mouseItem.type == ((Type == ModContent.ItemType<SilverEstoc>()) ? ModContent.ItemType<TungstenSabre>() : ModContent.ItemType<SilverEstoc>());
-
-	public override void RightClick(Player player)
-	{
-		int prefix = (Item.prefix == 0) ? Main.mouseItem.prefix : Item.prefix;
-
-		Item.ChangeItemType(ModContent.ItemType<EstocSabreDuo>());
-		Item.Prefix(prefix);
-		Item.stack++; //Prevent the item from vanishing
-
-		Main.mouseItem.TurnToAir();
-		Recipe.FindRecipes();
-		SoundEngine.PlaySound(SoundID.ResearchComplete);
-	}
-
-	public override bool ConsumeItem(Player player) => false; //Prevent RightClick from destroying the item
-	#endregion
-
 	public override bool AltFunctionUse(Player player) => true;
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
