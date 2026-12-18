@@ -27,7 +27,7 @@ public class Survivalist : ReloadableItem
 	private bool _spawnedUseEffects = false;
 	private int _cooldown;
 
-	public override IReloadable.MagazineInfo Magazine => new(5, 150, false);
+	public override IReloadable.MagazineInfo Magazine => new(5, 150, false, true);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Shell);
 
@@ -42,7 +42,6 @@ public class Survivalist : ReloadableItem
 		Item.height = 24;
 		Item.value = Item.buyPrice(0, 3, 50, 0);
 		Item.rare = ItemRarityID.Orange;
-		Item.UseSound = new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunShoot", 3) with { Volume = 0.66f, PitchVariance = 0.1f };
 	}
 
 	public override bool AltFunctionUse(Player player) => _cooldown <= 0 && !ReloadInfo.IsReloading(player);
@@ -63,7 +62,7 @@ public class Survivalist : ReloadableItem
 		_reloadEffects = new bool[5];
 		_spawnedUseEffects = false;
 
-		return null;
+		return base.UseItem(player);
 	}
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
@@ -144,6 +143,9 @@ public class Survivalist : ReloadableItem
 
 			if (ContentSamples.ItemsByType[source.AmmoItemIdUsed].ModItem is IShotgunAmmo shotgunAmmo)
 				lastUsedAmmo = shotgunAmmo;
+
+			SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunShoot", 3) with { Volume = 0.66f, PitchVariance = 0.1f }, position);
+
 		}
 
 		return false;
