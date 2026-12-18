@@ -102,10 +102,7 @@ public static class ItemVisualHelpers
 		if (noSandstorm)
 			player.sandStorm = false;
 
-		if (rotationOriginFromCenter == null)
-			rotationOriginFromCenter = new Vector2?(Vector2.Zero);
-
-		Vector2 origin = rotationOriginFromCenter.Value;
+		Vector2 origin = rotationOriginFromCenter ?? Vector2.Zero;
 		origin.X *= player.direction;
 		origin.Y *= player.gravDir;
 		player.itemRotation = desiredRotation;
@@ -113,7 +110,7 @@ public static class ItemVisualHelpers
 		if (flipAngle)
 			player.itemRotation *= player.direction;
 		else if (player.direction < 0)
-			player.itemRotation += 3.1415927f;
+			player.itemRotation += MathHelper.Pi;
 
 		Vector2 consistentAnchor = player.itemRotation.ToRotationVector2() * (spriteSize.X / -2f - 10f) * player.direction - origin.RotatedBy(player.itemRotation, default);
 		Vector2 offsetAgain = spriteSize * -0.5f;

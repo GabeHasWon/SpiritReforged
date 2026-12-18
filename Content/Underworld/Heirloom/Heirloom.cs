@@ -169,10 +169,12 @@ public class Heirloom : ReloadableItem
 	{
 		if (ReloadInfo.IsReloading(player))
 		{
-			float shootRotation = ReloadInfo.LastRotation;
 			float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
+			float itemRotation = ReloadRotation(player, animProgress) + MathHelper.PiOver2 * player.gravDir;
 
-			float itemRotation = player.compositeBackArm.rotation + MathHelper.PiOver2 * player.gravDir;
+			if (animProgress <= 0f && !player.compositeBackArm.enabled)
+				itemRotation = ReloadInfo.LastRotation;
+
 			Vector2 itemPosition = player.MountedCenter;
 
 			if (animProgress < 0.15f)
@@ -244,6 +246,8 @@ public class Heirloom : ReloadableItem
 				_reloadEffects[3] = true;
 			}
 
+			player.direction = ReloadInfo.LastDirection;
+
 			ItemVisualHelpers.CleanHoldStyle(player, itemRotation, itemPosition, new(62, 22), new(-24, -2), true, false, true);
 		}
 		else if (player.ItemAnimationActive)
@@ -255,32 +259,26 @@ public class Heirloom : ReloadableItem
 	{
 		if (ReloadInfo.IsReloading(player))
 		{
-			float shootRotation = ReloadInfo.LastRotation + MathHelper.Pi;
 			float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
 
-			float rotation = shootRotation * player.gravDir + MathHelper.PiOver2;
-			float frontArmRotation = shootRotation * player.gravDir + MathHelper.PiOver2;
+			float rotation = ReloadRotation(player, animProgress);
+			float frontArmRotation = (ReloadInfo.LastRotation + MathHelper.Pi) * player.gravDir + MathHelper.PiOver2;
 
 			Player.CompositeArmStretchAmount frontStretch = Player.CompositeArmStretchAmount.ThreeQuarters;
 
 			const float kickback = -0.35f;
-			const float lowerRotation = 0.6f;
-			const float endRotation = -0.05f;
+
+			int direction = ReloadInfo.LastDirection;
 
 			if (animProgress < 0.35f)
 			{
 				if (animProgress < 0.1f)
 				{
 					float lerper = animProgress / 0.1f;
-					rotation += MathHelper.Lerp(0f, kickback, EaseFunction.EaseCircularOut.Ease(lerper)) * player.direction;
-					frontArmRotation += MathHelper.Lerp(0f, kickback, EaseFunction.EaseCircularOut.Ease(lerper)) * player.direction;
+					frontArmRotation += MathHelper.Lerp(0f, kickback, EaseFunction.EaseCircularOut.Ease(lerper)) * direction;
 				}
 				else
-				{
-					float lerper = (animProgress - 0.1f) / 0.25f;
-					rotation += MathHelper.Lerp(kickback, lowerRotation, EaseFunction.EaseCircularInOut.Ease(lerper)) * player.direction;
-					frontArmRotation -= 0.15f * player.direction;
-				}
+					frontArmRotation -= 0.15f * direction;
 			}
 			else
 			{
@@ -289,15 +287,11 @@ public class Heirloom : ReloadableItem
 					frontStretch = Player.CompositeArmStretchAmount.None;
 					if (animProgress > 0.85f)
 						frontStretch = Player.CompositeArmStretchAmount.Full;
-
-					float lerper = (animProgress - 0.75f) / 0.25f;
-					rotation += MathHelper.Lerp(lowerRotation, endRotation, EaseFunction.EaseInOutBack(3f).Ease(lerper)) * player.direction;
 				}
 				else
 				{
 					frontStretch = Player.CompositeArmStretchAmount.Quarter;
-					frontArmRotation -= 0.15f * player.direction;
-					rotation += lowerRotation * player.direction;
+					frontArmRotation -= 0.15f * direction;
 				}
 			}
 
@@ -380,5 +374,40 @@ public class Heirloom : ReloadableItem
 			drawInfo.DrawDataCache.Add(GetHeldData(drawData, player));
 
 		return false;
+	}
+
+	private float ReloadRotation(Player player, float animProgress)
+	{
+		float shootRotation = ReloadInfo.LastRotation + MathHelper.Pi;
+		float rotation = shootRotation * player.gravDir + MathHelper.PiOver2;
+
+		const float kickback = -0.35f;
+		const float lowerRotation = 0.6f;
+		const float endRotation = -0.05f;
+
+		if (animProgress < 0.35f)
+		{
+			if (animProgress < 0.1f)
+			{
+				float lerper = animProgress / 0.1f;
+				rotation += MathHelper.Lerp(0f, kickback, EaseFunction.EaseCircularOut.Ease(lerper)) * ReloadInfo.LastDirection;
+			}
+			else
+			{
+				float lerper = (animProgress - 0.1f) / 0.25f;
+				rotation += MathHelper.Lerp(kickback, lowerRotation, EaseFunction.EaseCircularInOut.Ease(lerper)) * ReloadInfo.LastDirection;
+			}
+		}
+		else if (animProgress > 0.75f)
+		{
+			float lerper = (animProgress - 0.75f) / 0.25f;
+			rotation += MathHelper.Lerp(lowerRotation, endRotation, EaseFunction.EaseInOutBack(3f).Ease(lerper)) * ReloadInfo.LastDirection;
+		}
+		else
+		{
+			rotation += lowerRotation * ReloadInfo.LastDirection;
+		}
+
+		return rotation;
 	}
 }
