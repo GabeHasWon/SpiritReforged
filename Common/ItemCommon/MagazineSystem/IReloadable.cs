@@ -157,13 +157,13 @@ public class ReloadableGlobalItem : GlobalItem
 	{
 		if (IsReloading(player) && player.selectedItem != InventorySlot)
 		{
-			float rotation = LastRotation;
+			//float rotation = LastRotation;
 			int direction = LastDirection;
 
-			if (direction == -1)
-				rotation -= MathHelper.Pi;
+			//if (direction == -1)
+			//	rotation -= MathHelper.Pi;
 
-			player.itemRotation = rotation;
+			//player.itemRotation = rotation;
 			player.direction = direction;
 		}
 	}
@@ -172,6 +172,8 @@ public class ReloadableGlobalItem : GlobalItem
 	{
 		if (IsReloading(player))
 		{
+			player.direction = LastDirection;
+
 			if (player.selectedItem == InventorySlot) //Item is being used from the inventory
 			{
 				item.holdStyle = ItemHoldStyleID.None;

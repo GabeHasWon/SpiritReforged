@@ -136,6 +136,9 @@ public abstract class ReloadableItem : ModItem, IReloadable
 
 	public sealed override void HoldStyle(Player player, Rectangle heldItemFrame)
 	{
+		if (ReloadInfo.IsReloading(player))
+			player.direction = ReloadInfo.LastDirection;
+
 		Profile?.Update();
 		ItemStyle(player, heldItemFrame, false);
 	}
@@ -209,5 +212,14 @@ public abstract class ReloadableItem : ModItem, IReloadable
 		armRotation = rotation - MathHelper.PiOver2 * player.direction;
 		return new(input.texture, position, input.sourceRect, input.color, rotation, origin, input.scale, input.effect, 0);
 	}
+
+	/// <summary>
+	/// Helper that returns a new <see cref="DrawData"/> to easily modify
+	/// </summary>
+	/// <param name="input">The input DrawData</param>
+	/// <param name="player">The player owning the DrawData</param>
+	/// <returns></returns>
+	public static DrawData GetHeldData(DrawData input, Player player) => new(input.texture, input.position, input.sourceRect, input.color, input.rotation, input.origin, input.scale, input.effect, 0f);
+
 	#endregion
 }

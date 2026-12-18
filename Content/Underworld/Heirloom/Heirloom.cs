@@ -153,170 +153,176 @@ public class Heirloom : ReloadableItem
 
 	public override void ItemStyle(Player player, Rectangle heldItemFrame, bool inUse)
 	{
-		if (!ReloadInfo.IsReloading(player))
-			return;
-
-		float shootRotation = ReloadInfo.LastRotation;
-		float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
-
-		float itemRotation = player.compositeBackArm.rotation + 1.5707964f * player.gravDir;
-		Vector2 itemPosition = player.MountedCenter;
-
-		if (animProgress < 0.15f)
+		if (ReloadInfo.IsReloading(player))
 		{
-			float lerper = animProgress / 0.15f;
-			itemPosition += itemRotation.ToRotationVector2() * MathHelper.Lerp(0f, -2f, EaseFunction.EaseCircularInOut.Ease(lerper));
-		}
-		else
-		{
-			if (animProgress < 0.75f)
+			float shootRotation = ReloadInfo.LastRotation;
+			float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
+
+			float itemRotation = player.compositeBackArm.rotation + MathHelper.PiOver2 * player.gravDir;
+			Vector2 itemPosition = player.MountedCenter;
+
+			if (animProgress < 0.15f)
 			{
-				itemPosition += itemRotation.ToRotationVector2() * -2f;
+				float lerper = animProgress / 0.15f;
+				itemPosition += itemRotation.ToRotationVector2() * MathHelper.Lerp(0f, -2f, EaseFunction.EaseCircularInOut.Ease(lerper));
 			}
 			else
 			{
-				float lerper = (animProgress - 0.75f) / 0.25f;
-				itemPosition += itemRotation.ToRotationVector2() * MathHelper.Lerp(-2f, 0f, EaseFunction.EaseCircularInOut.Ease(lerper));
-			}
-		}
-
-		if (animProgress < 0.3f)
-			Dust.NewDustPerfect(itemPosition + new Vector2(42, -8 * player.direction).RotatedBy(itemRotation), DustID.Smoke, -Vector2.UnitY + Main.rand.NextVector2Circular(0.3f, 0.3f), 250, default, 3f);
-
-		if (animProgress > 0.2f && !_reloadEffects[0])
-		{
-			Vector2 breakPosition = itemPosition + new Vector2(12f, 2f).RotatedBy(itemRotation);
-			Vector2 breakVelocity = -Vector2.UnitY - Vector2.UnitX * player.direction;
-
-			for (int i = 0; i < 3; i++)
-			{
-				Dust.NewDustPerfect(breakPosition + Main.rand.NextVector2Circular(15, 15), DustID.Torch, breakVelocity * Main.rand.NextFloat(2f) + Main.rand.NextVector2Circular(0.5f, 0.5f), 0, default, Main.rand.NextFloat(3f)).noGravity = true;
-				Dust.NewDustPerfect(breakPosition + Main.rand.NextVector2Circular(15, 15), DustID.Torch, breakVelocity * Main.rand.NextFloat(2f) + Main.rand.NextVector2Circular(0.5f, 0.5f), 0, default, Main.rand.NextFloat(2f));
-
-				ParticleRenderers.OverPlayers.Add(new CompositeSmoke(breakPosition + Main.rand.NextVector2Circular(5, 5), breakVelocity + Main.rand.NextVector2Circular(0.25f, 0.25f), Color.Black * 0.5f, 65)
+				if (animProgress < 0.75f)
 				{
-					Variant = CompositeSmoke.SmallVariant
-				});
-
-				ParticleRenderers.OverPlayers.Add(new CompositeSmoke(breakPosition + Main.rand.NextVector2Circular(5, 5), breakVelocity + Main.rand.NextVector2Circular(0.25f, 0.25f), Color.DarkGray * 0.5f, 45));
+					itemPosition += itemRotation.ToRotationVector2() * -2f;
+				}
+				else
+				{
+					float lerper = (animProgress - 0.75f) / 0.25f;
+					itemPosition += itemRotation.ToRotationVector2() * MathHelper.Lerp(-2f, 0f, EaseFunction.EaseCircularInOut.Ease(lerper));
+				}
 			}
 
-			for (int i = 0; i < 2; i++)
-				ParticleRenderers.OverPlayers.Add(new ShotgunShellParticle(breakPosition, -Vector2.UnitY * Main.rand.NextFloat(3f, 6f) - Vector2.UnitX * player.direction * Main.rand.NextFloat(1.5f, 3f), 1f, 120, lastUsedAmmo));
+			if (animProgress < 0.3f)
+				Dust.NewDustPerfect(itemPosition + new Vector2(42, -8 * player.direction).RotatedBy(itemRotation), DustID.Smoke, -Vector2.UnitY + Main.rand.NextVector2Circular(0.3f, 0.3f), 250, default, 3f);
 
-			SoundEngine.PlaySound(Survivalist.BreakOpen, breakPosition);
+			if (animProgress > 0.2f && !_reloadEffects[0])
+			{
+				Vector2 breakPosition = itemPosition + new Vector2(12f, 2f).RotatedBy(itemRotation);
+				Vector2 breakVelocity = -Vector2.UnitY - Vector2.UnitX * player.direction;
 
-			_reloadEffects[0] = true;
+				for (int i = 0; i < 3; i++)
+				{
+					Dust.NewDustPerfect(breakPosition + Main.rand.NextVector2Circular(15, 15), DustID.Torch, breakVelocity * Main.rand.NextFloat(2f) + Main.rand.NextVector2Circular(0.5f, 0.5f), 0, default, Main.rand.NextFloat(3f)).noGravity = true;
+					Dust.NewDustPerfect(breakPosition + Main.rand.NextVector2Circular(15, 15), DustID.Torch, breakVelocity * Main.rand.NextFloat(2f) + Main.rand.NextVector2Circular(0.5f, 0.5f), 0, default, Main.rand.NextFloat(2f));
+
+					ParticleRenderers.OverPlayers.Add(new CompositeSmoke(breakPosition + Main.rand.NextVector2Circular(5, 5), breakVelocity + Main.rand.NextVector2Circular(0.25f, 0.25f), Color.Black * 0.5f, 65)
+					{
+						Variant = CompositeSmoke.SmallVariant
+					});
+
+					ParticleRenderers.OverPlayers.Add(new CompositeSmoke(breakPosition + Main.rand.NextVector2Circular(5, 5), breakVelocity + Main.rand.NextVector2Circular(0.25f, 0.25f), Color.DarkGray * 0.5f, 45));
+				}
+
+				for (int i = 0; i < 2; i++)
+					ParticleRenderers.OverPlayers.Add(new ShotgunShellParticle(breakPosition, -Vector2.UnitY * Main.rand.NextFloat(3f, 6f) - Vector2.UnitX * player.direction * Main.rand.NextFloat(1.5f, 3f), 1f, 120, lastUsedAmmo));
+
+				SoundEngine.PlaySound(Survivalist.BreakOpen, breakPosition);
+
+				_reloadEffects[0] = true;
+			}
+
+			if (animProgress > 0.55f && !_reloadEffects[1])
+			{
+				SoundEngine.PlaySound(ShellLoadSound);
+
+				armPullbackTimer = MAX_ARM_PULLBACK_TIMER;
+				_reloadEffects[1] = true;
+			}
+
+			if (animProgress > 0.7f && !_reloadEffects[2])
+			{
+				SoundEngine.PlaySound(ShellLoadSound);
+
+				armPullbackTimer = MAX_ARM_PULLBACK_TIMER;
+				_reloadEffects[2] = true;
+			}
+
+			if (animProgress > 0.9f && !_reloadEffects[3])
+			{
+				SoundEngine.PlaySound(EmptyMagazineSound, player.Center);
+				_reloadEffects[3] = true;
+			}
+
+			ItemVisualHelpers.CleanHoldStyle(player, itemRotation, itemPosition, new(62, 22), new(-24, -2), true, false, true);
 		}
+		else if (player.ItemAnimationActive)
+			ItemVisualHelpers.SetGunUseStyle(player, Item, ReloadInfo.LastDirection, -12, EaseFunction.EaseQuinticIn, EaseFunction.EaseOutBack(), new(62, 22), new(-24, -2));
 
-		if (animProgress > 0.55f && !_reloadEffects[1])
-		{
-			SoundEngine.PlaySound(ShellLoadSound);
-
-			armPullbackTimer = MAX_ARM_PULLBACK_TIMER;
-			_reloadEffects[1] = true;
-		}
-
-		if (animProgress > 0.7f && !_reloadEffects[2])
-		{
-			SoundEngine.PlaySound(ShellLoadSound);
-
-			armPullbackTimer = MAX_ARM_PULLBACK_TIMER;
-			_reloadEffects[2] = true;
-		}
-
-		if (animProgress > 0.9f && !_reloadEffects[3])
-		{
-			SoundEngine.PlaySound(EmptyMagazineSound, player.Center);
-			_reloadEffects[3] = true;
-		}
 	}
 
 	public override void ItemFrame(Player player, bool inUse)
 	{
-		if (!ReloadInfo.IsReloading(player))
-			return;
-
-		float shootRotation = ReloadInfo.LastRotation;
-		float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
-
-		float rotation = shootRotation * player.gravDir - 1.5707964f;
-		float frontArmRotation = shootRotation * player.gravDir - 1.5707964f;
-
-		Player.CompositeArmStretchAmount frontStretch = Player.CompositeArmStretchAmount.ThreeQuarters;
-
-		const float kickback = -0.35f;
-		const float lowerRotation = 0.6f;
-		const float endRotation = -0.05f;
-
-		if (animProgress < 0.35f)
+		if (ReloadInfo.IsReloading(player))
 		{
-			if (animProgress < 0.1f)
+			float shootRotation = ReloadInfo.LastRotation + MathHelper.Pi;
+			float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
+
+			float rotation = shootRotation * player.gravDir + MathHelper.PiOver2;
+			float frontArmRotation = shootRotation * player.gravDir + MathHelper.PiOver2;
+
+			Player.CompositeArmStretchAmount frontStretch = Player.CompositeArmStretchAmount.ThreeQuarters;
+
+			const float kickback = -0.35f;
+			const float lowerRotation = 0.6f;
+			const float endRotation = -0.05f;
+
+			if (animProgress < 0.35f)
 			{
-				float lerper = animProgress / 0.1f;
-				rotation += MathHelper.Lerp(0f, kickback, EaseFunction.EaseCircularOut.Ease(lerper)) * player.direction;
-				frontArmRotation += MathHelper.Lerp(0f, kickback, EaseFunction.EaseCircularOut.Ease(lerper)) * player.direction;
+				if (animProgress < 0.1f)
+				{
+					float lerper = animProgress / 0.1f;
+					rotation += MathHelper.Lerp(0f, kickback, EaseFunction.EaseCircularOut.Ease(lerper)) * player.direction;
+					frontArmRotation += MathHelper.Lerp(0f, kickback, EaseFunction.EaseCircularOut.Ease(lerper)) * player.direction;
+				}
+				else
+				{
+					float lerper = (animProgress - 0.1f) / 0.25f;
+					rotation += MathHelper.Lerp(kickback, lowerRotation, EaseFunction.EaseCircularInOut.Ease(lerper)) * player.direction;
+					frontArmRotation -= 0.15f * player.direction;
+				}
 			}
 			else
 			{
-				float lerper = (animProgress - 0.1f) / 0.25f;
-				rotation += MathHelper.Lerp(kickback, lowerRotation, EaseFunction.EaseCircularInOut.Ease(lerper)) * player.direction;
-				frontArmRotation -= 0.15f * player.direction;
+				if (animProgress > 0.75f)
+				{
+					frontStretch = Player.CompositeArmStretchAmount.None;
+					if (animProgress > 0.85f)
+						frontStretch = Player.CompositeArmStretchAmount.Full;
+
+					float lerper = (animProgress - 0.75f) / 0.25f;
+					rotation += MathHelper.Lerp(lowerRotation, endRotation, EaseFunction.EaseInOutBack(3f).Ease(lerper)) * player.direction;
+				}
+				else
+				{
+					frontStretch = Player.CompositeArmStretchAmount.Quarter;
+					frontArmRotation -= 0.15f * player.direction;
+					rotation += lowerRotation * player.direction;
+				}
 			}
-		}
-		else
-		{
-			if (animProgress > 0.75f)
+
+			if (armPullbackTimer > 0)
 			{
-				frontStretch = Player.CompositeArmStretchAmount.None;
-				if (animProgress > 0.85f)
-					frontStretch = Player.CompositeArmStretchAmount.Full;
+				float interpolant = 1f - armPullbackTimer / (float)MAX_ARM_PULLBACK_TIMER;
+				int armType = (int)MathHelper.Lerp(0, 3, interpolant);
 
-				float lerper = (animProgress - 0.75f) / 0.25f;
-				rotation += MathHelper.Lerp(lowerRotation, endRotation, EaseFunction.EaseInOutBack(3f).Ease(lerper)) * player.direction;
+				// Because why would Player.CompositeArmStretchAmount be in order?
+				switch (armType)
+				{
+					case 0:
+						frontStretch = Player.CompositeArmStretchAmount.Full; break;
+					case 1:
+						frontStretch = Player.CompositeArmStretchAmount.ThreeQuarters; break;
+					case 2:
+						frontStretch = Player.CompositeArmStretchAmount.Quarter; break;
+					case 3:
+						frontStretch = Player.CompositeArmStretchAmount.None; break;
+				}
+
+				armPullbackTimer--;
 			}
-			else
-			{
-				frontStretch = Player.CompositeArmStretchAmount.Quarter;
-				frontArmRotation -= 0.15f * player.direction;
-				rotation += lowerRotation * player.direction;
-			}
+
+			player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, rotation);
+			player.SetCompositeArmFront(true, frontStretch, frontArmRotation);
 		}
-
-		if (armPullbackTimer > 0)
-		{
-			float interpolant = 1f - armPullbackTimer / (float)MAX_ARM_PULLBACK_TIMER;
-			int armType = (int)MathHelper.Lerp(0, 3, interpolant);
-
-			// Because why would Player.CompositeArmStretchAmount be in order?
-			switch (armType)
-			{
-				case 0:
-					frontStretch = Player.CompositeArmStretchAmount.Full; break;
-				case 1:
-					frontStretch = Player.CompositeArmStretchAmount.ThreeQuarters; break;
-				case 2:
-					frontStretch = Player.CompositeArmStretchAmount.Quarter; break;
-				case 3:
-					frontStretch = Player.CompositeArmStretchAmount.None; break;
-			}
-
-			armPullbackTimer--;
-		}
-
-		player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, rotation);
-		player.SetCompositeArmFront(true, frontStretch, frontArmRotation);
+		else if (player.ItemAnimationActive)
+			ItemVisualHelpers.SetGunUseItemFrame(player, ReloadInfo.LastDirection, ReloadInfo.LastRotation + MathHelper.Pi, -0.25f, EaseFunction.EaseQuinticIn, EaseFunction.EaseOutBack());
 	}
 
 	public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
 	{
 		Player player = drawInfo.drawPlayer;
-		Vector2 origin = new(2, 18);
 
 		if (ReloadInfo.IsReloading(player))
 		{
-			Rectangle handleSource = drawData.texture.Frame(1, 3, 0, 1, 0, -2);
-			Rectangle barrelSource = drawData.texture.Frame(1, 3, 0, 2, 0, -2);
+			Rectangle handleSource = drawData.texture.Frame(1, 3, 0, 1);
+			Rectangle barrelSource = drawData.texture.Frame(1, 3, 0, 2);
 
 			float animationProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
 			float maxRotation = 1.1f * drawInfo.drawPlayer.direction;
@@ -337,20 +343,27 @@ public class Heirloom : ReloadableItem
 				barrelRot += MathHelper.Lerp(maxRotation, 0, lerp);
 			}
 
-			Vector2 centerOrigin = new(24, 14);
-			Vector2 offset = new Vector2(22 * player.direction, -4).RotatedBy(drawData.rotation);
+			Vector2 hinge = new(26f, 10f); // hinge point on the item sprite for the barrels rotation
 
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = handleSource }, player, origin, out _));
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = barrelSource, rotation = barrelRot }, player, centerOrigin, out _, offset: offset));
+			Vector2 barrelOrigin = drawData.effect == SpriteEffects.FlipHorizontally
+				? new Vector2(barrelSource.Width - hinge.X, hinge.Y)
+				: hinge;
+
+			Vector2 barrelOffset = ((barrelOrigin - drawData.origin) * drawData.scale).RotatedBy(drawData.rotation);
+
+			drawInfo.DrawDataCache.Add(GetHeldData(drawData, player) with { sourceRect = handleSource });
+			drawInfo.DrawDataCache.Add(GetHeldData(drawData, player) with
+			{
+				sourceRect = barrelSource,
+				position = drawData.position + barrelOffset,
+				origin = barrelOrigin,
+				rotation = barrelRot
+			});
+
+			return false;
 		}
 		else if (player.ItemAnimationActive)
-		{
-			Rectangle source = drawData.texture.Frame(1, 3, 0, 0, 0, -2);
-			float progress = 1f - player.itemAnimation / (float)player.itemAnimationMax;
-
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = source }, player, origin, out float armRotation, new Recoil(EaseFunction.CompoundEase([EaseFunction.EaseCubicOut, EaseFunction.EaseSine]), 3, 1), new Vector2(10 * Math.Min(progress * 4, 1) - 10, 0).RotatedBy(drawData.rotation)));
-			player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRotation);
-		}
+			drawInfo.DrawDataCache.Add(GetHeldData(drawData, player));
 
 		return false;
 	}

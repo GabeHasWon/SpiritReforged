@@ -4024,7 +4024,7 @@ GameHuntingKit: {
 }
 
 Slug: {
-	// DisplayName: Slug
+	// DisplayName: Slug Round
 	/* Tooltip:
 		'''
 		Fires a single powerful slug
