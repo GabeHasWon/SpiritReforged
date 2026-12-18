@@ -318,6 +318,8 @@ public class Muramasa : ModItem, IDrawHeld
 
 	public override bool AltFunctionUse(Player player) => player.GetModPlayer<DashSwordPlayer>().HasDashCharge;
 
+	public override bool MeleePrefix() => true;
+
 	public override bool? UseItem(Player player)
 	{
 		if (player.altFunctionUse == 2 && player.TryGetModPlayer(out MuramasaEnchantPlayer enchantPlayer))

@@ -192,6 +192,8 @@ public class BlackBlade : ModItem, IDrawHeld
 
 	public override bool AltFunctionUse(Player player) => player.GetModPlayer<DashSwordPlayer>().HasDashCharge;
 
+	public override bool MeleePrefix() => true;
+
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
 		_swingArc = _swingArc switch

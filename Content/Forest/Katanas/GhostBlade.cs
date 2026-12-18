@@ -154,6 +154,8 @@ public class GhostBlade : ModItem, IDrawHeld
 
 	public override bool AltFunctionUse(Player player) => player.ownedProjectileCounts[ModContent.ProjectileType<GhostShuriken>()] == 0;
 
+	public override bool MeleePrefix() => true;
+
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
 		if (player.altFunctionUse == 2)
