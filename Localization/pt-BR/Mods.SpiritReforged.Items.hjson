@@ -3937,18 +3937,17 @@ SavannaPlanterBoxItem: {
 }
 
 TrellisAshwoodItem: {
-	// DisplayName: Trellis Ashwood Item
-	// Tooltip: ""
+	// DisplayName: Ash Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
 TrellisDynastyWoodItem: {
-	// DisplayName: Trellis Dynasty Wood Item
-	// Tooltip: ""
+	// DisplayName: Dynasty Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
 TrellisTwoAshwoodItem: {
-	// DisplayName: Trellis Two Ashwood Item
-	// DisplayName: Lush Wood Trellis
+	// DisplayName: Crossed Ash Wood Trellis
 	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
@@ -4029,7 +4028,10 @@ SuperExtendoMags: {
 }
 
 TrellisTwoDynastyWoodItem: {
-	// DisplayName: Trellis Two Dynasty Wood Item
+	// DisplayName: Crossed Dynasty Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
 Lumberjack: {
 	// DisplayName: Lumberjack
 	// Tooltip: ""
