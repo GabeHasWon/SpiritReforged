@@ -142,7 +142,7 @@ public class ShotgunGlobalItem : GlobalItem
 			//Vector2 shellPos = position + new Vector2(item.width / 2, -8 * player.direction).RotatedBy(velocity.ToRotation());
 
 			for (int i = 0; i < Math.Max(ammoStats.GetShotCount(player, itemStats), 1); i++)
-				projectiles.Add(ammo.OnShoot(item, player, source, position, velocity.RotatedByRandom(ammoStats.GetShotSpread(player, itemStats)), type, damage, knockback, i));
+				projectiles.Add(ammo.OnShoot(item, player, source, position, velocity, type, damage, knockback, i));
 
 			//ParticleRenderers.OverPlayers.Add(new ShotgunShellParticle(shellPos,
 			//	-Vector2.Normalize(velocity) * Main.rand.NextFloat(3f, 5f) - Vector2.UnitY * Main.rand.NextFloat(2f), 1f, 60, ammo));

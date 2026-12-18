@@ -7,6 +7,7 @@ using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Forest.Survivalist;
 using SpiritReforged.Content.Particles;
+using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.Graphics.Renderers;
@@ -57,7 +58,7 @@ public class Pepperbox : ReloadableItem
 
 	public static readonly SoundStyle MiniFire = new("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunMini", 3);
 
-	public override IReloadable.MagazineInfo Magazine => new(3, 90);
+	public override IReloadable.MagazineInfo Magazine => new(4, 120);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Shell);
 
@@ -112,53 +113,103 @@ public class Pepperbox : ReloadableItem
 
 	public override void ItemStyle(Player player, Rectangle heldItemFrame, bool inUse)
 	{
-		if (!ReloadInfo.IsReloading(player))
-			return;
-
-		float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.ReloadDuration;
-		float itemRotation = player.compositeBackArm.rotation + 1.5707964f * player.gravDir;
-		Vector2 itemPosition = player.MountedCenter;
-
-		if (animProgress < 0.15f)
+		if (ReloadInfo.IsReloading(player))
 		{
-			float lerper = animProgress / 0.15f;
-			itemPosition += itemRotation.ToRotationVector2() * MathHelper.Lerp(-4f, -8f, EaseFunction.EaseCircularInOut.Ease(lerper));
-		}
-		else
-		{
-			if (animProgress < 0.75f)
+			float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
+			float itemRotation = ReloadRotation(player, animProgress) + MathHelper.PiOver2 * player.gravDir;
+
+			if (animProgress <= 0f && !player.compositeBackArm.enabled)
+				itemRotation = ReloadInfo.LastRotation;
+
+			Vector2 itemPosition = player.MountedCenter;
+
+			int direction = ReloadInfo.LastDirection;
+
+			if (animProgress < 0.15f)
 			{
-				itemPosition += itemRotation.ToRotationVector2() * -8f;
+				float lerper = animProgress / 0.15f;
+				itemPosition += itemRotation.ToRotationVector2() * MathHelper.Lerp(-4f, -8f, EaseFunction.EaseCircularInOut.Ease(lerper));
 			}
 			else
 			{
-				float lerper = (animProgress - 0.75f) / 0.25f;
-				itemPosition += itemRotation.ToRotationVector2() * MathHelper.Lerp(-8f, -2f, EaseFunction.EaseCircularInOut.Ease(lerper));
+				if (animProgress < 0.75f)
+				{
+					itemPosition += itemRotation.ToRotationVector2() * -8f;
+				}
+				else
+				{
+					float lerper = (animProgress - 0.75f) / 0.25f;
+					itemPosition += itemRotation.ToRotationVector2() * MathHelper.Lerp(-8f, -2f, EaseFunction.EaseCircularInOut.Ease(lerper));
+				}
 			}
-		}
 
-		if (animProgress > 0.2f && !_spawnedReloadDust)
-		{
-			Vector2 breakPosition = itemPosition + new Vector2(12f, -8f).RotatedBy(itemRotation);
-			Vector2 breakVelocity = -Vector2.UnitY - Vector2.UnitX * player.direction;
-
-			for (int i = 0; i < 2; i++)
+			if (animProgress > 0.2f && !_spawnedReloadDust)
 			{
-				Dust.NewDustPerfect(breakPosition + Main.rand.NextVector2Circular(15, 15), DustID.Torch, breakVelocity + Main.rand.NextVector2Circular(0.5f, 0.5f), 0, default, Main.rand.NextFloat(1.5f)).noGravity = true;
+				Vector2 breakPosition = itemPosition + new Vector2(12f, -8f * direction).RotatedBy(itemRotation);
+				Vector2 breakVelocity = -Vector2.UnitY - Vector2.UnitX * direction;
 
-				ParticleRenderers.OverPlayers.Add(new CompositeSmoke(breakPosition + Main.rand.NextVector2Circular(5, 5), breakVelocity + Main.rand.NextVector2Circular(0.25f, 0.25f), Color.AntiqueWhite * 0.25f, 45)
-				{ Variant = CompositeSmoke.SmallVariant });
+				for (int i = 0; i < 2; i++)
+				{
+					Dust.NewDustPerfect(breakPosition + Main.rand.NextVector2Circular(15, 15), DustID.Torch, breakVelocity + Main.rand.NextVector2Circular(0.5f, 0.5f), 0, default, Main.rand.NextFloat(1.5f)).noGravity = true;
+
+					ParticleRenderers.OverPlayers.Add(new CompositeSmoke(breakPosition + Main.rand.NextVector2Circular(5, 5), breakVelocity + Main.rand.NextVector2Circular(0.25f, 0.25f), Color.AntiqueWhite * 0.5f, 45)
+					{
+						Variant = CompositeSmoke.SmallVariant
+					});
+				}
+
+				SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/ShotgunOpen"), breakPosition); //CACHE ME
+
+				_spawnedReloadDust = true;
 			}
 
-			SoundEngine.PlaySound(Survivalist.BreakOpen, breakPosition);
-			_spawnedReloadDust = true;
+			ItemVisualHelpers.CleanHoldStyle(player, itemRotation, itemPosition, new(52, 24), new(-24, -2), true, false, true);
 		}
+		else if (player.ItemAnimationActive)
+			ItemVisualHelpers.SetGunUseStyle(player, Item, ReloadInfo.LastDirection, -6, EaseFunction.EaseQuinticIn, EaseFunction.EaseOutBack(), new(52, 24), new(-24, -2));
+
+	}
+
+	public override void ItemFrame(Player player, bool inUse)
+	{
+		if (ReloadInfo.IsReloading(player))
+		{
+			float animProgress = 1f - ReloadInfo.reloadTime / (float)Magazine.GetReloadDuration(player);
+
+			float rotation = ReloadRotation(player, animProgress);
+			float frontArmRotation = (ReloadInfo.LastRotation + MathHelper.Pi) * player.gravDir + MathHelper.PiOver2;
+
+			Player.CompositeArmStretchAmount frontStretch = Player.CompositeArmStretchAmount.Full;
+
+			int direction = ReloadInfo.LastDirection;
+
+			if (animProgress < 0.25f)
+			{
+				if (animProgress < 0.1f)
+				{
+					float lerper = animProgress / 0.1f;
+					frontArmRotation += MathHelper.Lerp(0f, -0.15f, EaseFunction.EaseCircularOut.Ease(lerper)) * player.direction;
+				}
+				else
+					frontArmRotation -= 0.15f * direction;
+			}
+			else if (animProgress < 0.75f)
+			{
+				frontStretch = Player.CompositeArmStretchAmount.Quarter;
+
+				frontArmRotation -= 0.15f * direction;
+			}
+
+			player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, rotation);
+			player.SetCompositeArmFront(true, frontStretch, frontArmRotation);
+		}
+		else if (player.ItemAnimationActive)
+			ItemVisualHelpers.SetGunUseItemFrame(player, ReloadInfo.LastDirection, ReloadInfo.LastRotation + MathHelper.Pi, -0.15f, EaseFunction.EaseQuinticIn, EaseFunction.EaseOutBack());
 	}
 
 	public override bool ModifyItemDraw(ref PlayerDrawSet drawInfo, ref DrawData drawData, ref DrawData? coloredDrawData, ref DrawData? glowMaskDrawData)
 	{
 		Player player = drawInfo.drawPlayer;
-		Vector2 origin = new(-4, 20);
 
 		if (ReloadInfo.IsReloading(player))
 		{
@@ -184,24 +235,62 @@ public class Pepperbox : ReloadableItem
 				barrelRot += MathHelper.Lerp(maxRotation, 0, lerp);
 			}
 
-			Vector2 offset = new Vector2(18 * player.direction, -7).RotatedBy(drawData.rotation);
+			Vector2 hinge = new(22f, 8f); // hinge point on the item sprite for the barrels rotation
 
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = handleSource }, player, origin, out float armRotation));
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = barrelSource, rotation = barrelRot }, player, barrelSource.Size() / 2, out _, offset: offset));
+			Vector2 barrelOrigin = drawData.effect == SpriteEffects.FlipHorizontally
+				? new Vector2(barrelSource.Width - hinge.X, hinge.Y)
+				: hinge;
 
-			player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRotation);
+			Vector2 barrelOffset = ((barrelOrigin - drawData.origin) * drawData.scale).RotatedBy(drawData.rotation);
+
+			drawInfo.DrawDataCache.Add(GetHeldData(drawData, player) with { sourceRect = handleSource });
+			drawInfo.DrawDataCache.Add(GetHeldData(drawData, player) with
+			{
+				sourceRect = barrelSource,
+				position = drawData.position + barrelOffset,
+				origin = barrelOrigin,
+				rotation = barrelRot
+			});
 
 			return false;
 		}
 		else if (player.ItemAnimationActive)
-		{
-			float progress = 1f - player.itemAnimation / (float)player.itemAnimationMax;
-			Rectangle mainSource = drawData.texture.Frame(1, 3, 0, 0, 0, -2);
-
-			drawInfo.DrawDataCache.Add(GetDrawHeld(drawData with { sourceRect = mainSource }, player, origin, out float armRotation, new Recoil(EaseFunction.CompoundEase([EaseFunction.EaseCubicOut, EaseFunction.EaseSine]), 3, 1), new Vector2(10 * Math.Min(progress * 4, 1) - 10, 0).RotatedBy(drawData.rotation)));
-			player.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, armRotation);
-		}
+			return true;
 
 		return false;
+	}
+
+	private float ReloadRotation(Player player, float animProgress)
+	{
+		float shootRotation = ReloadInfo.LastRotation + MathHelper.Pi;
+		float rotation = shootRotation * player.gravDir + 1.5707964f;
+
+		int direction = ReloadInfo.LastDirection;
+
+		if (animProgress < 0.25f)
+		{
+			if (animProgress < 0.1f)
+			{
+				float lerper = animProgress / 0.1f;
+				rotation += MathHelper.Lerp(0f, -0.15f, EaseFunction.EaseCircularOut.Ease(lerper)) * direction;
+			}
+			else
+			{
+				float lerper = (animProgress - 0.1f) / 0.15f;
+				rotation += MathHelper.Lerp(-0.15f, 0.25f, EaseFunction.EaseCircularInOut.Ease(lerper)) * direction;
+			}
+		}
+		else
+		{
+			if (animProgress > 0.75f)
+			{
+				float lerper = (animProgress - 0.75f) / 0.25f;
+				rotation += MathHelper.Lerp(0.25f, 0f, EaseFunction.EaseInOutBack().Ease(lerper)) * direction;
+			}
+			else
+				rotation += 0.25f * player.direction;
+		}
+
+		return rotation;
 	}
 }

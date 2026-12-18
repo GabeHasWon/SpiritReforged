@@ -27,24 +27,24 @@ public class SaltShot : ModItem, IShotgunAmmo
 
 	public Projectile OnShoot(Item item, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int type, int damage, float knockback, int index)
 	{
-		if (index == 0)
-			velocity = position.DirectionTo(Main.MouseWorld) * velocity.Length(); //Remove all spread from the first shot
+		if (index > 0)
+			velocity = velocity.RotatedByRandom(Modifiers.GetShotSpread(player) * 1.25f); // if we arent the first shot, apply spread
 
 		for (int x = 0; x < 2; x++)
 		{
-			ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(position, velocity.RotatedByRandom(0.2f) * Main.rand.NextFloat(0.5f), Color.LightPink * 0.2f, Main.rand.NextFloat(0.01f, 0.04f), EaseFunction.EaseCubicOut, 60)
+			ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(position, Vector2.Normalize(velocity).RotatedByRandom(0.2f) * Main.rand.NextFloat(0.5f), Color.LightPink * 0.2f, Main.rand.NextFloat(0.01f, 0.04f), EaseFunction.EaseCubicOut, 60)
 			{
 				Pixellate = true,
 				PixelDivisor = 2,
 			});
 
-			ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(position, velocity.RotatedByRandom(0.25f) * Main.rand.NextFloat(0.65f), Color.WhiteSmoke * 0.1f, Main.rand.NextFloat(0.02f, 0.06f), EaseFunction.EaseCubicOut, 85)
+			ParticleRenderers.UnderProjectiles.Add(new SmokeCloud(position, Vector2.Normalize(velocity).RotatedByRandom(0.25f) * Main.rand.NextFloat(0.65f), Color.WhiteSmoke * 0.1f, Main.rand.NextFloat(0.02f, 0.06f), EaseFunction.EaseCubicOut, 85)
 			{
 				Pixellate = true,
 				PixelDivisor = 3,
 			});
 
-			Dust.NewDustPerfect(position, DustID.WhiteTorch, velocity.RotatedByRandom(Modifiers.GetShotSpread(player) * 1.25f) * Main.rand.NextFloat(1f, 2f), 0, default, Main.rand.NextFloat(2f)).noGravity = true;
+			Dust.NewDustPerfect(position, DustID.WhiteTorch, Vector2.Normalize(velocity) * Main.rand.NextFloat(1f, 2f), 0, default, Main.rand.NextFloat(2f)).noGravity = true;
 		}
 
 		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<SaltShotProjectile>(), damage, knockback, player.whoAmI);

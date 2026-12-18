@@ -91,7 +91,7 @@ public class Heirloom : ReloadableItem
 			damage = (int)(damage * 0.94f); // 6% decrease in damage
 			player.velocity -= direction * 5f;
 
-			ScreenshakeHelper.Shake(player.Center, -velocity, 4, 2, 10);
+			ScreenshakeHelper.Shake(player.Center, -direction * 2, 8, 2, 10);
 			SoundEngine.PlaySound(Blunderbuss.Fire2, position);
 
 			for (int i = 0; i < fullCapacity; i++)

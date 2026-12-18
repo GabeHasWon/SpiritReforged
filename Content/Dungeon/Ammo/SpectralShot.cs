@@ -27,8 +27,8 @@ public class SpectralShot : ModItem, IShotgunAmmo
 
 	public Projectile OnShoot(Item item, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int type, int damage, float knockback, int index)
 	{
-		if (index == 0)
-			velocity = position.DirectionTo(Main.MouseWorld) * velocity.Length(); //Remove all spread from the first shot
+		if (index > 0)
+			velocity = velocity.RotatedByRandom(Modifiers.GetShotSpread(player) * 1.25f); // if we arent the first shot, apply spread
 
 		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<SpectralShotProjectile>(), damage, knockback, player.whoAmI);
 	}

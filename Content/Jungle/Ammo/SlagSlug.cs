@@ -18,15 +18,15 @@ public class SlagSlug : ModItem, IShotgunAmmo
 	public Projectile OnShoot(Item item, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int type, int damage, float knockback, int index)
 	{
 		damage = (int)(damage * (1f + (Modifiers.GetShotCount(player) - 1) * 0.1f)); //Provide a 10% damage increase for every shot after the first
-		float spread = Modifiers.GetShotSpread(player) * 0.05f; // slugs are very accurate, 5% of spread
-		Vector2 inateVelocity = velocity = position.DirectionTo(PlayerMouseHandler.GetMouse(player.whoAmI)) * velocity.Length(); //Velocity unaffected by spread
+		float spread = Modifiers.GetShotSpread(player);
+		velocity = velocity.RotatedByRandom(spread);
 
 		for (int i = 0; i < 5; i++)
 		{
 			for (int x = 0; x < 2; x++)
-				Dust.NewDustPerfect(position, DustID.VenomStaff, inateVelocity.RotatedByRandom(spread) * Main.rand.NextFloat(1, 2), 0, default, Main.rand.NextFloat(3.5f)).noGravity = true;
+				Dust.NewDustPerfect(position, DustID.VenomStaff, velocity.RotatedByRandom(spread) * Main.rand.NextFloat(1, 2), 0, default, Main.rand.NextFloat(3.5f)).noGravity = true;
 
-			Dust.NewDustPerfect(position + inateVelocity, DustID.Venom, Vector2.Normalize(inateVelocity).RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f)).noGravity = true;
+			Dust.NewDustPerfect(position + velocity, DustID.Venom, Vector2.Normalize(velocity).RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f)).noGravity = true;
 		}
 
 		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(1.25f, 1.5f), ModContent.ProjectileType<SlagSlugProjectile>(), damage, knockback, player.whoAmI);

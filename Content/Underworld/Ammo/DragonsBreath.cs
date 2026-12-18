@@ -30,11 +30,11 @@ public class DragonsBreath : ModItem, IShotgunAmmo
 
 	public Projectile OnShoot(Item item, Player player, IEntitySource source, Vector2 position, Vector2 velocity, int type, int damage, float knockback, int index)
 	{
-		if (index == 0)
-			velocity = position.DirectionTo(Main.MouseWorld) * velocity.Length(); //Remove all spread from the first shot
+		if (index > 0)
+			velocity = velocity.RotatedByRandom(Modifiers.GetShotSpread(player) * 1.25f); // if we arent the first shot, apply spread
 
 		for (int x = 0; x < 6; x++)
-			Dust.NewDustPerfect(position, DustID.Torch, velocity.RotatedByRandom(Modifiers.GetShotSpread(player) * 1.25f) * Main.rand.NextFloat(1f, 2f), 0, default, Main.rand.NextFloat(1.5f)).noGravity = true;
+			Dust.NewDustPerfect(position, DustID.Torch, velocity * Main.rand.NextFloat(1f, 2f), 0, default, Main.rand.NextFloat(1.5f)).noGravity = true;
 
 		Dust.NewDustPerfect(position + velocity, DustID.Smoke, velocity.RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
 
