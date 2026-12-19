@@ -4055,6 +4055,11 @@ AvariceRing: {
 		''' */
 }
 
+ScarabStaff: {
+	// DisplayName: Scarab Staff
+	// Tooltip: ""
+}
+
 BlackBlade: {
 	// DisplayName: Black Blade
 	/* Tooltip:

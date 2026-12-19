@@ -200,6 +200,11 @@ ClockworkCog_Buff: {
 	// Description: The tiny cog fights for you!
 }
 
+DungBeetleMinion_Buff: {
+	// DisplayName: Dung Beetle
+	// Description: A friendly dung beetle fights for you!
+}
+
 Vajra_Buff: {
 	// DisplayName: Vajra Lightning
 	// Description: Mods.SpiritReforged.Buffs.Vajra_Buff.Description
