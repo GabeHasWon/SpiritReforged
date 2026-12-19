@@ -11,6 +11,8 @@ namespace SpiritReforged.Content.Desert;
 public class Stryker : ReloadableItem
 {
 	public float SHOOT_SPREAD = 0f;
+	public float MAX_SPREAD = 0.1f;
+
 	public override IReloadable.MagazineInfo Magazine => new(12, Item.useTime * 13);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Dart);
@@ -29,16 +31,17 @@ public class Stryker : ReloadableItem
 	public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
 	{
 		velocity *= Main.rand.NextFloat(0.9f, 1.1f);
-		velocity.Y -= SHOOT_SPREAD * 5;
+		velocity = velocity.RotatedBy(SHOOT_SPREAD * 5 * -player.direction);
 	}
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
+		float rotation = velocity.ToRotation();
 		var unit = Vector2.Normalize(velocity);
 		float distance = 30;
-		Vector2 projPosition = position + new Vector2(18, 3 * player.direction).RotatedBy(velocity.ToRotation()).RotatedBy(player.direction * -MathHelper.PiOver2);
+		Vector2 projPosition = position + new Vector2(18, 3 * player.direction).RotatedBy(rotation).RotatedBy(player.direction * -MathHelper.PiOver2);
 
-		ParticleRenderers.UnderProjectiles.Add(new SmokeCircleParticle(projPosition + unit * distance, unit, Color.DimGray, .25f, unit.ToRotation(), 20));
+		ParticleRenderers.UnderProjectiles.Add(new SmokeCircleParticle(projPosition + unit * distance, unit, Color.DimGray, .25f, rotation, 20));
 
 		Dust.NewDustPerfect(projPosition + unit * distance + Main.rand.NextVector2Unit() * Main.rand.NextFloat(20f),
 			DustID.Sand, unit * Main.rand.NextFloat(), 140, default, Main.rand.NextFloat(0.25f, 0.65f));
@@ -59,7 +62,7 @@ public class Stryker : ReloadableItem
 
 	public override bool? UseItem(Player player)
 	{
-		SHOOT_SPREAD = MathHelper.Lerp(0f, 1f, SHOOT_SPREAD + 0.25f);
+		SHOOT_SPREAD = MathHelper.Lerp(SHOOT_SPREAD, MAX_SPREAD, 0.2f);
 		return null;
 	}
 
