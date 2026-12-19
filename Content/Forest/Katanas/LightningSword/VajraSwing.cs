@@ -166,7 +166,7 @@ public class VajraSwing : SwungProjectile, IDrawPixelated
 	public override float GetRotation(out float armRotation, out Player.CompositeArmStretchAmount stretch)
 	{
 		float value = GetAbsoluteAngle();
-		armRotation = value - 1.57f;
+		armRotation = value - MathHelper.PiOver2;
 		stretch = ProgressiveStretch();
 
 		return value + 0.5f * Progress * SwingDirection;

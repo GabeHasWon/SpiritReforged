@@ -27,7 +27,7 @@ internal class ModifyNPCData : GlobalNPC
 	{
 		foreach (var entry in pool)
 		{
-			if (ReplacementSystem.ItemToReplacement.ContainsKey(entry.Key))
+			if (ReplacementSystem.NPCToReplacement.ContainsKey(entry.Key))
 				pool[entry.Key] = 0f; //Disable spawn
 		}
 	}

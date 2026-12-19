@@ -56,7 +56,7 @@ public class GhostBlade : ModItem, IDrawHeld
 
 						Projectile.Kill();
 						Projectile.netUpdate = true;
-					} //Split mod
+					} //Split
 				}
 			}
 

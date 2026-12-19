@@ -53,18 +53,6 @@ public class RoninSheath : ModItem, IFlagged
 
 	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Math.Round(Cooldown * 100), Math.Round(Damage * 100));
 
-	/*public override void Load() => On_Player.ItemIsVisuallyIncompatible += PreventItemDisplay;
-
-	private static bool PreventItemDisplay(On_Player.orig_ItemIsVisuallyIncompatible orig, Player self, Item item)
-	{
-		bool value = orig(self, item);
-
-		if (item.type == ModContent.ItemType<RoninSheath>())
-			value = TryGetKatanaDisplay(self, out _);
-
-		return value;
-	}*/ //HIDE DRAW LAYER
-
 	public override void SetDefaults()
 	{
 		Item.width = 30;
