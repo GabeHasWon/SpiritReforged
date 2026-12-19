@@ -4068,6 +4068,11 @@ AvariceRing: {
 		''' */
 }
 
+ScarabStaff: {
+	// DisplayName: Scarab Staff
+	// Tooltip: ""
+}
+
 StonemasonGreatshield: {
 	// DisplayName: Stonemason Greatshield
 	// Tooltip: ""
