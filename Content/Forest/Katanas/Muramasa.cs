@@ -4,6 +4,7 @@ using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
 using SpiritReforged.Common.ModCompat.Replacement;
+using SpiritReforged.Common.Multiplayer;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.VerletChains;
@@ -23,8 +24,17 @@ public class Muramasa : ModItem, IDrawHeld
 	{
 		public bool enchanted;
 
+		public override void SyncPlayer(int toWho, int fromWho, bool newPlayer) => MultiplayerLoader.Send(nameof(SyncEnchantedState), toWho, fromWho, (byte)Player.whoAmI, enchanted);
+
 		public override void SaveData(TagCompound tag) => tag[nameof(enchanted)] = enchanted;
 		public override void LoadData(TagCompound tag) => enchanted = tag.GetBool(nameof(enchanted));
+
+		[NetSynced(true)]
+		public static void SyncEnchantedState(byte playerWhoAmI, bool value)
+		{
+			if (Main.player[playerWhoAmI].TryGetModPlayer(out MuramasaEnchantPlayer modPlayer))
+				modPlayer.enchanted = value;
+		}
 	}
 
 	public sealed class WaterWave : ModProjectile
@@ -323,7 +333,10 @@ public class Muramasa : ModItem, IDrawHeld
 	public override bool? UseItem(Player player)
 	{
 		if (player.altFunctionUse == 2 && player.TryGetModPlayer(out MuramasaEnchantPlayer enchantPlayer))
+		{
 			enchantPlayer.enchanted = !enchantPlayer.enchanted; //Toggle empowered status
+			MultiplayerLoader.Send(nameof(MuramasaEnchantPlayer.SyncEnchantedState), -1, player.whoAmI, (byte)player.whoAmI, enchantPlayer.enchanted);
+		}
 
 		return null;
 	}
