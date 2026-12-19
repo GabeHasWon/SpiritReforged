@@ -4068,3 +4068,8 @@ AvariceRing: {
 		{$Mods.SpiritReforged.Items.PearlString.Tooltip}
 		''' */
 }
+
+ScarabStaff: {
+	// DisplayName: Scarab Staff
+	// Tooltip: ""
+}
