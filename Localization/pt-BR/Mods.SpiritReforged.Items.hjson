@@ -4152,3 +4152,8 @@ Sabot: {
 	// DisplayName: Sabot
 	// Tooltip: ""
 }
+
+Stryker: {
+	// DisplayName: Stryker
+	// Tooltip: ""
+}
