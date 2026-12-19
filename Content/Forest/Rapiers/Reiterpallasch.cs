@@ -154,7 +154,7 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 			else
 			{
 				float value = GetAbsoluteAngle();
-				armRotation = value - 1.57f;
+				armRotation = value - MathHelper.PiOver2;
 				stretch = ProgressiveStretch();
 
 				if (Move == MoveType.Fire)
@@ -230,32 +230,6 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 	public int shells;
 
 	private float _swingArc;
-
-	/*public override void Load() => On_PlayerDrawLayers.DrawPlayer_27_HeldItem += DrawHeldItem;
-
-	private static void DrawHeldItem(On_PlayerDrawLayers.orig_DrawPlayer_27_HeldItem orig, ref PlayerDrawSet drawinfo)
-	{
-		int heldType = drawinfo.drawPlayer.HeldItem.type;
-
-		if (!drawinfo.drawPlayer.ItemAnimationActive && drawinfo.drawPlayer.HeldItem.ModItem is Reiterpallasch reiterpallasch && reiterpallasch.shells >= MaxShells)
-		{
-			Texture2D texture = TextureAssets.Item[heldType].Value;
-			Rectangle source = texture.Frame();
-			Vector2 origin = new((drawinfo.itemEffect == SpriteEffects.FlipHorizontally) ? source.Width - 18 : 18, 40);
-
-			bool animating = drawinfo.drawPlayer.bodyFrameCounter != 0;
-			float sine = (float)Math.Sin(drawinfo.drawPlayer.bodyFrameCounter / 10f);
-			float rotation = -(animating ? MathHelper.PiOver2 : 1.2f) * drawinfo.drawPlayer.direction;
-
-			Vector2 location = (drawinfo.drawPlayer.RotatedRelativePoint(animating ? drawinfo.drawPlayer.Center : drawinfo.drawPlayer.Center - new Vector2(4 * drawinfo.drawPlayer.direction, 0)) + new Vector2((int)(sine * 2) * 2, 0)).Floor();
-			Color color = drawinfo.drawPlayer.HeldItem.GetAlpha(Lighting.GetColor(location.ToTileCoordinates()));
-
-			drawinfo.DrawDataCache.Add(new DrawData(texture, location - Main.screenPosition, source, color, rotation, origin, 1, drawinfo.itemEffect));
-			return; //Skips orig
-		}
-
-		orig(ref drawinfo);
-	}*/
 
 	public override void SetStaticDefaults() => SpiritSets.IsSword[Type] = true;
 

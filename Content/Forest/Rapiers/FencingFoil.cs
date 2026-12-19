@@ -31,7 +31,7 @@ public class FencingFoil : ModItem
 		public override float GetRotation(out float armRotation, out Player.CompositeArmStretchAmount stretch)
 		{
 			float value = GetAbsoluteAngle();
-			armRotation = value - 1.57f;
+			armRotation = value - MathHelper.PiOver2;
 			stretch = ProgressiveStretch();
 
 			return value + MathHelper.PiOver4 + SwingArc / 2 * Projectile.direction;
