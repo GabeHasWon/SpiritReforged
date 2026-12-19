@@ -30,8 +30,6 @@ public class DungBeetleMinion : BaseMinion
 
 	public DungBeetleMinion() : base(500, 500, new Vector2(20)) { }
 
-	public override void SetStaticDefaults() => Main.projFrames[Type] = 7;
-
 	public override void SetDefaults()
 	{
 		base.SetDefaults();
@@ -42,6 +40,7 @@ public class DungBeetleMinion : BaseMinion
 	{
 		const int ball_frequency = 250;
 		Player owner = Main.player[Projectile.owner];
+		int frameCount;
 
 		if (Child == null)
 		{
@@ -54,7 +53,7 @@ public class DungBeetleMinion : BaseMinion
 				Projectile.rotation = FlourishCounter / FlourishCounterMax * MathHelper.Pi * Projectile.direction;
 			}
 
-			Projectile.UpdateFrame((int)Math.Clamp(Projectile.velocity.X * 10, 20, 40));
+			frameCount = 7;
 		}
 		else
 		{
@@ -64,6 +63,14 @@ public class DungBeetleMinion : BaseMinion
 
 			FlourishCounter = 0; //Reset flourish animations in case they were playing
 			Projectile.rotation = 0;
+
+			frameCount = 4;
+		}
+
+		if ((Projectile.localAI[0] += Math.Min(Math.Abs(Projectile.velocity.X), 2)) > 4)
+		{
+			Projectile.frame = ++Projectile.frame % frameCount;
+			Projectile.localAI[0] = 0;
 		}
 
 		if ((MovementCounter += Math.Abs(Projectile.velocity.X)) >= ball_frequency)
@@ -111,15 +118,10 @@ public class DungBeetleMinion : BaseMinion
 		}
 
 		ScarabStaff.DungBeetlePlayer dungBeetlePlayer = owner.GetModPlayer<ScarabStaff.DungBeetlePlayer>();
-
-		if (!owner.HasMinionAttackTargetNPC)
-			dungBeetlePlayer.struckTarget = false;
-
-		if (dungBeetlePlayer.struckTarget && Child?.ModProjectile is DungBall dungBall)
+		if (owner.HasMinionAttackTargetNPC && dungBeetlePlayer.struckTarget && Child?.ModProjectile is DungBall dungBall)
 		{
 			NPC target = Main.npc[owner.MinionAttackTargetNPC];
 			dungBall.Launch(target, 10); //Launch the projectile, if any
-			dungBeetlePlayer.struckTarget = false;
 
 			ChildWhoAmI = 0;
 			FlourishCounter = FlourishCounterMax;
@@ -128,6 +130,8 @@ public class DungBeetleMinion : BaseMinion
 
 			Projectile.netUpdate = true;
 		}
+
+		dungBeetlePlayer.struckTarget = false;
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity) => false;
@@ -153,8 +157,8 @@ public class DungBeetleMinion : BaseMinion
 		Projectile.spriteDirection = Projectile.direction;
 
 		Texture2D texture = TextureAssets.Projectile[Type].Value;
-		Rectangle source = (Child is null) ? new Rectangle(0, 24 * Projectile.frame, 36, 24) : new Rectangle(38, 0, 28, 36);
-		SpriteEffects effects = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		Rectangle source = (Child is null) ? new Rectangle(0, 24 * Projectile.frame, 36, 24) : new Rectangle(38, 42 * Projectile.frame, 28, 42);
+		SpriteEffects effects = (Projectile.spriteDirection == -1) ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
 		Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition + new Vector2(0, Projectile.gfxOffY), source with { Height = source.Height - 2 }, Projectile.GetAlpha(lightColor), Projectile.rotation, source.Size() / 2, Projectile.scale, effects);
 		return false;
@@ -193,6 +197,8 @@ public class DungBall : ModProjectile
 		Projectile.minion = true;
 		Projectile.friendly = true;
 		Projectile.DamageType = DamageClass.Summon;
+		Projectile.usesLocalNPCImmunity = true;
+		Projectile.localNPCHitCooldown = 20;
 	}
 
 	public override void AI()
@@ -230,7 +236,18 @@ public class DungBall : ModProjectile
 		Projectile.velocity.Y += 0.1f;
 	}
 
-	public override bool OnTileCollide(Vector2 oldVelocity) => _launched;
+	public override bool OnTileCollide(Vector2 oldVelocity)
+	{
+		if (_launched)
+		{
+			Projectile.Bounce(oldVelocity, 0.3f);
+			return Projectile.velocity.Length() < 1.5f;
+		}
+		else
+		{
+			return false;
+		}
+	}
 
 	public override bool? CanDamage() => _launched;
 
@@ -240,28 +257,38 @@ public class DungBall : ModProjectile
 
 	public override void OnKill(int timeLeft)
 	{
-		if (Main.dedServ)
-			return;
-
-		for (int i = 0; i < 15; i++)
+		if (!Main.dedServ)
 		{
-			var dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, Main.rand.NextFromList(DustID.Dirt, DustID.ToxicBubble), 0, -1);
-			dust.fadeIn = 1.1f;
-
-			if (Main.rand.NextBool())
+			for (int i = 0; i < 15 * (Size + 1); i++)
 			{
-				dust.noGravity = true;
-				dust.alpha = 180;
-				dust.scale *= 2;
-				dust.fadeIn *= 2;
+				var dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, Main.rand.NextFromList(DustID.Dirt, DustID.ToxicBubble), 0, -1);
+				dust.fadeIn = 1.1f;
+
+				if (Main.rand.NextBool())
+				{
+					dust.noGravity = true;
+					dust.alpha = 180;
+					dust.scale *= 2;
+					dust.fadeIn *= 2;
+				}
+			}
+
+			for (int i = 0; i < 10 * (Size + 1); i++)
+			{
+				var dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Dirt, 0, -1);
+				dust.fadeIn = 1.1f;
+				dust.scale *= 1.2f;
+			}
+
+			for (int i = 0; i < 3 * Size; i++)
+			{
+				int type = Main.rand.Next(1, Size > 0 ? 7 : 4);
+				Gore.NewGore(Projectile.GetSource_Death(), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Vector2.Normalize(-Projectile.velocity), Mod.Find<ModGore>("Dung" + type).Type, 1f);
 			}
 		}
 
-		for (int i = 0; i < 3 * Size; i++)
-		{
-			int type = Main.rand.Next(1, Size > 0 ? 7 : 4);
-			Gore.NewGore(Projectile.GetSource_Death(), Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Vector2.Normalize(-Projectile.velocity), Mod.Find<ModGore>("Dung" + type).Type, 1f);
-		}
+		Projectile.Resize(120, 120);
+		Projectile.Damage();
 	}
 
 	public void Launch(NPC target, float speed)
