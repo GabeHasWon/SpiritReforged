@@ -115,18 +115,24 @@ public class StrykerTrailProjectile : GlobalProjectile
 		// adapted from hunting rifle
 		const int trailLength = 10;
 
-		Main.instance.LoadProjectile(ProjectileID.SandnadoHostileMark);
+		Main.instance.LoadProjectile(ProjectileID.SolarFlareRay);
 		var defaultTexture = TextureAssets.Projectile[projectile.type].Value;
+		var brightest = new Color();
 
 		if (firedbyStriker)
 		{
 			for (int i = 0; i < trailLength; i++)
 			{
-				var texture = TextureAssets.Projectile[ProjectileID.SandnadoHostileMark].Value;
+				var texture = TextureAssets.Projectile[ProjectileID.SolarFlareRay].Value;	 
 
 				float lerp = 1f - i / (float)(trailLength - 1);
-				var brightest = TextureColorCache.GetDarkestColor(defaultTexture);
-				var color = (Color.Lerp(Color.Black * .5f, brightest * 0.5f, lerp) with { A = 0 }) * lerp;
+
+				if (projectile.type == ProjectileID.Seed || projectile.type == ProjectileID.PoisonDartBlowgun)
+					brightest = Color.Bisque * 0.1f;
+				else
+					brightest = TextureColorCache.GetDarkestColor(defaultTexture);
+
+				var color = ((Color.Lerp(Color.Black * .5f, brightest * 0.5f, lerp) with { A = 0 }) * lerp).MultiplyRGBA(lightColor);
 				var position = projectile.Center - Main.screenPosition - projectile.velocity * i;
 				var scale = new Vector2(.5f * lerp, 1f) * projectile.scale;
 				Main.EntitySpriteDraw(texture, position, null, color, projectile.rotation, texture.Size() / 2, scale, SpriteEffects.None);
