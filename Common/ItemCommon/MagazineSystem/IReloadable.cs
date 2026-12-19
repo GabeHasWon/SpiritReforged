@@ -4,7 +4,6 @@ using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.Visuals;
 using Terraria.Audio;
 using Terraria.Graphics.Renderers;
-using Terraria.ModLoader;
 
 namespace SpiritReforged.Common.ItemCommon.MagazineSystem;
 
@@ -72,7 +71,9 @@ public class ReloadableGlobalItem : GlobalItem
 
 	public bool IsReloading(Player player) => !player.ItemAnimationActive && reloadTime > 0;
 
+	/// <summary> The current number of shots in this item's magazine. </summary>
 	public int capacity;
+	/// <summary> The current reload progress of this item with respect to <see cref="IReloadable.MagazineInfo.GetFullCapacity"/>. </summary>
 	public int reloadTime;
 
 	/// <summary> Background reload time used for inventory reloading. </summary>
@@ -125,8 +126,8 @@ public class ReloadableGlobalItem : GlobalItem
 			return false;
 		}
 
-		ConsumedAmmo = false;
-		return capacity > 0 && !IsReloading(player);
+		ConsumedAmmo = false; //Reset
+		return capacity > 0;
 	}
 
 	public override bool? UseItem(Item item, Player player)
@@ -145,6 +146,7 @@ public class ReloadableGlobalItem : GlobalItem
 	public override void OnConsumeAmmo(Item weapon, Item ammo, Player player)
 	{
 		capacity = Math.Max(0, capacity - 1);
+		reloadTime = 0;
 		ConsumedAmmo = true;
 
 		if (capacity <= 0 && reloadTime <= 0)
