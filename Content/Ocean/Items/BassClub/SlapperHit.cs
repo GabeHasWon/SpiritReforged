@@ -5,7 +5,7 @@ namespace SpiritReforged.Content.Ocean.Items.BassClub;
 
 public class SlapperHit : Particle
 {
-	public static readonly Asset<Texture2D> CritTexture = DrawHelpers.RequestLocal(typeof(SlapperHit), "SlapperHit2", false);
+	public static readonly Asset<Texture2D> CritTexture = typeof(SlapperHit).Texture("SlapperHit2");
 	private readonly bool _crit;
 
 	public SlapperHit(Vector2 position, float scale, bool crit = false)

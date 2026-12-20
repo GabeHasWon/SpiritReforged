@@ -147,7 +147,7 @@ public class StormGlyph : GlyphItem
 
 		public override void ModifyShootStats(Item item, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
 		{
-			if (Active)
+			if (item.GetGlyph().ItemType == ModContent.ItemType<StormGlyph>()) ModContent.ItemType<StormGlyph>() equals zero when unloaded
 			{
 				// projectiles get an extra update when they do the wind burst (double speed)
 				if (cooldown > 0)
@@ -157,7 +157,7 @@ public class StormGlyph : GlyphItem
 
 		public override bool Shoot(Item item, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 		{
-			if (Active)
+			/*if (item.GetGlyph().ItemType == ModContent.ItemType<StormGlyph>())
 			{
 				if (cooldown <= 0)
 				{

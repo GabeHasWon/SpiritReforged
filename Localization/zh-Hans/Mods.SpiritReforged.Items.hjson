@@ -4072,3 +4072,104 @@ ScarabStaff: {
 	// DisplayName: Scarab Staff
 	// Tooltip: ""
 }
+
+StonemasonGreatshield: {
+	// DisplayName: Stonemason Greatshield
+	// Tooltip: ""
+}
+
+FencingFoil: {
+	// DisplayName: Fencing Foil
+	// Tooltip: Sweetspot hits deal critical damage
+}
+
+SilverEstoc: {
+	// DisplayName: Silver Estoc
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage
+		<right> to parry
+		''' */
+}
+
+TungstenSabre: {
+	// DisplayName: Tungsten Sabre
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage
+		<right> to parry
+		''' */
+}
+
+SharpeningStone: {
+	// DisplayName: Sharpening Stone
+	// Tooltip: Increases Rapier sweetspot damage by {0}%
+}
+
+VolcanicWhetstone: {
+	// DisplayName: Volcanic Whetstone
+	/* Tooltip:
+		'''
+		Increases Rapier sweetspot damage by {0}%
+		Sweetspot hits create damaging sparks
+		''' */
+}
+
+Cinderbrand: {
+	// DisplayName: Cinderbrand
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage
+		<right> to parry, releasing a powerful wave of fire
+		''' */
+}
+
+DuelistRose: {
+	// DisplayName: Duelist's Rose
+	/* Tooltip:
+		'''
+		Increases parry window by {0}%
+		Parrying enemies knocks them off balance, reducing defense
+		''' */
+}
+
+Reiterpallasch: {
+	// DisplayName: Reiterpallasch
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage and grant shells
+		<right> consumes shells to fire a high-damage shotgun blast
+		''' */
+}
+
+Jian: {
+	// DisplayName: Jian
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage and build combo
+		<right> to parry, unleashing a flurry of stabs empowered by combo
+		''' */
+}
+
+EstocSabreDuo: {
+	// DisplayName: Sabre & Estoc
+	// Tooltip: ""
+}
+
+Bladesong: {
+	// DisplayName: Bladesong
+	/* Tooltip:
+		'''
+		Sweetspot hits create a spectral blade that strikes after a delay
+		<right> to parry, rapidly striking nearby enemies
+		''' */
+}
+
+BladedUmbrella: {
+	// DisplayName: Bladed Umbrella
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage
+		Every third sweetspot hit opens the umbrella, knocking enemies back
+		''' */
+}

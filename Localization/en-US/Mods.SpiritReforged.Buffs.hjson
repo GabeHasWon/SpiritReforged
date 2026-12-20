@@ -202,3 +202,8 @@ DungBeetleMinion_Buff: {
 	DisplayName: Dung Beetle
 	Description: A friendly dung beetle fights for you!
 }
+
+OffBalance: {
+	DisplayName: Off Balance
+	Description: Mods.SpiritReforged.Buffs.OffBalance.Description
+}
