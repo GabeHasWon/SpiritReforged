@@ -24,6 +24,7 @@ public interface IDrawPixelated
 		{
 			SpriteBatch spriteBatch = Main.spriteBatch;
 			GraphicsDevice graphics = Main.graphics.GraphicsDevice;
+			bool needsFlushed = _elements.Count > 0;
 
 			_elements.Clear(); //Setup queue
 
@@ -48,7 +49,7 @@ public interface IDrawPixelated
 				}
 			}
 
-			if (_elements.Count > 0) //Avoid restarting the spritebatch if there is nothing in queue
+			if (_elements.Count > 0 || needsFlushed) //Avoid restarting the spritebatch if there is nothing in queue
 			{
 				graphics.SetRenderTarget(PixelTarget.Value);
 				graphics.Clear(Color.Transparent);
@@ -61,9 +62,9 @@ public interface IDrawPixelated
 
 				DrawingPixelated = false;
 				spriteBatch.End();
-			}
 
-			graphics.SetRenderTarget(null);
+				graphics.SetRenderTarget(null);
+			}
 		}
 
 		private static void DrawPixelTarget(On_Main.orig_DrawItems orig, Main self)

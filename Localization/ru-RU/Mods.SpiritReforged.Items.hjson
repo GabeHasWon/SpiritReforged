@@ -4185,3 +4185,60 @@ BladedUmbrella: {
 		Every third sweetspot hit opens the umbrella, knocking enemies back
 		''' */
 }
+
+BlackBlade: {
+	// DisplayName: Black Blade
+	/* Tooltip:
+		'''
+		<right> to dash through enemies
+		Successful dashes empower your next 3 attacks
+		''' */
+}
+
+RoninSheath: {
+	// DisplayName: Ronin Sheath
+	// Tooltip: Reduces Katana cooldown by {0}% and increases damage by {1}%
+}
+
+ShinobiHeadband: {
+	// DisplayName: Shinobi Headband
+	// Tooltip: Every third katana strike refreshes all dashes
+}
+
+Vajra: {
+	// DisplayName: Vajra
+	/* Tooltip:
+		'''
+		Struck enemies are marked with electricity
+		<right> to dash through marked enemies
+		''' */
+}
+
+GhostBlade: {
+	// DisplayName: Phantom
+	/* Tooltip:
+		'''
+		<right> to throw a single shuriken
+		Striking a shuriken creates a copy and sends both forward
+		''' */
+}
+
+DamascusKatana: {
+	// DisplayName: Damascus Katana
+	// Tooltip: <right> to uppercut, gaining some height and knocking enemies upward
+}
+
+Onimaru: {
+	// DisplayName: Onimaru
+	// Tooltip: <right> to step forward and unleash a powerful swing
+}
+
+Muramasa: {
+	// DisplayName: Muramasa
+	// Tooltip: <right> to change stance, empowering you briefly
+}
+
+Katana: {
+	// DisplayName: Katana
+	// Tooltip: <right> to perform a leaping slash
+}
