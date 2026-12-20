@@ -176,7 +176,7 @@ public abstract class SwungProjectile : ModProjectile
 		return PreNewProjectile.New(source, position, velocity, type, damage, knockback, owner.whoAmI, ai0, ai1, ai2, (p) => (p.ModProjectile as SwungProjectile).SwingArc = swingArc);
 	}
 
-	public Vector2 GetEndPosition(int add = 0) => Projectile.Center + (Vector2.UnitX * ScaledReach).RotatedBy(GetAbsoluteAngle());
+	public Vector2 GetEndPosition(int extraReach = 0, float? rotation = null) => Projectile.Center + new Vector2(ScaledReach + extraReach, 0).RotatedBy(rotation ?? GetAbsoluteAngle());
 
 	public Player.CompositeArmStretchAmount ProgressiveStretch() => (int)(Progress * 4f) switch
 	{

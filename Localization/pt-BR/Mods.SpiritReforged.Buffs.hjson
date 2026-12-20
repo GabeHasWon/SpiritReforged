@@ -205,6 +205,11 @@ DungBeetleMinion_Buff: {
 	// Description: A friendly dung beetle fights for you!
 }
 
+OffBalance: {
+	// DisplayName: Off Balance
+	// Description: Mods.SpiritReforged.Buffs.OffBalance.Description
+}
+
 Vajra_Buff: {
 	// DisplayName: Vajra Lightning
 	// Description: Mods.SpiritReforged.Buffs.Vajra_Buff.Description

@@ -2,7 +2,6 @@
 
 namespace SpiritReforged.Common.PlayerCommon;
 
-//Ported Preemptively from 'rapiers' branch
 public sealed class FreeDodgePlayer : ModPlayer
 {
 	public interface IFreeDodge

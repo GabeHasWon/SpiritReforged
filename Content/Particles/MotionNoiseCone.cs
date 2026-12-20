@@ -63,9 +63,9 @@ public abstract class MotionNoiseCone : Particle
 			Velocity *= 0.97f;
 	}
 
-	internal virtual Color DarkColor { get; set; }
-	internal virtual Color BrightColor { get; set; }
-	internal virtual bool UseLightColor { get; set; }
+	public virtual Color DarkColor { get; set; }
+    public virtual Color BrightColor { get; set; }
+    public virtual bool UseLightColor { get; set; }
 
 	/// <summary>
 	/// Controls the scrolling of the noise texture.
@@ -158,9 +158,7 @@ public abstract class MotionNoiseCone : Particle
 		effect.Parameters["colorLerpExponent"].SetValue(ColorLerpExponent);
 		effect.Parameters["finalIntensityMod"].SetValue(FinalIntensity);
 
-		Color lightColor = Color.White;
-		if (UseLightColor)
-			lightColor = Lighting.GetColor(Position.ToTileCoordinates().X, Position.ToTileCoordinates().Y);
+		Color lightColor = UseLightColor ? Lighting.GetColor(Position.ToTileCoordinates()) : Color.White;
 
 		var square = new SquarePrimitive
 		{
