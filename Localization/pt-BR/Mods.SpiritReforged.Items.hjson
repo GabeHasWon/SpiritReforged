@@ -4152,3 +4152,13 @@ Sabot: {
 	// DisplayName: Sabot
 	// Tooltip: ""
 }
+
+WeedBurner: {
+	// DisplayName: Weed Burner
+	// Tooltip: ""
+}
+
+Gasoline: {
+	// DisplayName: Gasoline
+	// Tooltip: ""
+}

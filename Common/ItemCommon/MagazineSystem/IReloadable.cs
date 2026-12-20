@@ -31,7 +31,7 @@ public interface IReloadable
 
 	public MagazineInfo Magazine { get; }
 
-	/// <summary> ptional hook for playing pitch-shifted or randomized shoot audio without conflicting with vanilla <see cref="Item.UseSound"/>.
+	/// <summary> optional hook for playing pitch-shifted or randomized shoot audio without conflicting with vanilla <see cref="Item.UseSound"/>.
 	/// Leave <see cref="Item.UseSound"/> null if you play the gunshot here. </summary>
 	/// <param name="item">The item being used.</param>
 	/// <param name="player">The player using the item.</param>

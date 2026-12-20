@@ -1,4 +1,5 @@
 ﻿using SpiritReforged.Common.Subclasses.Shotguns;
+using SpiritReforged.Common.TileCommon.PresetTiles;
 using SpiritReforged.Content.Forest.Ammo;
 using SpiritReforged.Content.Forest.Relics;
 using SpiritReforged.Content.Forest.Trophies;
@@ -132,6 +133,23 @@ public static class ItemMethods
 		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
 		Item.useAmmo = ModContent.ItemType<Shot>();
 		Item.shoot = ModContent.ProjectileType<ShotProjectile>();
+	}
+
+	public static void DefaultToFlamethrower(this Item Item, int useTime, float shotVelocity)
+	{
+		Item.DefaultToBow(useTime, shotVelocity, true);
+		Item.DamageType = ModContent.GetInstance<FlamethrowerClass>();
+		Item.useAmmo = AmmoID.Gel;
+		Item.shoot = ProjectileID.Flames;
+		Item.UseSound = SoundID.Item34;
+	}
+
+	public static void DefaultToFlamethrowerAmmo(this Item Item)
+	{
+		Item.DamageType = ModContent.GetInstance<FlamethrowerClass>();
+		Item.ammo = AmmoID.Gel;
+		Item.maxStack = Item.CommonMaxStack;
+		Item.consumable = true;
 	}
 	#endregion
 }

@@ -139,6 +139,7 @@ DamageClasses: {
 	// WrenchClass.DisplayName: "{$LegacyTooltip.53}"
 	// MagazineDamageClass.DisplayName: "{$LegacyTooltip.3}"
 	// ShotgunClass.DisplayName: "{$LegacyTooltip.3}"
+	// FlamethrowerClass.DisplayName: Flamethrower Class
 }
 
 BackpackPickupEnabled: Автоматический подбор предметов: ВКЛ
