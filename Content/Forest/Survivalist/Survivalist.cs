@@ -36,7 +36,7 @@ public class Survivalist : ReloadableItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToShotgun(65, 10);
-		Item.damage = 19;
+		Item.damage = 18;
 		Item.knockBack = 5f;
 		Item.width = 66;
 		Item.height = 24;

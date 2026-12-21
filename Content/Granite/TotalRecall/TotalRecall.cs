@@ -26,7 +26,7 @@ public class TotalRecall : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToShotgun(45, 10);
-		Item.damage = 24;
+		Item.damage = 19;
 		Item.knockBack = 8f;
 		Item.value = Item.buyPrice(0, 1, 50, 0);
 		Item.rare = ItemRarityID.Orange;
@@ -134,7 +134,7 @@ public class TotalRecall : ModItem
 
 public class RecallProjectile : GlobalProjectile
 {
-	public const int MAX_LINGER_TIME = 300;
+	public const int MAX_LINGER_TIME = 200;
 	public const int MAX_LIFE_TIME = 15;
 
 	// all bullets that count as slugs
@@ -347,7 +347,7 @@ public class RecallProjectile : GlobalProjectile
 						Color.Lerp(Color.LightBlue, Color.MediumVioletRed, Main.rand.NextFloat()), Main.rand.NextFloat(0.2f, 0.4f), 40, extraUpdateAction: p => p.Velocity *= 0.95f));
 				}
 
-				p.damage *= 2;
+				p.damage = (int)(p.damage * 1.33f);
 				p.velocity = p.DirectionTo(player.Center) * gp._originalVelocity.Length();
 				p.timeLeft = gp._maxPullbackTime;
 				gp._pullingBack = true;

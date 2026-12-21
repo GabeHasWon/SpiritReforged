@@ -90,10 +90,10 @@ public class DuelingPistols : ReloadableItem
 
 	public override void SetDefaults()
 	{
-		Item.DefaultToBow(12, 10, true);
+		Item.DefaultToBow(9, 10, true);
 		Item.UseSound = Pepperbox.MiniFire;
 		Item.useAmmo = AmmoID.Bullet;
-		Item.damage = 20;
+		Item.damage = 12;
 	}
 
 	public override bool? UseItem(Player player)

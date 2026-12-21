@@ -21,7 +21,7 @@ public class Luger : ReloadableItem
 		Item.DefaultToBow(24, 12, true);
 		Item.UseSound = new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunShoot", 3) with { Volume = 0.7f };
 		Item.useAmmo = AmmoID.Bullet;
-		Item.damage = 24;
+		Item.damage = 30;
 		Item.knockBack = 4.75f;
 	}
 

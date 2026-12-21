@@ -19,7 +19,7 @@ public class Gryphon : ModItem
 	public override void SetDefaults()
 	{
 		Item.DefaultToShotgun(90, 10);
-		Item.damage = 19;
+		Item.damage = 12;
 		Item.knockBack = 8;
 		Item.noUseGraphic = true;
 		Item.channel = true;
@@ -234,6 +234,7 @@ public class GryphonHoldout : ModProjectile, IDrawPixelated
 				Projectile newProjectile = ammo.OnShoot(item, Owner, new EntitySource_ItemUse_WithAmmo(Owner, item, ammoItem.type), position, velocity.RotatedByRandom(ammoModifiers.GetShotSpread(Owner, modifiers)), ammoItem.shoot, Projectile.damage, Projectile.knockBack, i);
 				if (FullyCharged)
 				{
+					newProjectile.damage = (int)(Projectile.damage * 2f);
 					newProjectile.usesLocalNPCImmunity = true;
 					newProjectile.localNPCHitCooldown = 20;
 

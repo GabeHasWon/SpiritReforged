@@ -58,7 +58,7 @@ public class Pepperbox : ReloadableItem
 
 	public static readonly SoundStyle MiniFire = new("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/ShotgunMini", 3);
 
-	public override IReloadable.MagazineInfo Magazine => new(4, 120);
+	public override IReloadable.MagazineInfo Magazine => new(5, 120);
 
 	public override InterfaceProfile? Profile => new(MagazinePlayer.StyleID.Shell);
 
