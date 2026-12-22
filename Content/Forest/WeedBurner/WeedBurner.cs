@@ -121,6 +121,9 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 
 	public override void AI()
 	{
+		if (Progress < 0.5f)
+			Projectile.position += Main.player[Projectile.owner].velocity * (1 - Progress / 0.5f);
+
 		float scale = Projectile.scale;
 		Color color;
 
@@ -142,10 +145,11 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 			color = Color.Lerp(Color.Goldenrod, Color.OrangeRed, EaseFunction.EaseQuinticOut.Ease(interpolant));
 		}
 
-		for (int i = 0; i < 2; i++)
-			ParticleRenderers.UnderSolids.Add(new FlamethrowerParticle(Projectile.Center, Projectile.velocity.RotatedByRandom(0.45f) * Main.rand.NextFloat(0.75f), color, 0.1f * scale, 60));
+		if (Projectile.timeLeft % 2 == 0)
+			for (int i = 0; i < 2; i++)
+				ParticleRenderers.UnderSolids.Add(new FlamethrowerParticle(Projectile.Center, Projectile.velocity.RotatedByRandom(0.25f) * Main.rand.NextFloat(0.75f), color, 0.09f * scale, 45, Projectile));
 
-		Projectile.velocity *= 0.98f;
+		Projectile.velocity *= 0.965f;
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity)
