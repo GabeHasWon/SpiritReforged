@@ -7,6 +7,7 @@ using SpiritReforged.Common.NPCCommon;
 using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Visuals;
+using Terraria.Audio;
 using Terraria.DataStructures;
 
 namespace SpiritReforged.Content.Forest.Katanas.LightningSword;
@@ -61,6 +62,17 @@ public class Vajra : ModItem, IDrawHeld
 
 	public override void SetStaticDefaults() => SpiritSets.IsSword[Type] = SpiritSets.IsKatana[Type] = true;
 
+	public static readonly SoundStyle SpecialSwing = new("SpiritReforged/Assets/SFX/Item/VajraSwing", 3)
+	{
+		Volume = 0.35f,
+	};
+
+	public static readonly SoundStyle Dash = new("SpiritReforged/Assets/SFX/Item/VajraDash")
+	{
+		Pitch = -0.1f,
+		Volume = 0.5f,
+	};
+
 	public override void SetDefaults()
 	{
 		Item.DefaultToSpear(ModContent.ProjectileType<VajraSwing>(), 1, 40);
@@ -70,6 +82,7 @@ public class Vajra : ModItem, IDrawHeld
 		Item.knockBack = 5.5f;
 		Item.autoReuse = false;
 		Item.channel = true;
+		Item.UseSound = Katana.Swing;
 		MoRHelper.SetSlashBonus(Item);
 	}
 
@@ -82,6 +95,16 @@ public class Vajra : ModItem, IDrawHeld
 	public override bool AltFunctionUse(Player player) => player.GetModPlayer<DashSwordPlayer>().HasDashCharge;
 
 	public override bool MeleePrefix() => true;
+
+	public override bool? UseItem(Player player)
+	{ 
+		if (player.altFunctionUse == 2)
+			SoundEngine.PlaySound(Dash, player.Center);
+		else
+			SoundEngine.PlaySound(SpecialSwing, player.Center);
+
+		return true;
+	}
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{

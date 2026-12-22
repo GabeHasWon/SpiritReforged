@@ -16,6 +16,18 @@ public abstract class RapierProjectile : SwungProjectile
 		PitchVariance = 0.15f
 	};
 
+	public static readonly SoundStyle SweetspotHit = new("SpiritReforged/Assets/SFX/NPCHit/SweetspotHit")
+	{
+		PitchVariance = 0.25f,
+		Volume = 1.5f,
+		Pitch = -0.5f
+	};
+
+	public static readonly SoundStyle HardHit = new("SpiritReforged/Assets/SFX/Projectile/Impact_Hard")
+	{
+		Pitch = -0.5f
+	};
+
 	public float FreeDodgeTime => Main.player[Projectile.owner].GetModPlayer<FreeDodgePlayer>().freeDodgeTime.ApplyTo(GetConfig<RapierConfiguration>().ParryWindow);
 
 	protected bool hitSweetSpot;
@@ -25,12 +37,14 @@ public abstract class RapierProjectile : SwungProjectile
 		if (InSweetSpot(target, GetConfig<RapierConfiguration>().SweetSpotScale))
 		{
 			SoundEngine.PlaySound(SoundID.NPCHit18 with { PitchVariance = 0.4f }, target.Center);
+			SoundEngine.PlaySound(SweetspotHit, target.Center);
+			SoundEngine.PlaySound(HardHit, target.Center);
 
 			modifiers.SetCrit(); //Sweet spot crit
 			hitSweetSpot = true;
 
 			Vector2 direction = (-Projectile.velocity).RotatedBy(Main.rand.NextFromList(-1f, -0.5f, 0.5f, 1f));
-			ParticleRenderers.OverPlayers.Add(new CartoonHit(GetEndPosition() + direction * 20, 10, Main.rand.NextFloat(0.5f, 1.5f), direction.ToRotation() - MathHelper.PiOver2 - MathHelper.PiOver4, direction * Main.rand.NextFloat(1, 2), Color.White));
+			ParticleRenderers.OverPlayers.Add(new CartoonHit(GetEndPosition() + direction * 20, 17, Main.rand.NextFloat(0.75f, 1.75f), direction.ToRotation() - MathHelper.PiOver2 - MathHelper.PiOver4, direction * Main.rand.NextFloat(1, 2), Color.White));
 		}
 		else
 		{
