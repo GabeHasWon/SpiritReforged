@@ -70,7 +70,7 @@ public class Vajra : ModItem, IDrawHeld
 	public static readonly SoundStyle Dash = new("SpiritReforged/Assets/SFX/Item/VajraDash")
 	{
 		Pitch = -0.1f,
-		Volume = 0.5f,
+		Volume = 0.65f,
 	};
 
 	public override void SetDefaults()
@@ -102,7 +102,6 @@ public class Vajra : ModItem, IDrawHeld
 			SoundEngine.PlaySound(Dash, player.Center);
 		else
 			SoundEngine.PlaySound(SpecialSwing, player.Center);
-
 		return true;
 	}
 

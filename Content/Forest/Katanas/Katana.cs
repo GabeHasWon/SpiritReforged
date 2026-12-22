@@ -141,7 +141,7 @@ public class Katana : ModItem, IDrawHeld
 		Item.useTime = Item.useAnimation = 30;
 		Item.crit = 8;
 		Item.DefaultToSpear(ModContent.ProjectileType<KatanaSwing>(), 1, Item.useAnimation);
-		Item.UseSound = Swing;
+		Item.UseSound = Swing with { Pitch = -0.3f};
 		MoRHelper.SetSlashBonus(Item);
 	}
 
