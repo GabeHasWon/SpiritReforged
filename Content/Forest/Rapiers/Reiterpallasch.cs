@@ -89,7 +89,7 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 				if (!Main.dedServ && Counter == 1)
 				{
 					Vector2 position = Projectile.Center + Projectile.velocity * 28;
-					ParticleRenderers.OverPlayers.Add((BasicNoiseCone)new BasicNoiseCone(position, Projectile.velocity, 20, new(90, 150)).SetColors(Color.White.Additive(100), Color.Red).SetIntensity(1.5f).AttachTo(Projectile));
+					ParticleRenderers.OverPlayers.Add((BasicNoiseCone)new BasicNoiseCone(position, Projectile.velocity, 20, new(90, 150)).SetColors(Color.White.Additive(100), Color.Silver).SetIntensity(1.5f).AttachTo(Projectile));
 				}
 			}
 		}
@@ -114,8 +114,8 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 				for (int i = 0; i < 3; i++)
 					Dust.NewDustPerfect(Projectile.Center, DustID.Smoke, -Vector2.UnitY.RotatedByRandom(1f) * Main.rand.NextFloat(), 100, default, Main.rand.NextFloat(1f, 2f));
 
-				SoundEngine.PlaySound(Main.rand.NextFromList(Blunderbuss.Fire, Blunderbuss.Fire2), Projectile.Center);
-				SoundEngine.PlaySound(HuntingRifleProj.Ring with { Volume = 1, Pitch = 0.1f }, Projectile.Center);
+				SoundEngine.PlaySound(Main.rand.NextFromList(Blunderbuss.Fire, Blunderbuss.Fire2) with { Volume = 15f }, Projectile.Center);
+				SoundEngine.PlaySound(HuntingRifleProj.Ring with { Volume = 2.5f, Pitch = -0.5f }, Projectile.Center);
 
 				Dust.NewDustPerfect(Projectile.Center, ModContent.DustType<ShellDust>(), Projectile.velocity * -2 - Vector2.UnitY * 10).scale = 1;
 			}
@@ -124,7 +124,9 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 			{
 				for (int i = 0; i < 5; i++)
 				{
-					PreNewProjectile.New(Projectile.GetSource_FromAI(), position, (Projectile.velocity * Main.rand.NextFloat(5f, 10f)).RotatedByRandom(0.2f), ProjectileID.Bullet, Projectile.damage, Projectile.knockBack, Projectile.owner, preSpawnAction: (Projectile projectile) =>
+					int modifiedDamage = (int)(Main.player[Projectile.owner].GetDamage(DamageClass.Ranged).ApplyTo(Projectile.damage * 0.8f));
+					float modifiedKnockback = Projectile.knockBack * 1.5f;
+					PreNewProjectile.New(Projectile.GetSource_FromAI(), position, (Projectile.velocity * Main.rand.NextFloat(5f, 10f)).RotatedByRandom(0.2f), ProjectileID.Bullet, modifiedDamage, modifiedKnockback, Projectile.owner, preSpawnAction: (Projectile projectile) =>
 					{
 						if (projectile.TryGetGlobalProjectile(out BlunderbussProjectile bProj))
 						{
@@ -204,12 +206,12 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 				float opacity = 1f - (Progress - 0.5f) / 0.2f;
 				Graphics.DrawOutline((outlineOffset) =>
 				{
-					Color color = Color.Red.Additive() * opacity;
+					Color color = Color.Silver.Additive() * opacity;
 					DrawHeld(color, new Vector2(0, TextureAssets.Projectile[Type].Value.Height) + new Vector2(-offset, offset) + outlineOffset, Projectile.rotation);
 				});
 
 				Texture2D glow = TextureAssets.Projectile[927].Value;
-				Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition, null, Color.Red.Additive() * opacity, 0, glow.Size() / 2, new Vector2(3 - opacity, 0.75f * opacity), default, 0);
+				Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition, null, Color.Silver.Additive() * opacity, 0, glow.Size() / 2, new Vector2(3 - opacity, 0.75f * opacity), default, 0);
 				Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition, null, Color.White.Additive() * opacity, 0, glow.Size() / 2, new Vector2(2.75f - opacity, 0.5f * opacity), default, 0);
 			}
 

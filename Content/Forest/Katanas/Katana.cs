@@ -40,8 +40,8 @@ public class Katana : ModItem, IDrawHeld
 				Player owner = Main.player[Projectile.owner];
 				if (Counter == 1) //Just started the swing
 				{
-					owner.velocity += Projectile.velocity * 8;
-					owner.velocity.Y -= 6;
+					owner.velocity += Projectile.velocity * 6;
+					owner.velocity.Y -= 5;
 				}
 
 				DashSwordPlayer mp = owner.GetModPlayer<DashSwordPlayer>();
@@ -138,6 +138,8 @@ public class Katana : ModItem, IDrawHeld
 	public override void SetDefaults()
 	{
 		Item.CloneDefaults(ItemID.Katana);
+		Item.useTime = Item.useAnimation = 30;
+		Item.crit = 8;
 		Item.DefaultToSpear(ModContent.ProjectileType<KatanaSwing>(), 1, Item.useAnimation);
 		Item.UseSound = Swing;
 		MoRHelper.SetSlashBonus(Item);

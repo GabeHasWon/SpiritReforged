@@ -21,7 +21,7 @@ public class SharpeningStone : ModItem, IFlagged
 		}
 	}
 
-	public const float CRIT_BONUS = 0.1f;
+	public const float CRIT_BONUS = 0.15f;
 
 	public override LocalizedText Tooltip => base.Tooltip.WithFormatArgs(Math.Round(CRIT_BONUS * 100));
 

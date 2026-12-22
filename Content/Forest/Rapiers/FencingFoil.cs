@@ -68,8 +68,8 @@ public class FencingFoil : ModItem
 	{
 		Item.DefaultToSpear(ModContent.ProjectileType<FencingFoilSwing>(), 1f, 18);
 		Item.SetShopValues(ItemRarityColor.Blue1, Item.sellPrice(silver: 25));
-		Item.damage = 8;
-		Item.knockBack = 2;
+		Item.damage = 7;
+		Item.knockBack = 2.5f;
 		Item.UseSound = RapierProjectile.DefaultSwing;
 		Item.autoReuse = true;
 		MoRHelper.SetSlashBonus(Item);

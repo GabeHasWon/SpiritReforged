@@ -9,7 +9,7 @@ namespace SpiritReforged.Content.Forest.Katanas;
 public class RoninSheath : ModItem, IFlagged
 {
 	public const float Cooldown = 0.15f;
-	public const float Damage = 0.2f;
+	public const float Damage = 0.15f;
 
 	public sealed class SheathLayer : PlayerDrawLayer
 	{

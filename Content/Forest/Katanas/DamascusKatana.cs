@@ -2,6 +2,7 @@ using SpiritReforged.Common;
 using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.ModCompat;
+using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Visuals;
 using Terraria.DataStructures;
@@ -32,7 +33,9 @@ public class DamascusKatana : ModItem, IDrawHeld
 				Player owner = Main.player[Projectile.owner];
 
 				if (owner.velocity.Y == 0)
-					owner.velocity.Y -= 8;
+					owner.velocity.Y -= 10;
+				else if (owner.velocity.Y > 0)
+					owner.velocity.Y -= 7;
 			}
 		}
 
@@ -66,8 +69,8 @@ public class DamascusKatana : ModItem, IDrawHeld
 	{
 		Item.DefaultToSpear(ModContent.ProjectileType<DamascusKatanaSwing>(), 1, 19);
 		Item.SetShopValues(ItemRarityColor.White0, Item.sellPrice(silver: 30));
-		Item.damage = 12;
-		Item.knockBack = 3;
+		Item.damage = 15;
+		Item.knockBack = 4.75f;
 		Item.autoReuse = true;
 		Item.UseSound = Katana.Swing with { Pitch = 0.5f };
 		MoRHelper.SetSlashBonus(Item);
@@ -87,8 +90,7 @@ public class DamascusKatana : ModItem, IDrawHeld
 	{
 		if (player.altFunctionUse == 2)
 		{
-			SwungProjectile.Spawn(position, Vector2.Normalize(new Vector2(1 * player.direction, -1)), type, damage, knockback, player, -4, source, 1);
-		}
+			SwungProjectile.Spawn(position, Vector2.Normalize(new Vector2(1 * player.direction, -1)), type, damage, knockback, player, -4, source, 1);		}
 		else
 		{
 			_swingArc = _swingArc switch

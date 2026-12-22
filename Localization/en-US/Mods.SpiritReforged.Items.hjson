@@ -426,7 +426,7 @@ BambooHalberd: {
 
 BambooKendoBlade: {
 	DisplayName: Bamboo Kendo Blade
-	Tooltip: Right click to dash forward
+	Tooltip: Right Click to dash forward
 }
 
 KoiTotem: {

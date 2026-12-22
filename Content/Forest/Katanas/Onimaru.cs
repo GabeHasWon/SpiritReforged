@@ -35,6 +35,7 @@ public class Onimaru : ModItem, IDrawHeld
 
 				if (_returningDash)
 				{
+					Projectile.damage = (int)(Projectile.damage * 1.5f);
 					if (Counter == SwingTime / 2)
 						SoundEngine.PlaySound(SoundID.DD2_WyvernDiveDown with { Pitch = 1 }, Projectile.Center);
 
@@ -128,7 +129,7 @@ public class Onimaru : ModItem, IDrawHeld
 		Item.DefaultToSpear(ModContent.ProjectileType<OnimaruSwing>(), 1, 22);
 		Item.SetShopValues(ItemRarityColor.Green2, Item.sellPrice(silver: 30));
 		Item.UseSound = Katana.Swing;
-		Item.damage = 12;
+		Item.damage = 17;
 		Item.knockBack = 3;
 		Item.autoReuse = true;
 		MoRHelper.SetSlashBonus(Item);

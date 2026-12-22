@@ -54,7 +54,11 @@ public class VolcanicWhetstone : ModItem, IFlagged
 			TimeActive++;
 		}
 
-		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) => base.OnHitNPC(target, hit, damageDone);
+		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+		{
+			target.AddBuff(BuffID.OnFire, 120);
+			base.OnHitNPC(target, hit, damageDone);
+		}
 
 		public override bool? CanHitNPC(NPC target) => target.whoAmI != SourceIndex || TimeActive > 10;
 
@@ -96,11 +100,12 @@ public class VolcanicWhetstone : ModItem, IFlagged
 		{
 			if (Player.HasFlag<VolcanicWhetstone>() && hit.Crit && SharpeningStone.SweetspotBonusPlayer.HoldingRapier(Player))
 			{
+				target.AddBuff(BuffID.OnFire, Main.rand.Next(240, 360));
 				int damage = (int)(Player.HeldItem.damage * 0.8f);
 
 				for (int i = 0; i < 3; i++)
 				{
-					Vector2 velocity = (Vector2.UnitY * -Main.rand.NextFloat(3, 6)).RotatedByRandom(0.5f);
+					Vector2 velocity = (Vector2.UnitY * -Main.rand.NextFloat(3, 4.5f)).RotatedByRandom(0.5f);
 					Projectile.NewProjectile(Player.GetSource_OnHit(target), target.Center, velocity, ModContent.ProjectileType<WhetstoneSpark>(), damage, 1, Player.whoAmI, target.whoAmI);
 				}
 			}
