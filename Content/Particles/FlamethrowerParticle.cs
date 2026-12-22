@@ -89,6 +89,6 @@ public class FlamethrowerParticle : Particle, IDrawPixelated
 
 		spriteBatch.Draw(Texture, position, additiveFrame, Color.Additive(), Rotation + MathHelper.PiOver2, additiveFrame.Size() / 2, Scale * fadeOut, SpriteEffects.None, 0);
 
-		spriteBatch.Draw(Texture, position, additiveFrame, Color.Lerp(Color, Color.White, 0.5f).Additive() * 0.75f, Rotation + MathHelper.PiOver2, additiveFrame.Size() / 2, Scale * 0.5f * fadeOut, SpriteEffects.None, 0);
+		spriteBatch.Draw(Texture, position, additiveFrame, Color.Lerp(Color, Color.White, 0.5f).Additive() * 0.85f, Rotation + MathHelper.PiOver2, additiveFrame.Size() / 2, Scale * 0.5f * fadeOut, SpriteEffects.None, 0);
 	}
 }
