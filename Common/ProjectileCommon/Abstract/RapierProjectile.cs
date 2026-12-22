@@ -20,7 +20,7 @@ public abstract class RapierProjectile : SwungProjectile
 	{
 		PitchVariance = 0.25f,
 		Volume = 1.5f,
-		Pitch = -0.5f
+		Pitch = -0.25f
 	};
 
 	public static readonly SoundStyle HardHit = new("SpiritReforged/Assets/SFX/Projectile/Impact_Hard")
