@@ -50,18 +50,18 @@ public class FlamethrowerParticle : Particle, IDrawPixelated
 		var bloom = AssetLoader.LoadedTextures["BloomNonPremult"].Value;
 
 		float progress = Progress;
-		float fadeOut = 1f;
+		/*float fadeOut = 1f;
 
-		if (progress < 0.25f)
-			fadeOut = progress / 0.25f;
+		if (progress < 0.1f)
+			fadeOut = progress / 0.1f;
 
 		if (progress > 0.5f)
-			fadeOut = 1f - (progress - 0.5f) / 0.5f;
+			fadeOut = 1f - (progress - 0.5f) / 0.5f;*/
 
 		spriteBatch.End(); //BATCH ME
 		spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, Main.DefaultSamplerState, default, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix); //BATCH ME
 
-		spriteBatch.Draw(bloom, Position - Main.screenPosition, null, Color.Black * 0.1f * fadeOut, 0f, bloom.Size() / 2, 0.2f + Scale * 5f, 0, 0); //BATCH ME
+		spriteBatch.Draw(bloom, Position - Main.screenPosition, null, Color.Black * 0.1f * progress, 0f, bloom.Size() / 2, 0.2f + Scale * 5f, 0, 0); //BATCH ME
 
 		spriteBatch.End(); //BATCH ME
 		spriteBatch.BeginDefault(); //BATCH ME 
