@@ -189,13 +189,30 @@ StonemasonBuff: {
 }
 
 Vendetta_Buff: {
-	// DisplayName: Vendetta_ Buff
+	// DisplayName: Vendetta
 	// Description: Mods.SpiritReforged.Buffs.Vendetta_Buff.Description
 }
+
+# Does not need localized
 
 ClockworkCog_Buff: {
 	// DisplayName: Clockwork Cog
 	// Description: The tiny cog fights for you!
+}
+
+DungBeetleMinion_Buff: {
+	// DisplayName: Dung Beetle
+	// Description: A friendly dung beetle fights for you!
+}
+
+OffBalance: {
+	// DisplayName: Off Balance
+	// Description: Mods.SpiritReforged.Buffs.OffBalance.Description
+}
+
+Vajra_Buff: {
+	// DisplayName: Vajra Lightning
+	// Description: Mods.SpiritReforged.Buffs.Vajra_Buff.Description
 }
 
 SlagDebuff: {

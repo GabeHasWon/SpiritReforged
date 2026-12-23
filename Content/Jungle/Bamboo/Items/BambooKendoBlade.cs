@@ -24,10 +24,10 @@ public class BambooKendoBlade : ModItem, IDrawHeld
 
 	public override void SetDefaults()
 	{
-		Item.damage = 12;
+		Item.damage = 10;
 		Item.crit = 2;
 		Item.knockBack = 3;
-		Item.useTime = Item.useAnimation = 20;
+		Item.useTime = Item.useAnimation = 28;
 		Item.DamageType = DamageClass.Melee;
 		Item.width = Item.height = 46;
 		Item.useStyle = ItemUseStyleID.Swing;
@@ -208,7 +208,7 @@ public class KendoBladeLunge : ModProjectile
 	public int targetWhoAmI = -1;
 	private Vector2 lastPosition;
 
-	private const int DashDuration = 20;
+	private const int DashDuration = 15;
 	private const int StrikeDelay = 20;
 	private const int FlourishTime = 10;
 

@@ -66,7 +66,7 @@ public class Roromaraugi : GreatshieldItem
 
 	public class RoromaraugiSwing : SwungProjectile
 	{
-		public override string Texture => DrawHelpers.RequestLocal<Roromaraugi>("Roromaraugi_Held");
+		public override string Texture => (typeof(Roromaraugi).Namespace + '.' + "Roromaraugi_Held").Path();
 
 		public override float SwingTime => (_chargeTimeMax == 0 || !FullyCharged) ? base.SwingTime : base.SwingTime * 2f; //Check if _chargeTimeMax equals zero to avoid recursion
 

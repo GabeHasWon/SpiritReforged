@@ -72,7 +72,6 @@ public class SwordStand : SingleSlotTile<SwordStand.SwordStandSlot>
 	{
 		base.SetStaticDefaults();
 
-		Main.tileTable[Type] = true;
 		Main.tileFrameImportant[Type] = true;
 		Main.tileNoAttach[Type] = true;
 		Main.tileLavaDeath[Type] = true;

@@ -109,6 +109,8 @@ MirrorReturnPortal.DisplayName: Portal do Espelho do Retorno
 // SpareLeg.DisplayName: Spare Leg
 // SpareHand.DisplayName: Spare Hand
 // SpareHeart.DisplayName: Spare Heart
+// NuclearBomb.DisplayName: Nuclear Bomb
+// GnarledRodBobber.DisplayName: Gnarled Rod Bobber
 // GreatshieldHitbox.DisplayName: Greatshield Hitbox
 // OverloaderExplosion.DisplayName: Overloader Explosion
 // StoneshieldBash.DisplayName: Stoneshield Bash
@@ -126,6 +128,12 @@ MirrorReturnPortal.DisplayName: Portal do Espelho do Retorno
 // SurvivalistGrenadeProjectile.DisplayName: Survivalist Grenade Projectile
 // FlakkerProjectile.DisplayName: Flakker Projectile
 // MiningCharge.DisplayName: Mining Charge
+// DungBall.DisplayName: Dung Ball
+// DungBeetleMinion.DisplayName: Dung Beetle
+// CinderWave.DisplayName: Cinder Wave
+// WhetstoneSpark.DisplayName: Whetstone Spark
+// GhostShuriken.DisplayName: Ghost Shuriken
+// WaterWave.DisplayName: Water Wave
 // TotalRecallDistortionProjectile.DisplayName: Total Recall Distortion Projectile
 // SpectralShotProjectile.DisplayName: Spectral Shot Projectile
 // SlagSlugProjectile.DisplayName: Slag Slug Projectile

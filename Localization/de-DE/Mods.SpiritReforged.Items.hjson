@@ -3176,7 +3176,8 @@ ChromaticWax: {
 	Gain: Die verzauberte Waffe erhält: [c/{0}:{1}]
 	Target: Kann nur auf Waffen angewendet werden
 	RightClick: Halte diese Glyphe und rechtsklicke den Gegenstand, den du verzaubern willst
-	// GlyphPrefixing: "{0} {1}"
+	# {0} - glyph prefix, {1} - item name
+	GlyphPrefixing: ({0}) {1}
 }
 
 BlazeGlyph: {
@@ -3761,7 +3762,7 @@ LookerClub: {
 }
 
 PumpkinClub: {
-	// DisplayName: Smack-o-Lantern
+	// DisplayName: Smack 'O Lantern
 	// Tooltip: Charged strikes split into flaming chunks
 }
 
@@ -3921,6 +3922,51 @@ LushWoodTrellisItem: {
 
 LushWoodTrellisTwoItem: {
 	// DisplayName: Crossed Lush Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisSpookyWoodVanillaItem: {
+	// DisplayName: Spooky Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoSpookyWoodVanillaItem: {
+	// DisplayName: Crossed Spooky Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+GnarledRod: {
+	// DisplayName: Gnarled Rod
+	// Tooltip: "{$ItemTooltip.CratePotion}"
+}
+
+GoldJerboaItem: {
+	// DisplayName: Gold Jerboa
+	// Tooltip: ""
+}
+
+SavannaPlanterBoxItem: {
+	// DisplayName: Savanna Planter Box
+	// Tooltip: ""
+}
+
+TrellisAshwoodItem: {
+	// DisplayName: Ash Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisDynastyWoodItem: {
+	// DisplayName: Dynasty Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoAshwoodItem: {
+	// DisplayName: Crossed Ash Wood Trellis
+	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
+}
+
+TrellisTwoDynastyWoodItem: {
+	// DisplayName: Crossed Dynasty Wood Trellis
 	// Tooltip: "{$Mods.SpiritReforged.Items.TrellisItem.Tooltip}"
 }
 
@@ -4092,6 +4138,178 @@ Trickaxe: {
 C4Item: {
 	// DisplayName: C4
 	// Tooltip: Destroys walls in a radius when interacted with
+}
+
+AvariceRing: {
+	// DisplayName: Ring of Avarice
+	/* Tooltip:
+		'''
+		{$ItemTooltip.GreedyRing}
+		{$Mods.SpiritReforged.Items.PearlString.Tooltip}
+		''' */
+}
+
+ScarabStaff: {
+	// DisplayName: Scarab Staff
+	// Tooltip: ""
+}
+
+StonemasonGreatshield: {
+	// DisplayName: Stonemason Greatshield
+	// Tooltip: ""
+}
+
+FencingFoil: {
+	// DisplayName: Fencing Foil
+	// Tooltip: Sweetspot hits deal critical damage
+}
+
+SilverEstoc: {
+	// DisplayName: Silver Estoc
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage
+		<right> to parry
+		''' */
+}
+
+TungstenSabre: {
+	// DisplayName: Tungsten Sabre
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage
+		<right> to parry
+		''' */
+}
+
+SharpeningStone: {
+	// DisplayName: Sharpening Stone
+	// Tooltip: Increases Rapier sweetspot damage by {0}%
+}
+
+VolcanicWhetstone: {
+	// DisplayName: Volcanic Whetstone
+	/* Tooltip:
+		'''
+		Increases Rapier sweetspot damage by {0}%
+		Sweetspot hits create damaging sparks
+		''' */
+}
+
+Cinderbrand: {
+	// DisplayName: Cinderbrand
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage
+		<right> to parry, releasing a powerful wave of fire
+		''' */
+}
+
+DuelistRose: {
+	// DisplayName: Duelist's Rose
+	/* Tooltip:
+		'''
+		Increases parry window by {0}%
+		Parrying enemies knocks them off balance, reducing defense
+		''' */
+}
+
+Reiterpallasch: {
+	// DisplayName: Reiterpallasch
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage and grant shells
+		<right> consumes shells to fire a high-damage shotgun blast
+		''' */
+}
+
+Jian: {
+	// DisplayName: Jian
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage and build combo
+		<right> to parry, unleashing a flurry of stabs empowered by combo
+		''' */
+}
+
+EstocSabreDuo: {
+	// DisplayName: Sabre & Estoc
+	// Tooltip: ""
+}
+
+Bladesong: {
+	// DisplayName: Bladesong
+	/* Tooltip:
+		'''
+		Sweetspot hits create a spectral blade that strikes after a delay
+		<right> to parry, rapidly striking nearby enemies
+		''' */
+}
+
+BladedUmbrella: {
+	// DisplayName: Bladed Umbrella
+	/* Tooltip:
+		'''
+		Sweetspot hits deal critical damage
+		Every third sweetspot hit opens the umbrella, knocking enemies back
+		''' */
+}
+
+BlackBlade: {
+	// DisplayName: Black Blade
+	/* Tooltip:
+		'''
+		<right> to dash through enemies
+		Successful dashes empower your next 3 attacks
+		''' */
+}
+
+RoninSheath: {
+	// DisplayName: Ronin Sheath
+	// Tooltip: Reduces Katana cooldown by {0}% and increases damage by {1}%
+}
+
+ShinobiHeadband: {
+	// DisplayName: Shinobi Headband
+	// Tooltip: Every third katana strike refreshes all dashes
+}
+
+Vajra: {
+	// DisplayName: Vajra
+	/* Tooltip:
+		'''
+		Struck enemies are marked with electricity
+		<right> to dash through marked enemies
+		''' */
+}
+
+GhostBlade: {
+	// DisplayName: Phantom
+	/* Tooltip:
+		'''
+		<right> to throw a single shuriken
+		Striking a shuriken creates a copy and sends both forward
+		''' */
+}
+
+DamascusKatana: {
+	// DisplayName: Damascus Katana
+	// Tooltip: <right> to uppercut, gaining some height and knocking enemies upward
+}
+
+Onimaru: {
+	// DisplayName: Onimaru
+	// Tooltip: <right> to step forward and unleash a powerful swing
+}
+
+Muramasa: {
+	// DisplayName: Muramasa
+	// Tooltip: <right> to change stance, empowering you briefly
+}
+
+Katana: {
+	// DisplayName: Katana
+	// Tooltip: <right> to perform a leaping slash
 }
 
 Bandolier: {

@@ -180,7 +180,7 @@ public class Lumberjack : ModItem
 			Vector2 position = Projectile.Center - Main.screenPosition + new Vector2(42, 0).RotatedBy(Projectile.rotation);
 			Vector2 mainPosition = position;
 
-			DrawHelpers.DrawOutline(default, default, default, default, (offset) =>
+			Graphics.DrawOutline((offset) =>
 			{
 				Vector2 outlinePosition = position + offset;
 				spriteBatch.Draw(texture, outlinePosition, source, Projectile.GetAlpha(Color.Black) * 0.25f, rotation, source.Size() / 2, scale, effects, 0);

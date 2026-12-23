@@ -100,7 +100,7 @@ SingularCollapse.DisplayName: Singularity
 ShockGlyphLightningBolt.DisplayName: Lightning Bolt
 MariglowSeed.DisplayName: Mariglow Seed
 RageHit.DisplayName: Rage Hit
-MirrorReturnPortal.DisplayName: Mirror of Return Portal
+MirrorReturnPortal.DisplayName: Mirror Return Portal
 Columbat.DisplayName: Columbat
 Columbald.DisplayName: Columbald
 EyeballMinion.DisplayName: Eyeball
@@ -109,6 +109,8 @@ ShovelClubBoneProjectile.DisplayName: Bone
 SpareLeg.DisplayName: Spare Leg
 SpareHand.DisplayName: Spare Hand
 SpareHeart.DisplayName: Spare Heart
+NuclearBomb.DisplayName: Nuclear Bomb
+GnarledRodBobber.DisplayName: Gnarled Rod Bobber
 GreatshieldHitbox.DisplayName: Greatshield Hitbox
 OverloaderExplosion.DisplayName: Overloader Explosion
 StoneshieldBash.DisplayName: Stoneshield Bash
@@ -126,6 +128,12 @@ SlugProjectile.DisplayName: Slug Projectile
 SurvivalistGrenadeProjectile.DisplayName: Survivalist Grenade Projectile
 FlakkerProjectile.DisplayName: Flakker Projectile
 MiningCharge.DisplayName: Mining Charge
+DungBall.DisplayName: Dung Ball
+DungBeetleMinion.DisplayName: Dung Beetle
+CinderWave.DisplayName: Cinder Wave
+WhetstoneSpark.DisplayName: Whetstone Spark
+GhostShuriken.DisplayName: Ghost Shuriken
+WaterWave.DisplayName: Water Wave
 TotalRecallDistortionProjectile.DisplayName: Total Recall Distortion Projectile
 SpectralShotProjectile.DisplayName: Spectral Shot Projectile
 SlagSlugProjectile.DisplayName: Slag Slug Projectile

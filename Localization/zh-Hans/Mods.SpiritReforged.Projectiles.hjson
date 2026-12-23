@@ -109,6 +109,8 @@ ShovelClubBoneProjectile.DisplayName: 骨头
 SpareLeg.DisplayName: 备用腿
 SpareHand.DisplayName: 备用手
 SpareHeart.DisplayName: 备用心
+NuclearBomb.DisplayName: 核弹
+GnarledRodBobber.DisplayName: 曲枝钓竿浮标
 // GreatshieldHitbox.DisplayName: Greatshield Hitbox
 // OverloaderExplosion.DisplayName: Overloader Explosion
 // StoneshieldBash.DisplayName: Stoneshield Bash
@@ -126,6 +128,12 @@ SpareHeart.DisplayName: 备用心
 // SurvivalistGrenadeProjectile.DisplayName: Survivalist Grenade Projectile
 // FlakkerProjectile.DisplayName: Flakker Projectile
 // MiningCharge.DisplayName: Mining Charge
+// DungBall.DisplayName: Dung Ball
+// DungBeetleMinion.DisplayName: Dung Beetle
+// CinderWave.DisplayName: Cinder Wave
+// WhetstoneSpark.DisplayName: Whetstone Spark
+// GhostShuriken.DisplayName: Ghost Shuriken
+// WaterWave.DisplayName: Water Wave
 // TotalRecallDistortionProjectile.DisplayName: Total Recall Distortion Projectile
 // SpectralShotProjectile.DisplayName: Spectral Shot Projectile
 // SlagSlugProjectile.DisplayName: Slag Slug Projectile

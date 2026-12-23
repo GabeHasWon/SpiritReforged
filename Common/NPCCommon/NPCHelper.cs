@@ -41,6 +41,8 @@ public static class NPCHelper
 		npc.position -= collisionOffset;
 	}
 
+	public static StatGlobalNPC GetStats(this NPC npc) => npc.TryGetGlobalNPC(out StatGlobalNPC statGlobalNPC) ? statGlobalNPC : default;
+
 	#region buff immunity
 	public static void BuffImmune(int type, bool whipsToo = false)
 	{
@@ -84,10 +86,14 @@ public static class NPCHelper
 	/// <summary> Safely removes <paramref name="buffType"/> from this NPC with considerations for multiplayer clients. </summary>
 	public static void RemoveBuff(this NPC npc, int buffType)
 	{
-		if (Main.netMode == NetmodeID.MultiplayerClient)
-			new RequestBuffRemovalData((short)npc.whoAmI, buffType).Send();
-		else
-			npc.DelBuff(npc.FindBuffIndex(buffType));
+		int index = npc.FindBuffIndex(buffType);
+		if (index != -1)
+		{
+			if (Main.netMode == NetmodeID.MultiplayerClient)
+				new RequestBuffRemovalData((short)npc.whoAmI, buffType).Send();
+			else
+				npc.DelBuff(index);
+		}
 	}
 
 	/// <summary> Requests buff removal by the server from a client. </summary>

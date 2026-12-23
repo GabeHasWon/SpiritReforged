@@ -97,6 +97,7 @@ Emotes: {
 	CartographerEmote.Command: cartografo
 	HikerEmote.Command: caminhante
 	EnchanterEmote.Command: encantadore
+	// ScarabeusEmote.Command: scarabeus
 }
 
 InfoDisplays: {
@@ -131,10 +132,8 @@ EcotoneEdges: {
 
 DamageClasses: {
 	HybridDamageClass.DisplayName: Classe de Dano Hibrido
-	// GreatshieldClass.DisplayName: "{$LegacyTooltip.2}"
-	// WrenchClass.DisplayName: "{$LegacyTooltip.53}"
-	// MagazineDamageClass.DisplayName: "{$LegacyTooltip.3}"
-	// ShotgunClass.DisplayName: "{$LegacyTooltip.3}"
+	// GreatshieldClass.DisplayName: Greatshield Class
+	// WrenchClass.DisplayName: Wrench Class
 }
 
 // BackpackPickupEnabled: Direct pickup: Enabled
