@@ -4175,3 +4175,23 @@ Gasoline: {
 	DisplayName: Gasoline
 	Tooltip: ""
 }
+
+Petroleum: {
+	DisplayName: Petroleum
+	Tooltip: ""
+}
+
+Napalm: {
+	DisplayName: Napalm
+	Tooltip: ""
+}
+
+Paraffin: {
+	DisplayName: Paraffin
+	Tooltip: ""
+}
+
+GhostPepper: {
+	DisplayName: Ghost Pepper
+	Tooltip: ""
+}

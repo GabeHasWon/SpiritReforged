@@ -37,6 +37,7 @@ public class FlamethrowerGlobalItem : GlobalItem
 	public override bool AppliesToEntity(Item entity, bool lateInstantiation) => FlamethrowerByType.ContainsKey(entity.type);
 
 	public int fuelTime;
+	public int maxFuelTime;
 
 	public override void SetStaticDefaults() //Register all interface types during content loading
 	{
@@ -57,7 +58,10 @@ public class FlamethrowerGlobalItem : GlobalItem
 				multiplier = flameAmmo.FuelMultiplier;
 
 			if (fuelTime <= 0)
+			{
 				fuelTime = (int)(f.Info.MaxFuelTime * multiplier);
+				maxFuelTime = fuelTime;
+			}		
 		}
 	}
 

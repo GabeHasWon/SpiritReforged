@@ -21,7 +21,7 @@ public class WeedBurner : ModItem, IFlamethrowerWeapon
 
 	public override void SetDefaults()
 	{
-		Item.DefaultToFlamethrower(5, 9);
+		Item.DefaultToFlamethrower(5, 12);
 		Item.Size = new(60, 34);
 		Item.rare = ItemRarityID.Blue;
 		Item.damage = 9;
@@ -81,7 +81,7 @@ public class WeedBurner : ModItem, IFlamethrowerWeapon
 	{
 		if (_windUpTime >= MAX_WINDUP_TIME)
 		{
-			Projectile.NewProjectile(source, position + new Vector2(0, 16 * player.direction).RotatedBy(velocity.ToRotation()), velocity.RotatedByRandom(Info.GetSpread(player)), ModContent.ProjectileType<WeedBurnerFlame>(), damage, knockback);
+			Projectile.NewProjectile(source, player.Center + new Vector2(8, 8 * player.direction).RotatedBy(velocity.ToRotation()), velocity.RotatedByRandom(Info.GetSpread(player)), ModContent.ProjectileType<WeedBurnerFlame>(), damage, knockback);
 			SoundEngine.PlaySound(SoundID.Item34, position);
 		}
 
@@ -121,6 +121,8 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 
 	public override void AI()
 	{
+		Projectile.TryGetOwner(out var player);
+
 		if (Progress < 0.5f)
 			Projectile.position += Main.player[Projectile.owner].velocity * (1 - Progress / 0.5f);
 
@@ -130,7 +132,7 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 		if (Progress < 0.15f)
 		{
 			float interpolant = Progress / 0.15f;
-			scale *= MathHelper.Lerp(0.5f, 1f, interpolant);
+			scale *= MathHelper.Lerp(0.75f, 1f, interpolant);
 			color = Color.Lerp(Color.Blue, DrawColor, interpolant);
 		}
 		else if (Progress < 0.4f)
@@ -147,9 +149,9 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 
 		if (Projectile.timeLeft % 2 == 0)
 			for (int i = 0; i < 2; i++)
-				ParticleRenderers.UnderSolids.Add(new FlamethrowerParticle(Projectile.Center, Projectile.velocity.RotatedByRandom(0.25f) * Main.rand.NextFloat(0.75f), color, 0.09f * scale, 45, Projectile));
+				ParticleRenderers.UnderSolids.Add(new FlamethrowerParticle(Projectile.Center, Projectile.velocity.RotatedByRandom(0.05f) * Main.rand.NextFloat(0.85f) + player.velocity * (1 - Progress), color, Main.rand.NextFloat(0.1f, 0.15f) * scale, 45, Projectile));
 
-		Projectile.velocity *= 0.965f;
+		Projectile.velocity *= 0.95f;
 	}
 
 	public override bool OnTileCollide(Vector2 oldVelocity)

@@ -12,7 +12,7 @@ public class Gasoline : ModItem, IFlamethrowerAmmo
 	public override void SetDefaults()
 	{
 		Item.DefaultToFlamethrowerAmmo();
-		Item.rare = ItemRarityID.Blue;
+		Item.rare = ItemRarityID.White;
 	}
 
 	void IFlamethrowerAmmo.OnFlameHit(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
