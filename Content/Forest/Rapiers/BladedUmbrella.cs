@@ -4,13 +4,14 @@ using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ModCompat;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Visuals;
+using SpiritReforged.Content.Forest.Stand;
 using SpiritReforged.Content.Particles;
 using Terraria.Audio;
 using Terraria.DataStructures;
 
 namespace SpiritReforged.Content.Forest.Rapiers;
 
-public class BladedUmbrella : ModItem
+public class BladedUmbrella : ModItem, SwordStand.ISwordStandTexture
 {
 	public class SlowfallPlayer : ModPlayer
 	{
@@ -86,6 +87,8 @@ public class BladedUmbrella : ModItem
 			return false;
 		}
 	}
+
+	public Asset<Texture2D> StandTexture => typeof(BladedUmbrella).Texture("BladedUmbrella_Stand");
 
 	private int _numHits;
 
