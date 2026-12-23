@@ -35,7 +35,7 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 
 		private float _holdDistance;
 
-		public override IConfiguration SetConfiguration() => new RapierConfiguration(EaseFunction.EaseQuadOut, 90, 12, 12, 0);
+		public override IConfiguration SetConfiguration() => new RapierConfiguration(EaseFunction.EaseQuadOut, 90, 12, 24, 0);
 
 		public override void AI()
 		{

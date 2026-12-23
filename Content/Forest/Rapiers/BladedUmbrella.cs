@@ -31,7 +31,7 @@ public class BladedUmbrella : ModItem
 
 		public override void SetStaticDefaults() => Main.projFrames[Type] = 2;
 
-		public override IConfiguration SetConfiguration() => new RapierConfiguration(EaseFunction.EaseCubicOut, 70, 12, 12, 0);
+		public override IConfiguration SetConfiguration() => new RapierConfiguration(EaseFunction.EaseCubicOut, 70, 12, 24, 0);
 
 		public override void AI()
 		{

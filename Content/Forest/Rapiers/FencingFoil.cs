@@ -18,7 +18,7 @@ public class FencingFoil : ModItem
 
 		private BasicNoiseCone _motionCone;
 
-		public override IConfiguration SetConfiguration() => new RapierConfiguration(EaseFunction.EaseCubicOut, 58, 12, 12, 0);
+		public override IConfiguration SetConfiguration() => new RapierConfiguration(EaseFunction.EaseCubicOut, 58, 12, 24, 0);
 
 		public override void AI()
 		{

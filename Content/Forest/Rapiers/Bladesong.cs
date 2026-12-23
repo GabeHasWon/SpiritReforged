@@ -107,7 +107,7 @@ public class Bladesong : ModItem
 
 		public override LocalizedText DisplayName => ModContent.GetInstance<Bladesong>().DisplayName;
 
-		public override IConfiguration SetConfiguration() => new RapierConfiguration(EaseFunction.EaseCubicInOut, 82, 12, 18, 15);
+		public override IConfiguration SetConfiguration() => new RapierConfiguration(EaseFunction.EaseCubicInOut, 82, 12, 36, 15);
 
 		public override void AI()
 		{
