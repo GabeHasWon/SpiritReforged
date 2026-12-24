@@ -1,3 +1,4 @@
+using SpiritReforged.Common;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Content.Savanna.Biome;
 using System.IO;
@@ -29,6 +30,8 @@ public class Gar : ModNPC
 		NPCID.Sets.CountsAsCritter[Type] = true;
 		NPCID.Sets.TakesDamageFromHostilesWithoutBeingFriendly[Type] = true;
 		NPCID.Sets.ShimmerTransformToNPC[Type] = NPCID.Shimmerfly;
+
+		SpiritSets.IsFish[Type] = true;
 
 		// Removed - FishForDinner isn't a usable ID.
 		//int type = this.AutoItemType();

@@ -1,3 +1,4 @@
+using SpiritReforged.Common;
 using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Content.Savanna.Biome;
 using System.IO;
@@ -22,6 +23,8 @@ public class Killifish : ModNPC
 
 		Main.npcFrameCount[Type] = 9;
 		Main.npcCatchable[Type] = true;
+
+		SpiritSets.IsFish[Type] = true;
 
 		NPCID.Sets.CountsAsCritter[Type] = true;
 		NPCID.Sets.TakesDamageFromHostilesWithoutBeingFriendly[Type] = true;

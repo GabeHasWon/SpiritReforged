@@ -50,4 +50,18 @@ public class SpiritSets : ModSystem
 
 	/// <summary> The rules on which solid tiles this foreground wall can merge with, if any. </summary>
 	public static readonly Func<int, int, bool>[] ForegroundMergeFunc = WallID.Sets.Factory.CreateCustomSet<Func<int, int, bool>>(null);
+
+	// Compat sets
+
+	/// <summary>
+	/// Verdant set - allows fish to swim mid-air during the Tear Rain event in the Verdant.
+	/// </summary>
+	public static readonly bool[] IsFish = NPCID.Sets.Factory.CreateNamedSet("Verdant/IsFish").RegisterBoolSet();
+
+	/// <summary>
+	/// Fargo's Mutant Mod set - allows the mechanical/info accessory to work in the Piggybank.
+	/// </summary>
+	public static readonly bool[] IsMechanicalAccessory = NPCID.Sets.Factory.CreateNamedSet("Fargowiltas/IsMechanicalAccessory").RegisterBoolSet();
+	/// <inheritdoc cref="IsMechanicalAccessory"/>
+	public static readonly bool[] IsInfoAccessory = NPCID.Sets.Factory.CreateNamedSet("Fargowiltas/IsInfoAccessory").RegisterBoolSet();
 }

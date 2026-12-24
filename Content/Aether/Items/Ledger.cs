@@ -35,6 +35,8 @@ public class Ledger : InfoItem
 
 	public override void SetStaticDefaults()
 	{
+		base.SetStaticDefaults();
+
 		NPCLootDatabase.AddLoot(new NPCLootDatabase.ConditionalLoot(NPCLootDatabase.MatchId(NPCID.Demon), ItemDropRule.Common(Type, 50)));
 		NPCLootDatabase.AddLoot(new NPCLootDatabase.ConditionalLoot(NPCLootDatabase.MatchId(NPCID.VoodooDemon), ItemDropRule.Common(Type, 20)));
 

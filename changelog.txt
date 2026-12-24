@@ -1,15 +1,3 @@
-v0.2.3.4
--- Additions --
-- Added Scarabeus emote
-- Added Gold Jerboa
-- Added Savanna Planter Box (from Dryad)
-- Added Boom Shroom Explosive Bunny variant, the Nuclear Bunny
-
--- Fixes/Changes --
-- Fixed issue with Project tRU gendering utility crashing, significantly improved backend
-- Fixed Crickets not spawning 
-- Made all of our ItemID Sets properly register for crossmod named sets
-- Fixed crossmod ICheckItemUse registry not properly using other mods' content
-- Added wiring interaction/toggle to the Gloomy Statue + smart cursor outlines
-- Added both Ashwood, Dynasty Wood trellises
-- Fixed typo in Beach Towel texture path disallowing it from being used properly
+v0.2.3.5
+- Made Killifish and Gar count as fish for some very niche Verdant functionality
+- Added Fargo's Mutant Mod compatibility with our info accessories, allowing them to work in the Piggy Bank + adding a tooltip for such

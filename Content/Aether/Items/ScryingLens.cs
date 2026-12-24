@@ -206,6 +206,8 @@ public class ScryingLens : InfoItem
 
 	public override void SetStaticDefaults()
 	{
+		base.SetStaticDefaults();
+
 		ItemType = Type;
 
 		SlimeItemDatabase.AddLoot(new SlimeItemDatabase.ConditionalItem(SlimeItemDatabase.MatchId(NPCID.BlackSlime, NPCID.YellowSlime, NPCID.RedSlime), 0.01f, Type));

@@ -74,7 +74,7 @@ public abstract class InfoItem : ModItem
 	}
 
 	public override void Load() => AutoloadInfoDisplay();
-
+	public override void SetStaticDefaults() => SpiritSets.IsInfoAccessory[Type] = true;
 	public override void SetDefaults() => Item.CloneDefaults(ItemID.Radar);
 	public override void UpdateInfoAccessory(Player player) => player.GetModPlayer<InfoPlayer>().info[Name] = true;
 }
