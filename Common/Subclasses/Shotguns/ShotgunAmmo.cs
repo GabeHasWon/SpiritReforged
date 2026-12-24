@@ -162,7 +162,7 @@ public class ShotgunProjectileLoader : ModSystem
 		foreach (ModItem modItem in Mod.GetContent<ModItem>())
 		{
 			if (modItem is IShotgunAmmo iShotgunAmmo)
-				AmmoByProjectileType.Add(modItem.Item.shoot, iShotgunAmmo);
+				AmmoByProjectileType.TryAdd(modItem.Item.shoot, iShotgunAmmo);
 		}
 	}
 }

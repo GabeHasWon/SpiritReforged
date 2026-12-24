@@ -138,7 +138,7 @@ public class RecallProjectile : GlobalProjectile
 	public const int MAX_LIFE_TIME = 15;
 
 	public static readonly Asset<Texture2D> SmallBulletTexture = typeof(TotalRecall).Texture("TotalRecallSmallBullet");
-	public static readonly Asset<Texture2D> LargeBulletTexture = typeof(TotalRecall).Texture("TotalRecallLargeBullet");
+	public static readonly Asset<Texture2D> LargeBulletTexture = typeof(TotalRecall).Texture("TotalRecallSlugBullet");
 
 	public override bool InstancePerEntity => true;
 
