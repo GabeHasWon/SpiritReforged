@@ -214,3 +214,8 @@ Vajra_Buff: {
 	// DisplayName: Vajra Lightning
 	// Description: Mods.SpiritReforged.Buffs.Vajra_Buff.Description
 }
+
+SlagDebuff: {
+	// DisplayName: Slag Debuff
+	// Description: Mods.SpiritReforged.Buffs.SlagDebuff.Description
+}

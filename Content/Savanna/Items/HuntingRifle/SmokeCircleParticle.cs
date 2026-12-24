@@ -39,7 +39,7 @@ public class SmokeCircleParticle : Particle
 		var size = new Vector2(0.25f * tex.Width, 1f * tex.Height) * Scale;
 
 		Effect effect = AssetLoader.LoadedShaders["DistortDissipateTexture"].Value;
-		Color baseColor = ((TimeActive < 3) ? Color * 1.5f : Color);
+		Color baseColor = (TimeActive < 3) ? Color * 1.5f : Color;
 		effect.Parameters["primaryColor"].SetValue(baseColor.ToVector4());
 		effect.Parameters["secondaryColor"].SetValue(baseColor.ToVector4() / 1.5f);
 		effect.Parameters["tertiaryColor"].SetValue(baseColor.ToVector4() / 2);

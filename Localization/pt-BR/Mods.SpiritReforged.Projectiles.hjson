@@ -121,6 +121,12 @@ MirrorReturnPortal.DisplayName: Portal do Espelho do Retorno
 // RoromaraugiSwing.DisplayName: Roromaraugi Swing
 // ShotProjectile.DisplayName: Shot Projectile
 // ClockworkCog.DisplayName: Clockwork Cog
+// SaltShotProjectile.DisplayName: Salt Shot Projectile
+// DragonsBreathProjectile.DisplayName: Dragons Breath Projectile
+// GryphonHoldout.DisplayName: Gryphon Holdout
+// SlugProjectile.DisplayName: Slug Projectile
+// SurvivalistGrenadeProjectile.DisplayName: Survivalist Grenade Projectile
+// FlakkerProjectile.DisplayName: Flakker Projectile
 // MiningCharge.DisplayName: Mining Charge
 // DungBall.DisplayName: Dung Ball
 // DungBeetleMinion.DisplayName: Dung Beetle
@@ -128,3 +134,6 @@ MirrorReturnPortal.DisplayName: Portal do Espelho do Retorno
 // WhetstoneSpark.DisplayName: Whetstone Spark
 // GhostShuriken.DisplayName: Ghost Shuriken
 // WaterWave.DisplayName: Water Wave
+// TotalRecallDistortionProjectile.DisplayName: Total Recall Distortion Projectile
+// SpectralShotProjectile.DisplayName: Spectral Shot Projectile
+// SlagSlugProjectile.DisplayName: Slag Slug Projectile

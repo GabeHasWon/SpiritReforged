@@ -15,7 +15,6 @@ public class CompositeRenderer : ModSystem
 	{
 		public void TargetDraw(SpriteBatch spriteBatch, int layer);
 	}
-
 	public static int RendererCount => ParticleRenderers.Renderers.Length;
 
 	private readonly static BlendState Max = new()
@@ -87,7 +86,7 @@ public class CompositeRenderer : ModSystem
 		{
 			SpriteBatch spriteBatch = Main.spriteBatch;
 
-			//spriteBatch.End();
+			//spriteBatch.End(); //Restart the spritebatch for every layer
 			//spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.Transform);
 
 			int index = Array.FindIndex(ParticleRenderers.Renderers, x => x == renderer);
@@ -107,6 +106,7 @@ public class CompositeSmoke : Particle, CompositeRenderer.ICompositeRendering
 
 	/// <summary>A random-value shortcut for small <see cref="Variant"/>s.</summary>
 	public static int SmallVariant => Main.rand.Next(3, 6);
+	public static int DefaultVariant => Main.rand.Next(3);
 
 	public readonly Action<Particle> Action;
 
@@ -118,6 +118,9 @@ public class CompositeSmoke : Particle, CompositeRenderer.ICompositeRendering
 
 	public CompositeSmoke(Vector2 position, Vector2 velocity, Color color, int maxTime, RenderSettings settings = default, Action<Particle> extraUpdateAction = null)
 	{
+		if (maxTime <= 0)
+			maxTime = 60;
+
 		Position = position;
 		Velocity = velocity;
 		Rotation = 0f;
@@ -126,7 +129,7 @@ public class CompositeSmoke : Particle, CompositeRenderer.ICompositeRendering
 		_settings = settings;
 
 		Color = color;
-		Variant = Main.rand.Next(3); //Choose a random large variant by default
+		Variant = DefaultVariant; //Choose a random large variant by default
 		Action = extraUpdateAction;
 	}
 

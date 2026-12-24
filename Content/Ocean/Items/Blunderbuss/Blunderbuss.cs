@@ -1,5 +1,6 @@
 ﻿using SpiritReforged.Common.ItemCommon;
 using SpiritReforged.Common.ProjectileCommon;
+using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -23,66 +24,42 @@ public class Blunderbuss : ModItem
 
 	public override void SetDefaults()
     {
-        Item.width = Item.height = 12;
-        Item.damage = 5;
-        Item.knockBack = 3.5f;
-        Item.useAnimation = Item.useTime = 80;
+		Item.DefaultToShotgun(80, 10);
+        Item.damage = 11;
+        Item.knockBack = 6.5f;
 		Item.UseSound = Fire;
-        Item.noMelee = true;
         Item.noUseGraphic = true;
-        Item.autoReuse = true;
         Item.rare = ItemRarityID.Blue;
-        Item.useStyle = ItemUseStyleID.Shoot;
-        Item.DamageType = DamageClass.Ranged;
-        Item.shoot = ProjectileID.Bullet;
-        Item.useAmmo = AmmoID.Bullet;
-        Item.shootSpeed = 10f;
 		Item.value = Item.buyPrice(0, 5, 0, 0);
 
 		if (NPC.downedBoss3)
 			ItemID.Sets.ShimmerTransformToItem[Type] = ItemID.QuadBarrelShotgun;
 	}
 
-    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-    {
-		const float spread = .4f; //In radians
-		const float speedVariance = .5f;
-
-        var unit = Vector2.Normalize(velocity);
+	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+	{
+		var direction = Vector2.Normalize(velocity);
 		float fxDistance = 30;
 
 		SoundEngine.PlaySound(Fire2, position);
 
 		for (int i = 0; i < 10; i++)
-            Dust.NewDustPerfect(position + unit * fxDistance + Main.rand.NextVector2Unit() * Main.rand.NextFloat(12f), 
-				DustID.Torch, unit * Main.rand.NextFloat(), 0, default, Main.rand.NextFloat(2f)).noGravity = true;
-        for (int i = 0; i < 15; i++)
-            Dust.NewDustPerfect(position + unit * fxDistance + Main.rand.NextVector2Unit() * Main.rand.NextFloat(10f), 
-				DustID.Smoke, unit.RotatedByRandom(1f) * Main.rand.NextFloat(), 240, default, Main.rand.NextFloat(3f, 6f));
+			Dust.NewDustPerfect(position + direction * fxDistance + Main.rand.NextVector2Unit() * Main.rand.NextFloat(12f), DustID.Torch, direction * Main.rand.NextFloat(), 0, default, Main.rand.NextFloat(2f)).noGravity = true;
+		for (int i = 0; i < 15; i++)
+			Dust.NewDustPerfect(position + direction * fxDistance + Main.rand.NextVector2Unit() * Main.rand.NextFloat(10f), DustID.Smoke, direction.RotatedByRandom(1f) * Main.rand.NextFloat(), 240, default, Main.rand.NextFloat(3f, 6f));
 
-		player.velocity -= velocity * .15f; //Player knockback
+		player.velocity -= velocity * 0.15f; //Player knockback
 
 		//Spawn a harmless animated projectile
-		Projectile.NewProjectile(source, position, unit, ModContent.ProjectileType<BlunderbussProj>(), 0, 0, player.whoAmI);
+		Projectile.NewProjectile(source, position, direction, ModContent.ProjectileType<BlunderbussProj>(), 0, 0, player.whoAmI);
 
-		for (int i = 0; i < 6; i++)
-		{
-			PreNewProjectile.New(source, position, velocity.RotatedByRandom(spread) * Main.rand.NextFloat(1f - speedVariance, 1f + speedVariance), type, damage, knockback, player.whoAmI, preSpawnAction: (Projectile projectile) =>
-			{
-				if (projectile.TryGetGlobalProjectile(out BlunderbussProjectile bProj))
-				{
-					bProj.firedFromBlunderbuss = true;
-					projectile.scale = Main.rand.NextFloat(.25f, 1f);
-					projectile.timeLeft = BlunderbussProjectile.timeLeftMax; //Shorten lifespan
+		StatModifiers modifiers = new(
+			StatModifier.Default,
+			StatModifier.Default);
 
-					for (int d = 0; d < 3; d++)
-						Dust.NewDustPerfect(position + unit * fxDistance, DustID.Torch, projectile.velocity * Main.rand.NextFloat(.5f, 1.5f)).noGravity = true;
-				}
-			});
-		}
-
+		ShotgunGlobalItem.ShotgunShoot(modifiers, source, position, velocity, type, damage, knockback);
 		return false;
-    }
+	}
 }
 
 public class BlunderbussProj : ModProjectile
@@ -95,8 +72,8 @@ public class BlunderbussProj : ModProjectile
 
 	private static readonly Asset<Texture2D> FlashTexture = Graphics.Tex("SpiritReforged/Content/Ocean/Items/Blunderbuss/Blunderbuss_Flash");
 
-	public override LocalizedText DisplayName => Language.GetText("Mods.SpiritReforged.Items.Blunderbuss.DisplayName");
-	public override string Texture => base.Texture.Replace("Proj", string.Empty);
+	public override LocalizedText DisplayName => ModContent.GetInstance<Blunderbuss>().DisplayName;
+	public override string Texture => ModContent.GetInstance<Blunderbuss>().Texture;
 
 	public override void SetStaticDefaults() => HeldProjectileSet.HeldProjectile[Type] = true;
 

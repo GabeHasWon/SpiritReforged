@@ -15,6 +15,7 @@ CommonTooltips: {
 		Hold <left> to block incoming damage
 		Gains increased damage with defense
 		'''
+	Magazine: "{0} magazine capacity"
 }
 
 Kelp: {
@@ -3998,7 +3999,7 @@ Vendetta: {
 
 Pepperbox: {
 	DisplayName: Pepperbox
-	Tooltip: ""
+	Tooltip: Rapidly peppers enemies
 }
 
 ShotgunAmmoType: {
@@ -4008,7 +4009,7 @@ ShotgunAmmoType: {
 
 Shot: {
 	DisplayName: Shot
-	Tooltip: ""
+	Tooltip: Fires a spread of shot
 }
 
 ClockworkCane: {
@@ -4032,12 +4033,92 @@ LastWord: {
 
 Buckshot: {
 	DisplayName: Buckshot
-	Tooltip: ""
+	Tooltip: Fires a tight spread of powerful buckshot
 }
 
 SuperExtendoMags: {
 	DisplayName: Super Extendo Mags
+	Tooltip:
+		'''
+		Doubles magazine size
+		Increases reload time by 30%
+		'''
+}
+
+SaltShot: {
+	DisplayName: Salt Shot
+	Tooltip: Fires a spread of bouncing salt shards
+}
+
+DragonsBreath: {
+	DisplayName: Dragons Breath
+	Tooltip: Fires a vehement spread of incendiary rounds that pierce enemies and terrain
+}
+
+Gryphon: {
+	DisplayName: Gryphon
+	Tooltip:
+		'''
+		Can be charged to decrease spread
+		Fully charged shots pierce infinitely
+		'''
+}
+
+Heirloom: {
+	DisplayName: Heirloom
+	Tooltip:
+		'''
+		With a full magazine, press <right> to fire both barrels at once
+		'Super'
+		'''
+}
+
+GameHuntingKit: {
+	DisplayName: Game Hunting Kit
+	Tooltip:
+		'''
+		Decreases spread of shotguns by 50%
+		Increases the magazine size of shotguns by 50%
+		'''
+}
+
+Slug: {
+	DisplayName: Slug Round
+	Tooltip:
+		'''
+		Fires a single powerful slug
+		This slug deals much more damage at close range
+		'''
+}
+
+Survivalist: {
+	DisplayName: Survivalist
+	Tooltip:
+		'''
+		Press <right> to fire a grenade from the underbarrel
+		This grenade reloads every five seconds
+		'Fire in the hole!'
+		'''
+}
+
+Flakker: {
+	DisplayName: Flakker
 	Tooltip: ""
+}
+
+TotalRecall: {
+	DisplayName: Total Recall
+	Tooltip:
+		'''
+		Bullets remain suspended in mid-air for a short time
+		Press <right> to recall the bullets, doubling their damage
+		'Opposites attract'
+		'''
+}
+
+LeatherSling: {
+	DisplayName: Leather Sling
+	Tooltip: While not in use, magazine weapons reload slowly
 }
 
 Lumberjack: {
@@ -4229,4 +4310,81 @@ Muramasa: {
 Katana: {
 	DisplayName: Katana
 	Tooltip: <right> to perform a leaping slash
+}
+
+Bandolier: {
+	DisplayName: Bandolier
+	Tooltip:
+		'''
+		Increases magazine size and reload time
+		While not in use, magazine weapons reload slowly
+		'''
+}
+
+Mac10: {
+	DisplayName: Mac-10
+	Tooltip: "'Stunningly inaccurate'"
+}
+
+Luger: {
+	DisplayName: Luger
+	Tooltip: ""
+}
+
+TwinMill: {
+	DisplayName: Twin Mill
+	Tooltip:
+		'''
+		{0}% chance to save ammo
+		Fires two shots simultaneously
+		'''
+}
+
+DuelingPistols: {
+	DisplayName: Dueling Pistols
+	Tooltip: "{0}% chance to save ammo"
+}
+
+MammothGun: {
+	DisplayName: Mammoth Gun
+	Tooltip: ""
+}
+
+HoloSight: {
+	DisplayName: Holo-Sight
+	Tooltip:
+		'''
+		Increases gun accuracy and velocity
+		Increases ranged crit chance by 4%
+		'''
+}
+
+SpectralShot: {
+	DisplayName: Spectral Shot
+	Tooltip: ""
+}
+
+SlagSlug: {
+	DisplayName: Slag Slug
+	Tooltip: ""
+}
+
+RubberBullet: {
+	DisplayName: Rubber Bullet
+	Tooltip: ""
+}
+
+Flechette: {
+	DisplayName: Flechette
+	Tooltip: Breaks into multiple flechettes
+}
+
+Sabot: {
+	DisplayName: Sabot
+	Tooltip: ""
+}
+
+Stryker: {
+	DisplayName: Stryker
+	Tooltip: ""
 }

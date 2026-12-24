@@ -102,10 +102,7 @@ public static class ItemVisualHelpers
 		if (noSandstorm)
 			player.sandStorm = false;
 
-		if (rotationOriginFromCenter == null)
-			rotationOriginFromCenter = new Vector2?(Vector2.Zero);
-
-		Vector2 origin = rotationOriginFromCenter.Value;
+		Vector2 origin = rotationOriginFromCenter ?? Vector2.Zero;
 		origin.X *= player.direction;
 		origin.Y *= player.gravDir;
 		player.itemRotation = desiredRotation;
@@ -113,7 +110,7 @@ public static class ItemVisualHelpers
 		if (flipAngle)
 			player.itemRotation *= player.direction;
 		else if (player.direction < 0)
-			player.itemRotation += 3.1415927f;
+			player.itemRotation += MathHelper.Pi;
 
 		Vector2 consistentAnchor = player.itemRotation.ToRotationVector2() * (spriteSize.X / -2f - 10f) * player.direction - origin.RotatedBy(player.itemRotation, default);
 		Vector2 offsetAgain = spriteSize * -0.5f;
@@ -121,10 +118,33 @@ public static class ItemVisualHelpers
 		if (stepDisplace)
 		{
 			int frame = player.bodyFrame.Y / player.bodyFrame.Height;
-			if (frame > 6 && frame < 10 || frame > 13 && frame < 17)
+			if (frame is > 6 and < 10 or > 13 and < 17)
 				finalPosition -= Vector2.UnitY * 2f;
 		}
 
 		player.itemLocation = finalPosition + new Vector2(spriteSize.X * 0.5f, 0f);
+	}
+
+	public static void CleanHoldStyle(Player player, Item item, float rotation, Vector2 position, Vector2? origin)
+	{
+		Texture2D texture = TextureAssets.Item[item.type].Value;
+
+		origin ??= texture.Size() / 2;
+		origin = new Vector2(origin.Value.X * player.direction, origin.Value.Y * player.gravDir);
+
+		player.itemRotation = rotation;
+
+		if (player.direction < 0)
+			player.itemRotation += MathHelper.Pi;
+
+		Vector2 consistentAnchor = player.itemRotation.ToRotationVector2() * (texture.Width / -2f - 10f) * player.direction - origin.Value.RotatedBy(player.itemRotation, default);
+		Vector2 offsetAgain = texture.Size() * -0.5f;
+		Vector2 finalPosition = position + offsetAgain + consistentAnchor;
+
+		int frame = player.bodyFrame.Y / player.bodyFrame.Height; //Apply body frame displacement
+		if (frame is > 6 and < 10 or > 13 and < 17)
+			finalPosition -= Vector2.UnitY * 2f;
+
+		player.itemLocation = finalPosition + new Vector2(texture.Width / 2, 0f);
 	}
 }
