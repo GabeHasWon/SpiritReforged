@@ -69,14 +69,17 @@ public abstract class RapierProjectile : SwungProjectile
 		return Projectile.Center.DistanceSQ(target.Hitbox.ClosestPointInRect(Projectile.Center)) > reach * reach;
 	}
 
-	public void DrawStar(Color lightColor, float scale, float intensity, Color? outline = null)
+	public void DrawStar(Color lightColor, float intensity, Color? outline = null)
 	{
 		Main.instance.LoadProjectile(ProjectileID.RainbowRodBullet);
-		Texture2D star = TextureAssets.Projectile[ProjectileID.RainbowRodBullet].Value;
-		Vector2 position = GetEndPosition(0, GetRotation(out _, out _) - MathHelper.PiOver4) - Main.screenPosition;
+		Texture2D texture = TextureAssets.Projectile[ProjectileID.RainbowRodBullet].Value;
 
-		Main.EntitySpriteDraw(star, position, null, Projectile.GetAlpha(lightColor).MultiplyRGB(outline ?? Color.SteelBlue).Additive() * intensity, 0, star.Size() / 2, Projectile.scale * scale * intensity, default);
-		Main.EntitySpriteDraw(star, position, null, Projectile.GetAlpha(lightColor).MultiplyRGB(Color.White).Additive() * intensity, 0, star.Size() / 2, Projectile.scale * 0.8f * scale * intensity, default);
+		Vector2 position = GetEndPosition(0, GetRotation(out _, out _) - MathHelper.PiOver4) - Main.screenPosition;
+		Color color = Projectile.GetAlpha(lightColor);
+		float scale = 1f / texture.Width * GetConfig<RapierConfiguration>().SweetSpotScale * Projectile.scale * intensity * 2;
+
+		Main.EntitySpriteDraw(texture, position, null, color.MultiplyRGB(outline ?? Color.SteelBlue).Additive() * intensity, 0, texture.Size() / 2, scale, default);
+		Main.EntitySpriteDraw(texture, position, null, color.MultiplyRGB(Color.White).Additive() * intensity, 0, texture.Size() / 2, scale * 0.8f, default);
 	}
 	#endregion
 }

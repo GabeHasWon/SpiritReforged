@@ -133,7 +133,7 @@ public class SilverEstoc : ModItem
 			}
 
 			if (mult > 0)
-				DrawStar(lightColor, 0.8f, mult);
+				DrawStar(lightColor, mult);
 
 			return false;
 		}

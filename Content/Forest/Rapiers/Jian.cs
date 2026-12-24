@@ -129,7 +129,7 @@ public class Jian : ModItem
 			DrawHeld(Projectile.GetAlpha(lightColor), new Vector2(0, TextureAssets.Projectile[Type].Value.Height) + new Vector2(-offset, offset), Projectile.rotation);
 
 			if (mult > 0)
-				DrawStar(lightColor, 0.8f, mult);
+				DrawStar(lightColor, mult);
 
 			return false;
 		}

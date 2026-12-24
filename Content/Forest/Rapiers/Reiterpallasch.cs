@@ -218,7 +218,7 @@ public sealed class Reiterpallasch : ModItem, IDrawHeld
 			DrawHeld(lightColor, new Vector2(0, TextureAssets.Projectile[Type].Value.Height) + new Vector2(-offset, offset), Projectile.rotation);
 
 			if (Move == MoveType.Basic && 1f - Counter / 5f is float mult && mult > 0)
-				DrawStar(lightColor, 0.8f, mult);
+				DrawStar(lightColor, mult);
 
 			return false;
 		}

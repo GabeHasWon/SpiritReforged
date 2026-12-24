@@ -209,7 +209,7 @@ public class Cinderbrand : ModItem
 			}
 
 			if (mult > 0)
-				DrawStar(lightColor, 0.8f, mult, Color.Red);
+				DrawStar(lightColor, mult, Color.Red);
 
 			return false;
 		}

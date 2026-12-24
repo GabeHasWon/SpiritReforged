@@ -44,15 +44,17 @@ public class Bladesong : ModItem
 
 		public override void AI()
 		{
+			const int counter_max = 30;
+
 			if (Projectile.penetrate > 0 && Main.npc[TargetWhoAmI] is NPC target && target.active)
 			{
 				Projectile.rotation = Projectile.AngleTo(target.Center);
-				if (++Counter > 30)
+				if (++Counter > counter_max)
 				{
-					float minusCounter = Counter - 30;
+					float minusCounter = Counter - counter_max;
 					Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.DirectionTo(target.Center) * minusCounter, 0.1f * minusCounter);
 
-					if (!Main.dedServ && Counter == 31)
+					if (!Main.dedServ && Counter == counter_max + 1)
 					{
 						Vector2 position = Projectile.Center - Vector2.Normalize(Projectile.velocity) * 60;
 						ParticleRenderers.OverPlayers.Add(new BasicNoiseCone(position, Projectile.velocity, 20, new(80, 150)).SetColors(Color.White.Additive(50), Color.Cyan.Additive()).SetIntensity(3).AttachTo(Projectile));
@@ -258,7 +260,7 @@ public class Bladesong : ModItem
 
 			float mult = 1f - Progress;
 			if (mult > 0)
-				DrawStar(lightColor, 0.8f, mult, Color.Cyan);
+				DrawStar(lightColor, mult, Color.Cyan);
 
 			return false;
 		}

@@ -56,7 +56,7 @@ public class FencingFoil : ModItem
 
 			float mult = 1f - Counter / 5f;
 			if (mult > 0)
-				DrawStar(lightColor, 0.8f, mult);
+				DrawStar(lightColor, mult);
 
 			return false;
 		}
