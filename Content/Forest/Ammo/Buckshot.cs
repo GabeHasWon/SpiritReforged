@@ -11,6 +11,7 @@ public class Buckshot : ModItem, IShotgunAmmo
 	public override void SetDefaults()
 	{
 		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
+		Item.shoot = ModContent.ProjectileType<ShotProjectile>();
 		Item.ammo = ModContent.ItemType<Shot>();
 		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;
@@ -29,7 +30,7 @@ public class Buckshot : ModItem, IShotgunAmmo
 
 		Dust.NewDustPerfect(position + velocity, DustID.Smoke, Vector2.Normalize(velocity).RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
 		
-		return PreNewProjectile.New(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<ShotProjectile>(), damage, knockback, player.whoAmI, preSpawnAction: (projectile) =>
+		return PreNewProjectile.New(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), type, damage, knockback, player.whoAmI, preSpawnAction: (projectile) =>
 		{
 			projectile.scale += 0.2f + Main.rand.NextFloat(0.5f);
 			(projectile.ModProjectile as ShotProjectile).BaseColor = new(255, 130, 0); // tint bullets slightly more red

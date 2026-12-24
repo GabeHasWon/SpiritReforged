@@ -32,7 +32,7 @@ public class TotalRecall : ModItem
 		Item.rare = ItemRarityID.Orange;
 	}
 
-	public override bool AltFunctionUse(Player player) => Main.projectile.Any(p => p.active && p.owner == player.whoAmI && p.TryGetGlobalProjectile(out RecallProjectile global) && global._active && global._lingerTime > 0);
+	public override bool AltFunctionUse(Player player) => Main.projectile.Any(p => p.active && p.owner == player.whoAmI && p.TryGetGlobalProjectile(out RecallProjectile global) && global.active && global.lingerTime > 0);
 
 	public override void UseItemFrame(Player player)
 	{
@@ -140,29 +140,26 @@ public class RecallProjectile : GlobalProjectile
 	public static readonly Asset<Texture2D> SmallBulletTexture = typeof(TotalRecall).Texture("TotalRecallSmallBullet");
 	public static readonly Asset<Texture2D> LargeBulletTexture = typeof(TotalRecall).Texture("TotalRecallLargeBullet");
 
-	// all bullets that count as slugs
-	public readonly static List<int> slugIDs = [ModContent.ProjectileType<SlugProjectile>()];
-
 	public override bool InstancePerEntity => true;
+
 	public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => entity.CountsAsClass<RangedDamageClass>();
 
-	public Vector2 _pullbackPosition;
-	public Vector2 _originalVelocity;
+	public bool active;
+	public int lingerTime;
 
-	public bool _pullingBack;
-	public bool _active;
-	public bool _red;
-	public bool _hitTile;
+	private Vector2 _pullbackPosition;
+	private Vector2 _originalVelocity;
 
-	public int _maxPullbackTime;
-	public int _lingerTime;
-	public int _lifeTime;
+	private bool _pullingBack;
+	private bool _red;
+	private int _maxPullbackTime;
+	private int _lifeTime;
 
-	public float _bulletRotation;
+	private float _bulletRotation;
+	private TotalRecallDistortionHandler.DistortionShaderItem _shaderItem;
 
-	public TotalRecallDistortionHandler.DistortionShaderItem _shaderItem;
+	public static bool IsSlug(Projectile projectile) => ShotgunProjectileLoader.AmmoByProjectileType.TryGetValue(projectile.type, out IShotgunAmmo shotgunAmmo) && shotgunAmmo.Modifiers.ShotCount.ApplyTo(1) == 1;
 
-	public bool IsSlug(Projectile projectile) => slugIDs.Contains(projectile.type);
 	public float LifetimeProgress(Projectile projectile) => _lifeTime / (float)(MAX_LIFE_TIME * (IsSlug(projectile) ? 2f : 1f) * (1 + projectile.extraUpdates));
 
 	public override void OnSpawn(Projectile projectile, IEntitySource source)
@@ -170,7 +167,7 @@ public class RecallProjectile : GlobalProjectile
 		if (source is EntitySource_ItemUse_WithAmmo ammoSource && ammoSource.Item.ModItem is TotalRecall)
 		{
 			_red = Main.rand.NextBool();
-			_active = true;
+			active = true;
 			_maxPullbackTime = projectile.timeLeft;
 			_bulletRotation = Main.rand.NextFloat(MathHelper.TwoPi);
 			_originalVelocity = projectile.velocity;
@@ -179,7 +176,7 @@ public class RecallProjectile : GlobalProjectile
 
 	public override bool? CanDamage(Projectile projectile)
 	{
-		if (_active && !_pullingBack)
+		if (active && !_pullingBack)
 		{
 			return projectile.timeLeft > 1;
 		}
@@ -189,7 +186,7 @@ public class RecallProjectile : GlobalProjectile
 
 	public override bool PreAI(Projectile projectile)
 	{
-		if (_active && !_pullingBack)
+		if (active && !_pullingBack)
 		{
 			if (projectile.timeLeft > 2)
 			{
@@ -219,7 +216,7 @@ public class RecallProjectile : GlobalProjectile
 				}
 				else
 				{
-					float lingerProgress = _lingerTime / (float)(MAX_LINGER_TIME * (1 + projectile.extraUpdates));
+					float lingerProgress = lingerTime / (float)(MAX_LINGER_TIME * (1 + projectile.extraUpdates));
 
 					_shaderItem.Position = projectile.Center;
 					_shaderItem.timeActive = 2;
@@ -232,7 +229,7 @@ public class RecallProjectile : GlobalProjectile
 					_shaderItem.ColorInterpolant = _red ? 1 - lingerProgress : lingerProgress;
 				}
 
-				if (++_lingerTime > MAX_LINGER_TIME * (1 + projectile.extraUpdates))
+				if (++lingerTime > MAX_LINGER_TIME * (1 + projectile.extraUpdates))
 				{
 					projectile.Kill();
 					ParticleRenderers.UnderProjectiles.Add(new TotalRecallBulletParticle(projectile.Center, -Vector2.UnitY.RotatedByRandom(0.5f) * Main.rand.NextFloat(3f), 1f, 120, IsSlug(projectile)));
@@ -247,7 +244,7 @@ public class RecallProjectile : GlobalProjectile
 
 	public override bool OnTileCollide(Projectile projectile, Vector2 oldVelocity)
 	{
-		if (_shaderItem is not null && _active)
+		if (_shaderItem is not null && active)
 		{
 			ParticleRenderers.OverSolids.Add(new TotalRecallDistortionParticle(projectile.Center, _shaderItem.Scale, _shaderItem.DistortionStrength, _shaderItem.ColorInterpolant, 20, IsSlug(projectile)));
 			ParticleRenderers.UnderProjectiles.Add(new TotalRecallBulletParticle(projectile.Center, -Vector2.UnitY.RotatedByRandom(0.5f) * Main.rand.NextFloat(3f), 1f, 120, IsSlug(projectile)));
@@ -258,7 +255,7 @@ public class RecallProjectile : GlobalProjectile
 					Color.Lerp(Color.LightBlue, Color.MediumVioletRed, Main.rand.NextFloat()), Main.rand.NextFloat(0.2f, 0.4f), 40, extraUpdateAction: p => p.Velocity *= 0.95f));
 			}
 
-			_active = false;
+			active = false;
 		}
 
 		return base.OnTileCollide(projectile, oldVelocity);
@@ -266,7 +263,7 @@ public class RecallProjectile : GlobalProjectile
 
 	public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
 	{
-		if (_shaderItem is not null && _active && projectile.penetrate == 1)
+		if (_shaderItem is not null && active && projectile.penetrate == 1)
 		{
 			ParticleRenderers.OverSolids.Add(new TotalRecallDistortionParticle(projectile.Center, _shaderItem.Scale, _shaderItem.DistortionStrength, _shaderItem.ColorInterpolant, 20, IsSlug(projectile)));
 			ParticleRenderers.UnderProjectiles.Add(new TotalRecallBulletParticle(projectile.Center, -Vector2.UnitY.RotatedByRandom(0.5f) * Main.rand.NextFloat(3f), 1f, 120, IsSlug(projectile)));
@@ -277,13 +274,13 @@ public class RecallProjectile : GlobalProjectile
 					Color.Lerp(Color.LightBlue, Color.MediumVioletRed, Main.rand.NextFloat()), Main.rand.NextFloat(0.2f, 0.4f), 40, extraUpdateAction: p => p.Velocity *= 0.95f));
 			}
 
-			_active = false;
+			active = false;
 		}
 	}
 
 	public override void AI(Projectile projectile)
 	{
-		if (_active && _pullingBack)
+		if (active && _pullingBack)
 		{
 			if (projectile.Distance(_pullbackPosition) < 50f)
 				projectile.Kill();
@@ -297,16 +294,16 @@ public class RecallProjectile : GlobalProjectile
 
 	public override bool PreDraw(Projectile projectile, ref Color lightColor)
 	{
-		if (!_active)
+		if (!active)
 			return true;
 
 		Texture2D bulletTex = IsSlug(projectile) ? LargeBulletTexture.Value : SmallBulletTexture.Value;
 		Texture2D star = AssetLoader.LoadedTextures["Star"].Value;
 		Texture2D bloom = AssetLoader.LoadedTextures["Bloom"].Value;
 
-		if (!_pullingBack && _lingerTime > 0)
+		if (!_pullingBack && lingerTime > 0)
 		{
-			float lingerProgress = _lingerTime / (float)(MAX_LINGER_TIME * (1 + projectile.extraUpdates));
+			float lingerProgress = lingerTime / (float)(MAX_LINGER_TIME * (1 + projectile.extraUpdates));
 
 			float fade = 1f;
 
@@ -329,17 +326,17 @@ public class RecallProjectile : GlobalProjectile
 			Main.EntitySpriteDraw(bulletTex, drawPosition, null, Color.White * fade, _bulletRotation, bulletTex.Size() / 2f, 1f, 0f);
 		}
 
-		return _lingerTime <= 0 || _pullingBack;
+		return lingerTime <= 0 || _pullingBack;
 	}
 
 	public static void Pullback(Player player)
 	{
 		foreach (Projectile p in Main.ActiveProjectiles)
 		{
-			if (p.active && p.TryGetGlobalProjectile<RecallProjectile>(out var gp) && gp._active && gp._lingerTime > 0)
+			if (p.active && p.TryGetGlobalProjectile<RecallProjectile>(out var gp) && gp.active && gp.lingerTime > 0)
 			{
 				if (gp._shaderItem is not null)
-					ParticleRenderers.OverSolids.Add(new TotalRecallDistortionParticle(p.Center, gp._shaderItem.Scale, gp._shaderItem.DistortionStrength, gp._shaderItem.ColorInterpolant, 25, gp.IsSlug(p)));
+					ParticleRenderers.OverSolids.Add(new TotalRecallDistortionParticle(p.Center, gp._shaderItem.Scale, gp._shaderItem.DistortionStrength, gp._shaderItem.ColorInterpolant, 25, IsSlug(p)));
 
 				for (int i = 0; i < 2; i++)
 				{

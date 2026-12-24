@@ -1,4 +1,5 @@
-﻿using SpiritReforged.Common.PlayerCommon;
+﻿using SpiritReforged.Common.ItemCommon;
+using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Forest.Ammo;
 using SpiritReforged.Content.Particles;
@@ -149,5 +150,19 @@ public class ShotgunGlobalItem : GlobalItem
 		}
 
 		return projectiles.ToArray();
+	}
+}
+
+public class ShotgunProjectileLoader : ModSystem
+{
+	public static readonly Dictionary<int, IShotgunAmmo> AmmoByProjectileType = [];
+
+	public override void PostSetupContent()
+	{
+		foreach (ModItem modItem in Mod.GetContent<ModItem>())
+		{
+			if (modItem is IShotgunAmmo iShotgunAmmo)
+				AmmoByProjectileType.Add(modItem.Item.shoot, iShotgunAmmo);
+		}
 	}
 }
