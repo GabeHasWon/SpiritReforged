@@ -4,6 +4,7 @@ using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Forest.Ammo;
 using SpiritReforged.Content.Particles;
+using SpiritReforged.Content.SaltFlats.Tiles.Salt;
 using Terraria.Audio;
 using Terraria.DataStructures;
 
@@ -59,7 +60,7 @@ public class SaltShot : ModItem, IShotgunAmmo
 
 public class SaltShotProjectile : ModProjectile
 {
-	public static readonly Asset<Texture2D> BaseTexture = DrawHelpers.RequestLocal<SaltShotProjectile>("SaltShotProjectile", false);
+	public static readonly Asset<Texture2D> BaseTexture = typeof(SaltShotProjectile).Texture("SaltShotProjectile");
 
 	private static readonly List<int> eyeEnemies = [
 		NPCID.EyeofCthulhu,
@@ -120,17 +121,17 @@ public class SaltShotProjectile : ModProjectile
 
 	public override bool PreDraw(ref Color lightColor)
 	{
-		var tex = BaseTexture.Value;
-		var bloom = AssetLoader.LoadedTextures["Bloom"].Value;
+		const int bloom_fade = 70;
 
-		var frame = tex.Frame(1, 4, 0, Projectile.frame);
+		Texture2D tex = BaseTexture.Value;
+		Texture2D bloom = AssetLoader.LoadedTextures["Bloom"].Value;
+		Rectangle frame = tex.Frame(1, 4, 0, Projectile.frame);
 
-		const int bloomFade = 70;
-		int bloomTime = MAX_TIMELEFT - bloomFade;
+		int bloomTime = MAX_TIMELEFT - bloom_fade;
 
-		if (Projectile.timeLeft > MAX_TIMELEFT - bloomFade)
+		if (Projectile.timeLeft > MAX_TIMELEFT - bloom_fade)
 		{
-			float fadeOut = (Projectile.timeLeft - bloomTime) / (float)bloomFade;
+			float fadeOut = (Projectile.timeLeft - bloomTime) / (float)bloom_fade;
 
 			Main.spriteBatch.Draw(bloom, Projectile.Center - Main.screenPosition, null, Color.MediumPurple.Additive() * 0.3f * fadeOut, Projectile.rotation, bloom.Size() / 2f, Projectile.scale * 0.135f, 0f, 0f);
 			Main.spriteBatch.Draw(bloom, Projectile.Center - Main.screenPosition, null, Color.White.Additive() * 0.25f * fadeOut, Projectile.rotation, bloom.Size() / 2f, Projectile.scale * 0.11f, 0f, 0f);
@@ -216,12 +217,9 @@ public class SaltShotProjectile : ModProjectile
 				Dust.NewDustPerfect(Projectile.Center, DustID.Blood, Main.rand.NextVector2Circular(2.5f, 2.5f), 100, default, 0.9f).noGravity = true;
 	}
 
-	public override void OnKill(int timeLeft)
-	{
-		SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Tile/SaltMine" + Main.rand.Next(1, 4)) with { Pitch = 0.3f, Volume = 0.33f }, Projectile.Center); //CACHE ME
-	}
+	public override void OnKill(int timeLeft) => SoundEngine.PlaySound(SaltBlock.Break with { Pitch = 0.3f, Volume = 0.33f }, Projectile.Center);
 
-	void SpawnDusts()
+	private void SpawnDusts()
 	{
 		for (int i = 0; i < 2; i++)
 			Dust.NewDustPerfect(Projectile.Center, DustID.Pearlsand, Main.rand.NextVector2Circular(0.5f, 0.5f), 200, default, 0.65f).noGravity = true;

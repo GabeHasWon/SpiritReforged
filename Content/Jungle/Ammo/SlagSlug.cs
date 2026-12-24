@@ -52,7 +52,7 @@ public class SlagSlug : ModItem, IShotgunAmmo
 
 public class SlagSlugProjectile : SlugProjectile
 {
-	public override Asset<Texture2D> BaseTexture => DrawHelpers.RequestLocal<SlagSlugProjectile>("SlagSlugProjectile", false);
+	public override Asset<Texture2D> BaseTexture => typeof(SlagSlugProjectile).Texture("SlagSlugProjectile");
 
 	protected override void GravityUpdate()
 	{

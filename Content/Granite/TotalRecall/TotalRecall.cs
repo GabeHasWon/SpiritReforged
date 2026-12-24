@@ -137,6 +137,9 @@ public class RecallProjectile : GlobalProjectile
 	public const int MAX_LINGER_TIME = 200;
 	public const int MAX_LIFE_TIME = 15;
 
+	public static readonly Asset<Texture2D> SmallBulletTexture = typeof(TotalRecall).Texture("TotalRecallSmallBullet");
+	public static readonly Asset<Texture2D> LargeBulletTexture = typeof(TotalRecall).Texture("TotalRecallLargeBullet");
+
 	// all bullets that count as slugs
 	public readonly static List<int> slugIDs = [ModContent.ProjectileType<SlugProjectile>()];
 
@@ -164,12 +167,12 @@ public class RecallProjectile : GlobalProjectile
 
 	public override void OnSpawn(Projectile projectile, IEntitySource source)
 	{
-		if (source is EntitySource_ItemUse_WithAmmo ammoSource && ammoSource.Item.ModItem is not null and TotalRecall totalRecall)
+		if (source is EntitySource_ItemUse_WithAmmo ammoSource && ammoSource.Item.ModItem is TotalRecall)
 		{
 			_red = Main.rand.NextBool();
 			_active = true;
 			_maxPullbackTime = projectile.timeLeft;
-			_bulletRotation = Main.rand.NextFloat(6.28f);
+			_bulletRotation = Main.rand.NextFloat(MathHelper.TwoPi);
 			_originalVelocity = projectile.velocity;
 		}
 	}
@@ -297,12 +300,9 @@ public class RecallProjectile : GlobalProjectile
 		if (!_active)
 			return true;
 
-		var bulletTex = ModContent.Request<Texture2D>("SpiritReforged/Content/Granite/TotalRecall/TotalRecallSmallBullet").Value;
-		var star = AssetLoader.LoadedTextures["Star"].Value;
-		var bloom = AssetLoader.LoadedTextures["Bloom"].Value;
-
-		if (IsSlug(projectile))
-			bulletTex = ModContent.Request<Texture2D>("SpiritReforged/Content/Granite/TotalRecall/TotalRecallSlugBullet").Value;
+		Texture2D bulletTex = IsSlug(projectile) ? LargeBulletTexture.Value : SmallBulletTexture.Value;
+		Texture2D star = AssetLoader.LoadedTextures["Star"].Value;
+		Texture2D bloom = AssetLoader.LoadedTextures["Bloom"].Value;
 
 		if (!_pullingBack && _lingerTime > 0)
 		{
@@ -322,11 +322,11 @@ public class RecallProjectile : GlobalProjectile
 
 			Vector2 drawPosition = projectile.Center + Main.rand.NextVector2Circular(2f, 2f) * lingerProgress - Main.screenPosition;
 
-			Main.spriteBatch.Draw(bloom, projectile.Center - Main.screenPosition, null, color.Additive() * outlineFade * 0.15f, 0f, bloom.Size() / 2f, projectile.scale * 0.2f, 0f, 0f);
+			Main.EntitySpriteDraw(bloom, projectile.Center - Main.screenPosition, null, color.Additive() * outlineFade * 0.15f, 0f, bloom.Size() / 2f, projectile.scale * 0.2f, 0f);
 
-			DrawHelpers.DrawOutline((offset) => Main.spriteBatch.Draw(bulletTex, drawPosition + offset, null, color.Additive() * outlineFade, _bulletRotation, bulletTex.Size() / 2f, 1f, 0f, 0f));
+			Graphics.DrawOutline((offset) => Main.EntitySpriteDraw(bulletTex, drawPosition + offset, null, color.Additive() * outlineFade, _bulletRotation, bulletTex.Size() / 2f, 1f, 0f));
 
-			Main.spriteBatch.Draw(bulletTex, drawPosition, null, Color.White * fade, _bulletRotation, bulletTex.Size() / 2f, 1f, 0f, 0f);
+			Main.EntitySpriteDraw(bulletTex, drawPosition, null, Color.White * fade, _bulletRotation, bulletTex.Size() / 2f, 1f, 0f);
 		}
 
 		return _lingerTime <= 0 || _pullingBack;
@@ -363,13 +363,11 @@ public class TotalRecallBulletParticle(Vector2 position, Vector2 velocity, float
 {
 	public override string TexturePath => AssetLoader.EmptyTexture;
 
-	internal bool Slug = slug;
-	public static readonly Asset<Texture2D> SmallTex = Graphics.Tex("SpiritReforged/Content/Granite/TotalRecall/TotalRecallSmallBullet");
-	public static readonly Asset<Texture2D> SlugTex = Graphics.Tex("SpiritReforged/Content/Granite/TotalRecall/TotalRecallSlugBullet");
+	public bool Slug = slug;
 
 	public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
 	{
-		Texture2D texture = Slug ? SlugTex.Value : SmallTex.Value;
+		Texture2D texture = Slug ? RecallProjectile.LargeBulletTexture.Value : RecallProjectile.SmallBulletTexture.Value;
 
 		float fade = 1f;
 		if (Progress > 0.8f)

@@ -54,7 +54,7 @@ public class Slug : ModItem, IShotgunAmmo
 /// </summary>
 public class SlugProjectile : ModProjectile
 {
-	public virtual Asset<Texture2D> BaseTexture => DrawHelpers.RequestLocal<SlugProjectile>("SlugProjectile", false);
+	public virtual Asset<Texture2D> BaseTexture => typeof(SlugProjectile).Texture("SlugProjectile");
 
 	public const int MAX_TIMELEFT = 720;
 	public const int TIME_TILL_GRAVITY = 60;

@@ -9,7 +9,7 @@ public class PearlString : ModItem, IFlagged
 	public override void SetStaticDefaults()
 	{
 		ItemID.Sets.ShimmerTransformToItem[Type] = ItemID.WhitePearl;
-		DiscoveryHelper.RegisterPickup(Type, SoundID.CoinPickup with { Pitch = .25f });
+		DiscoveryHelper.RegisterPickup(Type, SoundID.CoinPickup with { Pitch = 0.25f });
 	}
 
 	public override void SetDefaults()

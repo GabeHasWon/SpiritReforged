@@ -71,7 +71,7 @@ public interface IShotgunAmmo
 public class ShotgunGlobalItem : GlobalItem
 {
 	/// <summary> The shotgun stats of this item. <para/>Only necessary for vanilla or other modded types to exhibit shotgun behaviour.<br/>Modded items may dynamically call <see cref="ShotgunShoot"/> instead.</summary>
-	public static readonly (float countStat, float spreadStat)?[] Shotgun = SpiritSets.ItemFactory.CreateNamedSet(nameof(Shotgun)).Description("Whether this item will be considered a shotgun and uses shotgun stats").RegisterCustomSet<(float countStat, float spreadStat)?>(null);
+	public static readonly (float countStat, float spreadStat)?[] Shotgun = ItemID.Sets.Factory.CreateNamedSet(nameof(Shotgun)).Description("Whether this item will be considered a shotgun and uses shotgun stats").RegisterCustomSet<(float countStat, float spreadStat)?>(null);
 
 	public override bool AppliesToEntity(Item entity, bool lateInstantiation) => Shotgun[entity.type] != null;
 

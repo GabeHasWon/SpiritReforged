@@ -23,7 +23,7 @@ public class AvariceRing : ModItem
 
 		// Pearl String Effects
 		player.luck += 0.15f;
-		player.GetModPlayer<CoinLootPlayer>().AddMult(10);
+		player.GetModPlayer<StatsPlayer>().CoinDrops += 0.1f;
 	}
 
 	public override void AddRecipes() => CreateRecipe().AddIngredient(ItemID.GreedyRing).AddIngredient<PearlString>().AddTile(TileID.TinkerersWorkbench).Register();

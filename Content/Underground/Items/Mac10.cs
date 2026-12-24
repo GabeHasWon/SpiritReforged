@@ -12,7 +12,7 @@ namespace SpiritReforged.Content.Underground.Items;
 
 public class Mac10 : ReloadableItem
 {
-	public static readonly Asset<Texture2D> FlashTexture = DrawHelpers.RequestLocal<Mac10>("Mac10_Flash", true);
+	public static readonly Asset<Texture2D> FlashTexture = typeof(Mac10).Texture("Mac10_Flash");
 
 	public override IReloadable.MagazineInfo Magazine => new(15, Item.useTime * 13);
 

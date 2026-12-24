@@ -10,7 +10,19 @@ namespace SpiritReforged.Content.Forest.Survivalist;
 
 public class SurvivalistGrenadeProjectile : ModProjectile
 {
-	internal SlotId loopingSound;
+	public static readonly SoundStyle LoopingSound = new("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/SurvivalistGrenadeLooping")
+	{
+		IsLooped = true,
+		Volume = 0.33f
+	};
+
+	public static readonly SoundStyle ExplosionSound = new("SpiritReforged/Assets/SFX/Item/Explosion", 3)
+	{
+		Volume = 0.66f,
+		PitchVariance = 0.1f
+	};
+
+	private SlotId _loopingSoundSlot;
 
 	public override void SetDefaults()
 	{
@@ -26,11 +38,11 @@ public class SurvivalistGrenadeProjectile : ModProjectile
 	public override void AI()
 	{
 		if (Projectile.ai[0] == 0)
-			loopingSound = SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Shotguns/SurvivalistGrenadeLooping") { IsLooped = true, Volume = 0.33f }, Projectile.Center); //CACHE ME
+			_loopingSoundSlot = SoundEngine.PlaySound(LoopingSound, Projectile.Center); //CACHE ME
 
-		if (loopingSound.IsValid)
+		if (_loopingSoundSlot.IsValid)
 		{
-			SoundEngine.TryGetActiveSound(loopingSound, out var result);
+			SoundEngine.TryGetActiveSound(_loopingSoundSlot, out var result);
 			if (result is not null)
 				result.Position = Projectile.Center;
 		}
@@ -73,7 +85,7 @@ public class SurvivalistGrenadeProjectile : ModProjectile
 		if (Main.myPlayer == Projectile.owner)
 			ScreenshakeHelper.Shake(Projectile.Center, -Projectile.velocity * 0.25f, 1.5f, 2, 10);
 
-		if (SoundEngine.TryGetActiveSound(loopingSound, out var result))
+		if (SoundEngine.TryGetActiveSound(_loopingSoundSlot, out var result))
 			result.Stop();
 
 		Projectile.velocity *= 0f;
@@ -86,7 +98,7 @@ public class SurvivalistGrenadeProjectile : ModProjectile
 
 		float strength = Main.rand.NextFloat(0.9f, 1.33f);
 
-		SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/Explosion_0" + Main.rand.Next(1, 3)) { Volume = 0.66f, PitchVariance = 0.1f }, Projectile.Center); //CACHE ME
+		SoundEngine.PlaySound(ExplosionSound, Projectile.Center);
 
 		for (int i = 0; i < (int)(12 * strength); i++)
 		{
@@ -180,9 +192,8 @@ public class SurvivalistGrenadeProjectile : ModProjectile
 		if (Projectile.penetrate < 0)
 			return false;
 
-		var texture = TextureAssets.Projectile[Type].Value;
-
-		Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, texture.Size() / 2f, Projectile.scale, 0f, 0f);
+		Texture2D texture = TextureAssets.Projectile[Type].Value;
+		Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, texture.Size() / 2f, Projectile.scale, 0f);
 
 		return false;
 	}

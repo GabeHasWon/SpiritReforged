@@ -67,6 +67,7 @@ public class ShotgunShellParticle : Particle
 		Texture2D texture = ModContent.Request<Texture2D>(_modAmmo.Texture + "_Shell").Value;
 		Texture2D bloom = AssetLoader.LoadedTextures["BloomNonPremult"].Value;
 
+		Vector2 anchor = settings.AnchorPosition;
 		float rotation = Rotation;
 		float fade;
 
@@ -75,14 +76,8 @@ public class ShotgunShellParticle : Particle
 		else
 			fade = 1f - (Progress - 0.1f) / 0.9f;
 
-		spriteBatch.End(); //BATCH ME
-		spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.NonPremultiplied, Main.DefaultSamplerState, default, Main.Rasterizer, null, Main.GameViewMatrix.TransformationMatrix); //BATCH ME
-
-		spriteBatch.Draw(bloom, Position - Main.screenPosition, null, Color.Black * 0.5f * fade, 0f, bloom.Size() / 2, Scale * 0.35f, 0, 0); //BATCH ME
-
-		spriteBatch.End(); //BATCH ME
-		spriteBatch.BeginDefault(); //BATCH ME 
-
-		spriteBatch.Draw(texture, Position - Main.screenPosition, null, Lighting.GetColor((int)Position.X / 16, (int)Position.Y / 16, Color) * fade, rotation, texture.Size() / 2, Scale, 0, 0); //BATCH ME
+		Graphics.DrawOutline((offset) =>
+		spriteBatch.Draw(TextureColorCache.ColorSolid(texture, Color.White), Position + anchor + offset, null, Color.Black * 0.2f * fade, rotation, texture.Size() / 2, Scale, 0, 0));
+		spriteBatch.Draw(texture, Position + anchor, null, Lighting.GetColor((int)Position.X / 16, (int)Position.Y / 16, Color) * fade, rotation, texture.Size() / 2, Scale, 0, 0);
 	}
 }

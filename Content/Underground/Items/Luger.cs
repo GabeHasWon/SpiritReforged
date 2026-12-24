@@ -10,7 +10,7 @@ namespace SpiritReforged.Content.Underground.Items;
 
 public class Luger : ReloadableItem
 {
-	public static readonly Asset<Texture2D> HeldTexture = DrawHelpers.RequestLocal<Luger>("LugerHeld", false);
+	public static readonly Asset<Texture2D> HeldTexture = typeof(Luger).Texture("LugerHeld");
 
 	public override IReloadable.MagazineInfo Magazine => new(4, 60);
 

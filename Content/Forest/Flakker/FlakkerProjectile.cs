@@ -104,19 +104,17 @@ public class FlakkerProjectile : ModProjectile
 
 	public override bool PreDraw(ref Color lightColor)
 	{
-		var texture = TextureAssets.Projectile[Type].Value;
+		Texture2D texture = TextureAssets.Projectile[Type].Value;
 
 		for (int i = 0; i < Projectile.oldPos.Length; i++)
 		{
 			float lerp = 1f - i / (float)Projectile.oldPos.Length;
-
 			Vector2 drawPosition = Projectile.oldPos[i] + Projectile.Size / 2 - Main.screenPosition;
 
-			Main.spriteBatch.Draw(texture, drawPosition, null, lightColor * lerp * 0.33f, Projectile.rotation, texture.Size() / 2f, Projectile.scale, 0f, 0f); //MAIN.ENTITYSPRITEDRAW
+			Main.EntitySpriteDraw(texture, drawPosition, null, lightColor * lerp * 0.33f, Projectile.rotation, texture.Size() / 2f, Projectile.scale, 0f);
 		}
 
-		Main.spriteBatch.Draw(texture, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, texture.Size() / 2f, Projectile.scale, 0f, 0f); //MAIN.ENTITYSPRITEDRAW
-
+		Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, texture.Size() / 2f, Projectile.scale, 0f, 0f);
 		return false;
 	}
 }

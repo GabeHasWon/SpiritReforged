@@ -80,14 +80,14 @@ public abstract class ReloadableItem : ModItem, IReloadable
 					spriteBatch.Draw(bloomTexture, position + offset, null, Color.White.Additive() * fadeOut * 0.15f, 0f, bloomTexture.Size() / 2f, 0.15f, 0f, 0f);
 					spriteBatch.Draw(bloomTexture, position + offset, null, Color.LightYellow.Additive() * fadeOut * 0.1f, 0f, bloomTexture.Size() / 2f, 0.1f, 0f, 0f);
 
-					DrawHelpers.DrawOutline((extraOffset) =>
+					Graphics.DrawOutline((extraOffset) =>
 					spriteBatch.Draw(texture, position + offset + extraOffset + shake, source, Color.Yellow * fadeOut, rotation, source.Size() / 2f, 1f, 0f, 0f));
 
 					spriteBatch.Draw(texture, position + offset + shake, source, Main.mouseColor * fadeOut, rotation, source.Size() / 2f, scale, 0f, 0f);
 				}
 				else
 				{
-					DrawHelpers.DrawOutline((extraOffset) =>
+					Graphics.DrawOutline((extraOffset) =>
 					spriteBatch.Draw(texture, position + offset + extraOffset, source, Main.MouseBorderColor * fadeOut, 0f, source.Size() / 2f, 1f, 0f, 0f));
 
 					spriteBatch.Draw(texture, position + offset, source, Main.mouseColor * fadeOut, 0f, source.Size() / 2f, 1f, 0f, 0f);

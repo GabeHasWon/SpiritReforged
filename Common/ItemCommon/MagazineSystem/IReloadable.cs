@@ -30,7 +30,7 @@ public interface IReloadable
 
 	public MagazineInfo Magazine { get; }
 
-	/// <summary> ptional hook for playing pitch-shifted or randomized shoot audio without conflicting with vanilla <see cref="Item.UseSound"/>.
+	/// <summary> positional hook for playing pitch-shifted or randomized shoot audio without conflicting with vanilla <see cref="Item.UseSound"/>.
 	/// Leave <see cref="Item.UseSound"/> null if you play the gunshot here. </summary>
 	/// <param name="item">The item being used.</param>
 	/// <param name="player">The player using the item.</param>
@@ -282,7 +282,7 @@ public class MagazinePlayer : ModPlayer
 			{
 				float lerp = (1f - Progress - 0.5f) / 0.5f;
 
-				DrawHelpers.DrawOutline((offset) =>
+				Graphics.DrawOutline((offset) =>
 				spritebatch.Draw(texture, Position + anchor + offset * Scale, source, Color.Lerp(Color.Orange, Main.MouseBorderColor, 1 - lerp) * lerp, Rotation, source.Size() / 2f, Scale, 0, 0));
 			}
 
