@@ -132,9 +132,9 @@ EcotoneEdges: {
 
 DamageClasses: {
 	HybridDamageClass.DisplayName: Hybrid Damage Class
-	GreatshieldClass.DisplayName: Greatshield Class
-	WrenchClass.DisplayName: Wrench Class
-	ShotgunClass.DisplayName: Shotgun Class
+	GreatshieldClass.DisplayName: "{$LegacyTooltip.2}"
+	WrenchClass.DisplayName: "{$LegacyTooltip.53}"
+	ShotgunClass.DisplayName: "{$LegacyTooltip.3}"
 }
 
 BackpackPickupEnabled: Direct pickup: Enabled

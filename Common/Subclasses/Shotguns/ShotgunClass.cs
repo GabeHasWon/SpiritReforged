@@ -1,6 +1,9 @@
-﻿namespace SpiritReforged.Common.Subclasses.Shotguns;
+﻿using SpiritReforged.Common.ItemCommon;
+using SpiritReforged.Common.Subclasses.Greatshields;
 
-internal class ShotgunClass : SubclassClass
+namespace SpiritReforged.Common.Subclasses.Shotguns;
+
+public class ShotgunClass : DamageClass, IModifyTooltip
 {
 	public override StatInheritanceData GetModifierInheritance(DamageClass damageClass)
 	{
@@ -11,4 +14,6 @@ internal class ShotgunClass : SubclassClass
 	}
 
 	public override bool GetEffectInheritance(DamageClass damageClass) => damageClass == Ranged;
+
+	void IModifyTooltip.ModifyTooltips(Item item, List<TooltipLine> tooltips) => GreatshieldClass.TrimDamageLine(item, tooltips);
 }

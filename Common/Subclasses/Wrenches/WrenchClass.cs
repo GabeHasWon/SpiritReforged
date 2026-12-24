@@ -1,6 +1,9 @@
-﻿namespace SpiritReforged.Common.Subclasses.Wrenches;
+﻿using SpiritReforged.Common.ItemCommon;
+using SpiritReforged.Common.Subclasses.Greatshields;
 
-internal class WrenchClass : SubclassClass
+namespace SpiritReforged.Common.Subclasses.Wrenches;
+
+public class WrenchClass : DamageClass, IModifyTooltip
 {
 	public override StatInheritanceData GetModifierInheritance(DamageClass damageClass)
 	{
@@ -11,4 +14,6 @@ internal class WrenchClass : SubclassClass
 	}
 
 	public override bool GetEffectInheritance(DamageClass damageClass) => damageClass == Summon;
+
+	void IModifyTooltip.ModifyTooltips(Item item, List<TooltipLine> tooltips) => GreatshieldClass.TrimDamageLine(item, tooltips);
 }
