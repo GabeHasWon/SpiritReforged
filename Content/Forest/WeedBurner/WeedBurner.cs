@@ -84,8 +84,8 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 
 		Projectile.TryGetOwner(out var player);
 
-		if (Progress < 0.5f)
-			Projectile.position += Main.player[Projectile.owner].velocity * (1 - Progress / 0.5f);
+		if (Progress < 0.1f)
+			Projectile.position += Main.player[Projectile.owner].velocity * (1 - Progress / 0.1f);
 
 		float scale = Projectile.scale;
 		Color color;
@@ -194,6 +194,8 @@ class WeedBurnerHeld : ModProjectile
 
 		if (Timer == 0f)
 		{
+			SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Flamethrowers/FlamethrowerIgnite") with { Volume = 0.15f, Pitch = 0.1f }, Owner.Center);
+
 			// we would like to run code that deals with the players mouse only on the players client (for multiplayer purposes)
 			if (Main.myPlayer == Projectile.owner)
 				Projectile.velocity = Owner.DirectionTo(Main.MouseWorld);
@@ -238,10 +240,14 @@ class WeedBurnerHeld : ModProjectile
 			UpdateHeldProjectile();
 
 			Timer++;
-
 			
 			if (Timer > 45)
 			{
+				if (Timer < 75)
+					ArmOffset = new Vector2(MathHelper.Lerp(0, -8, EaseBuilder.EaseOutBack().Ease((Timer - 45) / 30f)), 0f).RotatedBy(Projectile.rotation);
+				else
+					ArmOffset = new Vector2(-8f, 0f).RotatedBy(Projectile.rotation);
+
 				if (Timer % 10 == 0)
 					SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Flamethrowers/FlamethrowerFire_01") with { MaxInstances = 0, Volume = 0.2f }, Owner.Center);
 
@@ -325,19 +331,20 @@ class WeedBurnerHeld : ModProjectile
 		else if (_dying)
 			fadeIn = Projectile.timeLeft / 10f;
 
-		Vector2 shake = Vector2.Zero;
-
+		Vector2 barrelShake = Timer > 45 ? Main.rand.NextVector2Circular(0.5f, 0.5f) : Vector2.Zero;
+		Vector2 fuelShake = barrelShake;
+		
 		if (Held.Item.TryGetGlobalItem<FlamethrowerGlobalItem>(out var global))
 			if (global.fuelTime > 0)
 			{
 				float progress = 1 - global.fuelTime / (float)global.maxFuelTime;
 				if (progress < 0.33f)
-					shake = Main.rand.NextVector2CircularEdge(1f, 1f) * (1 - progress / 0.33f);
-			}	
-		
-		Main.spriteBatch.Draw(tex, position + shake, fuelFrame, lightColor * fadeIn, rotation, fuelFrame.Size() / 2f, Projectile.scale, spriteEffects, 0f);
+					fuelShake += Main.rand.NextVector2CircularEdge(1f, 1f) * (1 - progress / 0.33f);
+			}
 
-		Main.spriteBatch.Draw(tex, position, barrelFrame, lightColor * fadeIn, rotation, barrelFrame.Size() / 2f, Projectile.scale, spriteEffects, 0f);
+		Main.spriteBatch.Draw(tex, position + fuelShake, fuelFrame, lightColor * fadeIn, rotation, fuelFrame.Size() / 2f, Projectile.scale, spriteEffects, 0f);
+
+		Main.spriteBatch.Draw(tex, position + barrelShake, barrelFrame, lightColor * fadeIn, rotation, barrelFrame.Size() / 2f, Projectile.scale, spriteEffects, 0f);
 		
 		return false;
 	}

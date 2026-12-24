@@ -54,7 +54,8 @@ public class FlamethrowerGlobalItem : GlobalItem
 		// this matches a new Vector2(8f, 30f) call in the Utils.DrawColorCodedStringWithShadow() call, and is the only time its used in the function
 		if (!cursor.TryGotoNext(MoveType.After, 
 			i => i.MatchLdcR4(8f),
-			i => i.MatchLdcR4(30f)))
+			i => i.MatchLdcR4(30f),
+			i => i.MatchNewobj(typeof(Vector2))))
 		{
 			return;
 		}
