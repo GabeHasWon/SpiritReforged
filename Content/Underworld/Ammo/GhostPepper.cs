@@ -3,7 +3,7 @@ using SpiritReforged.Common.Subclasses.Flamethrowers;
 
 namespace SpiritReforged.Content.Underworld.Ammo;
 
-// TODO: Obtainment / World Generation
+/* This is an accessory whoops
 public class GhostPepper : ModItem, IFlamethrowerAmmo
 {
 	public Color TintColor => new(33, 222, 225);
@@ -23,4 +23,4 @@ public class GhostPepper : ModItem, IFlamethrowerAmmo
 	}
 
 	//public override void AddRecipes() => CreateRecipe(50).AddIngredient(ItemID.BeeWax, 5).AddIngredient<Gasoline>(5).AddTile(TileID.Bottles).Register();
-}
+}*/
