@@ -55,7 +55,7 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 	public override string Texture => AssetLoader.EmptyTexture;
 
 	public Color DrawColor => Projectile.GetAlpha(Color.White);
-
+	public int DustType => (int)Projectile.localAI[0];
 	public float Progress => 1f - Projectile.timeLeft / (float)MAX_TIMELEFT;
 
 	public override void SetDefaults()
@@ -109,8 +109,18 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 		}
 
 		if (Projectile.timeLeft % 2 == 0)
+		{
 			for (int i = 0; i < 2; i++)
 				ParticleRenderers.UnderSolids.Add(new FlamethrowerParticle(Projectile.Center, Projectile.velocity.RotatedByRandom(0.05f) * Main.rand.NextFloat(0.65f) + player.velocity * (1 - Progress), color, Main.rand.NextFloat(0.1f, 0.15f) * scale, 45, Projectile));
+
+			if (Main.rand.NextBool(4))
+			{
+				Dust d = Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2Circular(20, 20), DustType, Projectile.velocity.RotatedByRandom(0.5f) * Main.rand.NextFloat(1.5f), 150, default, Main.rand.NextFloat(0.75f, 1.5f));
+
+				d.noGravity = true;
+				d.noLight = true;
+			}			
+		}
 
 		Projectile.velocity *= 0.945f;
 	}
@@ -249,7 +259,7 @@ class WeedBurnerHeld : ModProjectile
 					ArmOffset = new Vector2(-8f, 0f).RotatedBy(Projectile.rotation);
 
 				if (Timer % 10 == 0)
-					SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Flamethrowers/FlamethrowerFire_01") with { MaxInstances = 0, Volume = 0.2f }, Owner.Center);
+					SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Flamethrowers/FlamethrowerFire_01") with { MaxInstances = 0, Volume = 0.1f }, Owner.Center);
 
 				if (Timer % UseTime == 0)
 				{
@@ -262,11 +272,20 @@ class WeedBurnerHeld : ModProjectile
 					{
 						Owner.PickAmmo(Held.Item, out var projType, out float shootSpeed, out int damage, out float knockBack, out int usedAmmoItemID);
 
+						SoundEngine.PlaySound(SoundID.Item34 with { Volume = 0.5f }, Projectile.Center);
 						Projectile.NewProjectile(Owner.GetSource_ItemUse_WithPotentialAmmo(Held.Item, usedAmmoItemID), Owner.Center + new Vector2(0, 8 * Owner.direction).RotatedBy(Projectile.rotation), Projectile.velocity.RotatedByRandom(Held.Info.GetSpread(Owner)) * Main.rand.NextFloat(shootSpeed * 0.75f, shootSpeed), ModContent.ProjectileType<WeedBurnerFlame>(), damage, knockBack);
 						AttackTimer = 15;
+
+						for (int i = 0; i < 3; i++)
+						{
+							Dust.NewDustPerfect(MuzzlePosition, DustID.Smoke, Projectile.velocity.RotatedByRandom(0.5f) * Main.rand.NextFloat(1f, 3.5f),
+								240, default, 2.5f).noGravity = false;	
+						}
 					}
 				}			
 			}
+			else if (Timer == 45)
+				SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/Subclasses/Flamethrowers/FlamethrowerFire_02") with { Volume = 0.5f, Pitch = 0.1f }, Owner.Center);
 		}
 		else
 		{

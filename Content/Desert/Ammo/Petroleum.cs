@@ -7,6 +7,7 @@ namespace SpiritReforged.Content.Desert.Ammo;
 public class Petroleum : ModItem, IFlamethrowerAmmo
 {
 	public Color TintColor => new(255, 175, 62);
+	public int DustType => DustID.Torch;
 
 	public float FuelMultiplier => 2.25f;
 

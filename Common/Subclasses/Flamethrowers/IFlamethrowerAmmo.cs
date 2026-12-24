@@ -9,6 +9,11 @@ public interface IFlamethrowerAmmo
 	public Color TintColor { get; }
 
 	/// <summary>
+	/// Dust ID used for particle emission
+	/// </summary>
+	public int DustType { get;  }
+
+	/// <summary>
 	/// Fuel Time multiplier
 	/// </summary>
 	public float FuelMultiplier { get; }
@@ -59,13 +64,19 @@ public class FlamethrowerAmmoGlobalProjectile : GlobalProjectile
 		if (HasFlameAmmo(ammoType, out IFlamethrowerAmmo flameAmmo))
 			return flameAmmo.TintColor;
 
-		return Color.Orange;
+		return Color.Orange; // Orange is the default (Used for Gel)
 	}
 
 	public override void OnSpawn(Projectile projectile, IEntitySource source)
 	{
 		if (source is EntitySource_ItemUse_WithAmmo ammoSource) // store ammo type
+		{
 			ammoType = ammoSource.AmmoItemIdUsed;
+			if (HasFlameAmmo(ammoType, out IFlamethrowerAmmo flameAmmo))
+				projectile.localAI[0] = flameAmmo.DustType; // Can be used by IFlamethrowerProjectiles to spawn dusts
+			else
+				projectile.localAI[0] = DustID.Torch; // Torch by default (Gel)
+		}
 	}
 
 	public override void AI(Projectile projectile)

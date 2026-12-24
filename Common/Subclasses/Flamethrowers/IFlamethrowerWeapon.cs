@@ -135,7 +135,7 @@ public class FlamethrowerGlobalItem : GlobalItem
 
 			if (fuelTime <= 0)
 			{
-				SoundEngine.PlaySound(FuelUseSound with { Volume = 0.5f }, player.Center);
+				SoundEngine.PlaySound(FuelUseSound with { Volume = 0.75f }, player.Center);
 
 				fuelTime = (int)(f.Info.MaxFuelTime * multiplier);
 				maxFuelTime = fuelTime;

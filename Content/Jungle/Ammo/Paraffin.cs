@@ -7,6 +7,7 @@ namespace SpiritReforged.Content.Jungle.Ammo;
 public class Paraffin : ModItem, IFlamethrowerAmmo
 {
 	public Color TintColor => new(252, 255, 219);
+	public int DustType => DustID.BubbleBurst_White;
 
 	public float FuelMultiplier => 2.5f;
 

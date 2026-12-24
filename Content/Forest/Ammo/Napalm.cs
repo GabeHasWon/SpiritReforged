@@ -6,6 +6,7 @@ namespace SpiritReforged.Content.Forest.Ammo;
 public class Napalm : ModItem, IFlamethrowerAmmo
 {
 	public Color TintColor => new(255, 207, 0);
+	public int DustType => DustID.YellowTorch;
 
 	public float FuelMultiplier => 1.75f;
 

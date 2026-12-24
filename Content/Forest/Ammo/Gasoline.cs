@@ -6,6 +6,7 @@ namespace SpiritReforged.Content.Forest.Ammo;
 public class Gasoline : ModItem, IFlamethrowerAmmo
 {
 	public Color TintColor => Color.OrangeRed;
+	public int DustType => DustID.Torch;
 
 	public float FuelMultiplier => 2f; 
 
