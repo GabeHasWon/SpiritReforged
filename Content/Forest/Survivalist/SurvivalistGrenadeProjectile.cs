@@ -16,7 +16,7 @@ public class SurvivalistGrenadeProjectile : ModProjectile
 		Volume = 0.33f
 	};
 
-	public static readonly SoundStyle ExplosionSound = new("SpiritReforged/Assets/SFX/Item/Explosion", 3)
+	public static readonly SoundStyle ExplosionSound = new("SpiritReforged/Assets/SFX/Item/Explosion", 2)
 	{
 		Volume = 0.66f,
 		PitchVariance = 0.1f
