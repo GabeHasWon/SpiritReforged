@@ -134,6 +134,7 @@ DamageClasses: {
 	// HybridDamageClass.DisplayName: Hybrid Damage Class
 	// GreatshieldClass.DisplayName: Greatshield Class
 	// WrenchClass.DisplayName: Wrench Class
+	// ShotgunClass.DisplayName: Shotgun Class
 }
 
 BackpackPickupEnabled: 直接拾取：启用

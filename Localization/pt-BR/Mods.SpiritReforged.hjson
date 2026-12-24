@@ -134,6 +134,7 @@ DamageClasses: {
 	HybridDamageClass.DisplayName: Classe de Dano Hibrido
 	// GreatshieldClass.DisplayName: Greatshield Class
 	// WrenchClass.DisplayName: Wrench Class
+	// ShotgunClass.DisplayName: Shotgun Class
 }
 
 // BackpackPickupEnabled: Direct pickup: Enabled
