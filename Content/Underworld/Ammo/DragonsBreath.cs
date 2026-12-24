@@ -19,6 +19,7 @@ public class DragonsBreath : ModItem, IShotgunAmmo
 	public override void SetDefaults()
 	{
 		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
+		Item.shoot = ModContent.ProjectileType<DragonsBreathProjectile>();
 		Item.ammo = ModContent.ItemType<Shot>();
 		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;
@@ -58,7 +59,7 @@ public class DragonsBreath : ModItem, IShotgunAmmo
 			ParticleRenderers.UnderProjectiles.Add(new GlowParticle(position, _velocity, Color.Orange, 0.3f, 30, 1, (particle) => particle.Velocity *= 0.935f));
 		}
 
-		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<DragonsBreathProjectile>(), damage, knockback, player.whoAmI);
+		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), type, damage, knockback, player.whoAmI);
 	}
 
 	public override void AddRecipes() => CreateRecipe(50)

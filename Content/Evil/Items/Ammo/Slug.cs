@@ -1,7 +1,6 @@
 ﻿using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.NPCCommon;
-using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Forest.Ammo;
@@ -21,6 +20,7 @@ public class Slug : ModItem, IShotgunAmmo
 	public override void SetDefaults()
 	{
 		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
+		Item.shoot = ModContent.ProjectileType<SlugProjectile>();
 		Item.ammo = ModContent.ItemType<Shot>();
 		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;
@@ -43,7 +43,7 @@ public class Slug : ModItem, IShotgunAmmo
 			Dust.NewDustPerfect(position + velocity, DustID.Smoke, Vector2.Normalize(velocity).RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
 		}
 
-		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(1.25f, 1.5f), ModContent.ProjectileType<SlugProjectile>(), damage, knockback, player.whoAmI);
+		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(1.25f, 1.5f), type, damage, knockback, player.whoAmI);
 	}
 
 	public override void AddRecipes() => CreateRecipe(75).AddIngredient<Shot>(150).AddIngredient(ItemID.TissueSample, 3).AddTile(TileID.Anvils).Register();

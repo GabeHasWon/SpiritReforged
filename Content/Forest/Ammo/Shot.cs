@@ -1,10 +1,10 @@
-﻿using SpiritReforged.Common.Subclasses.Shotguns;
-using Terraria.DataStructures;
-using Terraria.Audio;
-using SpiritReforged.Content.Particles;
-using SpiritReforged.Common.Misc;
+﻿using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.NPCCommon;
+using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
+using SpiritReforged.Content.Particles;
+using Terraria.Audio;
+using Terraria.DataStructures;
 
 namespace SpiritReforged.Content.Forest.Ammo;
 
@@ -17,6 +17,7 @@ public class Shot : ModItem, IShotgunAmmo
 	public override void SetDefaults()
 	{
 		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
+		Item.shoot = ModContent.ProjectileType<ShotProjectile>();
 		Item.ammo = ModContent.ItemType<Shot>();
 		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;
@@ -34,7 +35,7 @@ public class Shot : ModItem, IShotgunAmmo
 			Dust.NewDustPerfect(position, DustID.Torch, velocity * Main.rand.NextFloat(1f, 3f), 0, default, Main.rand.NextFloat(1.5f)).noGravity = true;
 		
 		Dust.NewDustPerfect(position + velocity, DustID.Smoke, Vector2.Normalize(velocity).RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f));
-		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<ShotProjectile>(), damage, knockback, player.whoAmI);
+		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), type, damage, knockback, player.whoAmI);
 	}
 }
 

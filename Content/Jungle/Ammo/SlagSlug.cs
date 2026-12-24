@@ -1,6 +1,5 @@
 ﻿using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
-using SpiritReforged.Common.PlayerCommon;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Evil.Items.Ammo;
@@ -29,12 +28,13 @@ public class SlagSlug : ModItem, IShotgunAmmo
 			Dust.NewDustPerfect(position + velocity, DustID.Venom, Vector2.Normalize(velocity).RotatedByRandom(0.4f) * Main.rand.NextFloat(3f), 240, default, Main.rand.NextFloat(3f, 6f)).noGravity = true;
 		}
 
-		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(1.25f, 1.5f), ModContent.ProjectileType<SlagSlugProjectile>(), damage, knockback, player.whoAmI);
+		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(1.25f, 1.5f), type, damage, knockback, player.whoAmI);
 	}
 
 	public override void SetDefaults()
 	{
 		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
+		Item.shoot = ModContent.ProjectileType<SlagSlugProjectile>();
 		Item.ammo = ModContent.ItemType<Shot>();
 		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;

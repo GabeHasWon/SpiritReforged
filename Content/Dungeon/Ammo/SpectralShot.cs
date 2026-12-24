@@ -16,6 +16,7 @@ public class SpectralShot : ModItem, IShotgunAmmo
 	public override void SetDefaults()
 	{
 		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
+		Item.shoot = ModContent.ProjectileType<SpectralShotProjectile>();
 		Item.ammo = ModContent.ItemType<Shot>();
 		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;
@@ -30,7 +31,7 @@ public class SpectralShot : ModItem, IShotgunAmmo
 		if (index > 0)
 			velocity = velocity.RotatedByRandom(Modifiers.GetShotSpread(player) * 1.25f); // if we arent the first shot, apply spread
 
-		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<SpectralShotProjectile>(), damage, knockback, player.whoAmI);
+		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), type, damage, knockback, player.whoAmI);
 	}
 
 	public override void AddRecipes() => CreateRecipe(75)

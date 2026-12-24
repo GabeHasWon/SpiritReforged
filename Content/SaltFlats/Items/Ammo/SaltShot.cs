@@ -17,6 +17,7 @@ public class SaltShot : ModItem, IShotgunAmmo
 	public override void SetDefaults()
 	{
 		Item.DamageType = ModContent.GetInstance<ShotgunClass>();
+		Item.shoot = ModContent.ProjectileType<SaltShotProjectile>();
 		Item.ammo = ModContent.ItemType<Shot>();
 		Item.maxStack = Item.CommonMaxStack;
 		Item.consumable = true;
@@ -48,7 +49,7 @@ public class SaltShot : ModItem, IShotgunAmmo
 			Dust.NewDustPerfect(position, DustID.WhiteTorch, Vector2.Normalize(velocity) * Main.rand.NextFloat(1f, 2f), 0, default, Main.rand.NextFloat(2f)).noGravity = true;
 		}
 
-		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), ModContent.ProjectileType<SaltShotProjectile>(), damage, knockback, player.whoAmI);
+		return Projectile.NewProjectileDirect(source, position, velocity * Main.rand.NextFloat(0.75f, 1.5f), type, damage, knockback, player.whoAmI);
 	}
 
 	public override void AddRecipes() => CreateRecipe(50)
