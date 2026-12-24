@@ -1,27 +1,18 @@
-﻿using Mono.Cecil;
-using SpiritReforged.Common.Easing;
+﻿using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.ItemCommon;
-using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.ProjectileCommon;
 using SpiritReforged.Common.Subclasses.Flamethrowers;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
+using SpiritReforged.Content.Granite.TotalRecall;
 using SpiritReforged.Content.Particles;
 using Terraria.Audio;
-using Terraria.DataStructures;
-using static Terraria.GameContent.Animations.IL_Actions.Sprites;
+using static SpiritReforged.Content.Glyphs.Void.SingularityRenderSystem;
 
 namespace SpiritReforged.Content.Forest.WeedBurner;
 public class WeedBurner : ModItem, IFlamethrowerWeapon
 {
-	//const int MAX_WINDUP_TIME = 30;
-
 	public IFlamethrowerWeapon.FlamethrowerInfo Info => new(60, 0.05f);
-
-	//private int _windUpTime;
-	//private float _lastRotation;
-	//private float WindUpProgress => _windUpTime / (float)MAX_WINDUP_TIME;
-
 	public override void SetDefaults()
 	{
 		Item.DefaultToFlamethrower(5, 15);
@@ -37,8 +28,6 @@ public class WeedBurner : ModItem, IFlamethrowerWeapon
 	}
 
 	public override bool CanUseItem(Player player) => player.ownedProjectileCounts[Item.shoot] <= 0;
-
-	// No ammo consumption to spawn the held projectile
 	public override bool CanConsumeAmmo(Item ammo, Player player) => player.ownedProjectileCounts[Item.shoot] > 0;
 }
 
@@ -51,6 +40,8 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 		get => (int)Projectile.ai[0];
 		set => Projectile.ai[0] = value;
 	}
+
+	public FlamethrowerHazeHandler.FlameHazeItem hazeItem;
 
 	public override string Texture => AssetLoader.EmptyTexture;
 
@@ -67,7 +58,7 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 		Projectile.penetrate = 5;
 		Projectile.stopsDealingDamageAfterPenetrateHits = true;
 		Projectile.usesIDStaticNPCImmunity = true;
-		Projectile.idStaticNPCHitCooldown = 9;
+		Projectile.idStaticNPCHitCooldown = 9;	
 		Projectile.DamageType = ModContent.GetInstance<FlamethrowerClass>();
 		Projectile.extraUpdates = 1;
 
@@ -120,6 +111,20 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 				d.noGravity = true;
 				d.noLight = true;
 			}			
+		}
+
+		if (hazeItem is null)
+		{
+			hazeItem = new();
+			hazeItem.timeActive = 2;
+			FlamethrowerHazeHandler.AddItem(hazeItem);
+		}
+		else
+		{
+			hazeItem.Position = Projectile.Center;
+			hazeItem.timeActive = 2;
+			hazeItem.Scale = Projectile.scale * 2;
+			hazeItem.Strength = (Progress < 0.5f ? Progress / 0.5f : 1 - (Progress - 0.5f) / 0.5f) * 0.5f;	
 		}
 
 		Projectile.velocity *= 0.945f;
