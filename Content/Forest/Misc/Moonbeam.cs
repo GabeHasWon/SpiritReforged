@@ -7,6 +7,7 @@ using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Common.Visuals.Glowmasks;
 using SpiritReforged.Content.Particles;
+using Terraria.Audio;
 using Terraria.DataStructures;
 
 namespace SpiritReforged.Content.Forest.Misc;
@@ -29,7 +30,8 @@ public class Moonbeam : ModItem
 			npc.lifeRegen = Math.Min(npc.lifeRegen - 6, -6);
 			if (Main.rand.NextBool(10))
 			{
-				Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, DustID.SilverFlame);
+				Dust dust = Dust.NewDustDirect(npc.position, npc.width, npc.height, Main.rand.NextFromList(DustID.SilverFlame, DustID.Frost));
+				dust.noGravity = true;
 				dust.noLightEmittence = true;
 			}
 		}
@@ -66,6 +68,18 @@ public class Moonbeam : ModItem
 
 			float angle = GetAngle;
 			Vector2 mousePosition = PlayerMouseHandler.GetMouse(Projectile.owner);
+
+			if (Counter == SwingTime - 30)
+			{
+				SoundEngine.PlaySound(SoundID.Item160 with { Pitch = 1f, Volume = 0.1f });
+				SoundEngine.PlaySound(SoundID.DD2_DarkMageCastHeal);
+
+				ParticleRenderers.UnderSolids.Add(new SmokeCloud(_tracePosition + Main.rand.NextVector2Circular(10, 10), Vector2.UnitY.RotatedBy(angle) * -Main.rand.NextFloat(0.1f, 3f), Color.Silver.Additive() * 0.8f, 0.2f, EaseFunction.EaseCubicOut, 30, false)
+				{
+					Pixellate = true,
+					PixelDivisor = 3
+				});
+			}
 
 			if (_tracePosition == Vector2.Zero)
 				_tracePosition = mousePosition; //Initialize
@@ -123,8 +137,8 @@ public class Moonbeam : ModItem
 
 		public void DrawAttackVisuals(Vector2 position)
 		{
-			float progress = EaseFunction.EaseCircularIn.Ease(Math.Min(Progress, 1));
-			float opacity = Progress * 0.5f;
+			float progress = EaseFunction.EaseInOutBack().Ease(Math.Min(Progress, 1));
+			float opacity = progress * 0.5f;
 			var subColor = Color.Lerp(Color.Silver, new Color(100, 255, 255), EaseFunction.EaseSine.Ease((float)Main.timeForVisualEffects / 50f)); //Color.Lerp(Color.Lerp(Color.PaleTurquoise, Color.White, 1f - progress), Color.LightBlue, progress);
 
 			DrawLightBeam(position, subColor, opacity * progress);

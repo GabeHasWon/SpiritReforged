@@ -219,3 +219,8 @@ SlagDebuff: {
 	DisplayName: Slag Debuff
 	Description: ""
 }
+
+MoonBurn: {
+	DisplayName: Moon Burn
+	Description: Mods.SpiritReforged.Buffs.MoonBurn.Description
+}
