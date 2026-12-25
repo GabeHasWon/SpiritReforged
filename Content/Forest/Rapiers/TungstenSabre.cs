@@ -15,7 +15,7 @@ public class TungstenSabre : SilverEstoc
 	{
 		Item.DefaultToSpear(ModContent.ProjectileType<TungstenSabreSwing>(), 1f, 22);
 		Item.SetShopValues(ItemRarityColor.Blue1, Item.sellPrice(silver: 50));
-		Item.damage = 17;
+		Item.damage = 14;
 		Item.knockBack = 3.5f;
 		Item.UseSound = RapierProjectile.DefaultSwing;
 		Item.autoReuse = true;

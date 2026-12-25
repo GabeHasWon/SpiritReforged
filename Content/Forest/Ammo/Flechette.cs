@@ -19,7 +19,7 @@ public class Flechette : ModItem
 			{
 				float spread = Player.GetModPlayer<StatsPlayer>().Inaccuracy.ApplyTo(0.4f);
 				for (int i = 0; i < COUNT; i++)
-					Projectile.NewProjectile(source, position, (velocity * Main.rand.NextFloat(0.8f, 1.2f)).RotatedByRandom(spread), type, damage, knockback, Player.whoAmI);
+					Projectile.NewProjectile(source, position, (velocity * Main.rand.NextFloat(0.8f, 1.2f)).RotatedByRandom(spread), type, (int)(damage * 0.55f), knockback, Player.whoAmI);
 
 				return false;
 			}
