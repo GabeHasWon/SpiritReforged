@@ -4388,3 +4388,13 @@ Stryker: {
 	// DisplayName: Stryker
 	// Tooltip: ""
 }
+
+Moonbeam: {
+	// DisplayName: Moonbeam
+	// Tooltip: ""
+}
+
+MoonPiece: {
+	// DisplayName: Moon Piece
+	// Tooltip: ""
+}
