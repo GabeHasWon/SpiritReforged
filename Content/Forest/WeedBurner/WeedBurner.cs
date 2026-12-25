@@ -53,7 +53,7 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 	{
 		Projectile.timeLeft = MAX_TIMELEFT;
 		Projectile.tileCollide = true;
-		Projectile.Size = new(30);
+		Projectile.Size = new(16);
 		Projectile.friendly = true;
 		Projectile.penetrate = 5;
 		Projectile.stopsDealingDamageAfterPenetrateHits = true;
@@ -124,7 +124,7 @@ public class WeedBurnerFlame : ModProjectile, IFlamethrowerProjectile
 			hazeItem.Position = Projectile.Center;
 			hazeItem.timeActive = 2;
 			hazeItem.Scale = Projectile.scale * 2;
-			hazeItem.Strength = (Progress < 0.5f ? Progress / 0.5f : 1 - (Progress - 0.5f) / 0.5f) * 0.25f;	
+			hazeItem.Strength = (Progress < 0.5f ? Progress / 0.5f : 1 - (Progress - 0.5f) / 0.5f) * 0.15f;	
 		}
 
 		Projectile.velocity *= 0.945f;
