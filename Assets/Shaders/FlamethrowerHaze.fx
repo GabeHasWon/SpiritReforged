@@ -23,12 +23,7 @@ float2 uZoom;
 
 float4 main(float2 coords : TEXCOORD0) : COLOR0
 {
-    float2 uv = coords;
-    
-    float2 size = uImageSize1 / (uZoom.x * 2);
-    uv = floor(coords * size) / size;   
-
-    float4 screenTarget = tex2D(uImage1, uv);
+    float4 screenTarget = tex2D(uImage1, coords);
     float4 originalScreen = tex2D(uImage0, coords);
     
     // find the max of the RGB value
@@ -39,14 +34,14 @@ float4 main(float2 coords : TEXCOORD0) : COLOR0
     
     float strength = screenTarget.r / max(mask, 0.001);
 
-    float2 noiseCoords = frac(coords * 1.5 + float2(uTime * 0.15, uTime * 0.2));   
+    float2 noiseCoords = frac(coords * 1.5 + float2(uTime * 0.25, uTime * 0.3));   
     float3 noise = tex2D(uImage2, noiseCoords).rgb;
     
-    float2 ripple = (noise.rg - 0.5) * 0.05 * strength;
+    float2 ripple = (noise.rg - 0.5) * 0.05 * strength * mask;
     
-    float4 distortedScreen = tex2D(uImage0, uv + ripple);
+    float4 distortedScreen = tex2D(uImage0, coords + ripple);
 
-    return lerp(originalScreen, distortedScreen, pow(mask, 2));
+    return distortedScreen;
 
 }
 
