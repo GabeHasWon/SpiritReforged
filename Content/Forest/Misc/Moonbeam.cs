@@ -79,13 +79,21 @@ public class Moonbeam : ModItem
 					Pixellate = true,
 					PixelDivisor = 3
 				});
+
+				ParticleRenderers.OverPlayers.Add(new ImpactLinePrim(_tracePosition, Vector2.UnitY.RotatedBy(angle) * -Main.rand.NextFloat(0.1f, 3f), Color.Silver.Additive() * 0.8f, new Vector2(1), 20, 0));
 			}
 
 			if (_tracePosition == Vector2.Zero)
 				_tracePosition = mousePosition; //Initialize
 
-			_tracePosition = Vector2.Lerp(_tracePosition, mousePosition, 0.004f);
+			var direction = _tracePosition.DirectionTo(mousePosition) * 0.5f;
+			if (!direction.HasNaNs())
+				_tracePosition += direction;
+
 			_tracePosition.Y = mousePosition.ToTileCoordinates().ToWorldCoordinates().Y; //Round to tile coordinates
+
+			while (Collision.SolidCollision(_tracePosition - new Vector2(4), 8, 8))
+				_tracePosition.Y -= 16;
 
 			while (!Collision.SolidCollision(_tracePosition - new Vector2(4), 8, 8))
 				_tracePosition.Y += 16;
@@ -96,7 +104,7 @@ public class Moonbeam : ModItem
 					ParticleRenderers.UnderSolids.Add(new CompositeSmoke(_tracePosition + Main.rand.NextVector2Circular(10, 10), Vector2.UnitY.RotatedBy(angle) * -Main.rand.NextFloat(0.1f, 3f), Color.Cyan.Additive() * 0.3f, 40));
 
 				if (Main.rand.NextBool(6))
-					ParticleRenderers.UnderSolids.Add(new SharpStarParticle(_tracePosition + Main.rand.NextVector2Circular(20, 10), Vector2.UnitY.RotatedBy(angle) * -Main.rand.NextFloat(4, 8), Color.White, Color.Cyan, 0.2f, 40, 0, AddLight: false));
+					ParticleRenderers.UnderSolids.Add(new SharpStarParticle(_tracePosition + Main.rand.NextVector2Circular(20, 10), Vector2.UnitY.RotatedBy(angle) * -Main.rand.NextFloat(2, 4), Color.White, Color.Cyan, 0.2f, 40, 0, AddLight: false));
 			}
 		}
 
@@ -126,6 +134,8 @@ public class Moonbeam : ModItem
 			Vector2 origin = new(2, source.Height - 2);
 
 			DrawHeld(lightColor, origin, Projectile.rotation, frame: source);
+			DrawHeld(Color.White, origin, Projectile.rotation, frame: source, texture: GlowmaskItem.ItemIdToGlowmask[ModContent.ItemType<Moonbeam>()].Glowmask.Value);
+
 			return false;
 		}
 
