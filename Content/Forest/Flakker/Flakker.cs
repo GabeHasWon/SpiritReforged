@@ -7,10 +7,8 @@ using SpiritReforged.Common.ProjectileCommon;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles;
-using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using static AssGen.Assets;
 
 namespace SpiritReforged.Content.Forest.Flakker;
 
@@ -222,7 +220,7 @@ public class Flakker : ReloadableItem
 			{
 				float lerper = (animProgress - 0.3f) / 0.35f;
 
-				backArmOffset += 0.65f * EaseBuilder.EaseOutBack(3).Ease(1f - lerper) * direction;
+				backArmOffset += 0.65f * EaseFunction.EaseOutBack(3).Ease(1f - lerper) * direction;
 			}
 
 			player.SetCompositeArmBack(true, Player.CompositeArmStretchAmount.Full, backArmRotation + backArmOffset);

@@ -1,13 +1,10 @@
-﻿using Mono.Cecil;
-using SpiritReforged.Common.Easing;
+﻿using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Particles;
-using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace SpiritReforged.Content.Forest.Flakker;
 
@@ -65,7 +62,7 @@ public class FlakkerProjectile : ModProjectile
 
 			ShotgunGlobalItem.ShotgunShoot(modifiers, new EntitySource_ItemUse_WithAmmo(player, parent.Item, AmmoID), Projectile.Center, Projectile.velocity, ammoItem.shoot, Projectile.damage * 3, Projectile.knockBack * 5);
 
-			SoundEngine.PlaySound(new SoundStyle("SpiritReforged/Assets/SFX/Item/Explosion_01") with { Volume = 0.25f, Pitch = 0.3f, PitchVariance = 0.2f }, Projectile.Center); //CACHE
+			SoundEngine.PlaySound(Survivalist.SurvivalistGrenadeProjectile.ExplosionSound with { Volume = 0.25f, Pitch = 0.3f, PitchVariance = 0.2f }, Projectile.Center);
 
 			Vector2 glowPos = Projectile.Center;
 			Vector2 stretch = Vector2.One;
@@ -87,10 +84,6 @@ public class FlakkerProjectile : ModProjectile
 					Dust.NewDustPerfect(pos, DustID.Torch, Main.rand.NextVector2Circular(6f, 6f) * strength, 0, default, Main.rand.NextFloat(3f) * strength).noGravity = true;
 				}
 			}
-		}
-		else //EMPTY BLOCK
-		{
-
 		}
 
 		ParticleRenderers.UnderProjectiles.Add(new CompositeSmoke(Projectile.Center, -Vector2.UnitY * Main.rand.NextFloat(), new Color(120, 120, 120) * 0.4f, 50, default, p => p.Velocity *= 0.95f));
