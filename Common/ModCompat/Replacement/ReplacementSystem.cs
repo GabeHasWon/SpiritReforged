@@ -165,11 +165,14 @@ internal class ReplacementSystem : ModSystem
 
 	private static bool ModifyClassicResult(Recipe recipe)
 	{
+		if (!CrossMod.Classic.Enabled)
+			return false;
+
 		return Match<WayfarerHead>() || Match<WayfarerBody>() || Match<WayfarerLegs>(); //Conditionally modifies recipes added by Classic rather than disabling them
 
 		bool Match<T>() where T : ModItem //Only works if internal names match
 		{
-			if (CrossMod.Classic.TryFind(typeof(T).Name, out ModItem item) && item.Type == recipe.createItem.type)
+			if (CrossMod.Classic.Find<ModItem>(typeof(T).Name).Type == recipe.createItem.type)
 			{
 				recipe.createItem.ChangeItemType(ModContent.ItemType<T>());
 				return true;
