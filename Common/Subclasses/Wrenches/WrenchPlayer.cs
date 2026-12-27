@@ -51,7 +51,6 @@ public sealed class WrenchPlayer : ModPlayer
 		{
 			SpriteBatch spriteBatch = Main.spriteBatch;
 			Texture2D texture = ScrapPickup.WorldIcon.Value;
-			Texture2D gridTexture = AssetLoader.LoadedTextures["GridPattern"].Value;
 
 			Rectangle source = texture.Frame(3, 1, 0, 0, -2, 0);
 			Vector2 position = Main.MouseScreen + new Vector2(30);
@@ -90,10 +89,10 @@ public sealed class WrenchPlayer : ModPlayer
 		else
 			_uiDisplayTime = 0;
 
-		for (int type = 0; type < sentryImmune.Length; type++)
+		for (int whoAmI = 0; whoAmI < sentryImmune.Length; whoAmI++)
 		{
-			if (sentryImmune[type] > 0)
-				sentryImmune[type]--; //Decrease cooldowns
+			if (sentryImmune[whoAmI] > 0)
+				sentryImmune[whoAmI]--; //Decrease cooldowns
 		}
 	}
 

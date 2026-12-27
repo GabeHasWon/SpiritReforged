@@ -20,7 +20,7 @@ public class LargeWrench : ModItem
 		public int Duration { get; set; }
 		public int DurationMax { get; set; }
 
-		public override void AI(Projectile projectile)
+		public override void PostAI(Projectile projectile)
 		{
 			if (Duration > 0)
 			{

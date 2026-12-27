@@ -7,7 +7,7 @@ using Terraria.Audio;
 namespace SpiritReforged.Common.Subclasses.Wrenches;
 
 /// <summary> Defines an item as a "wrench"; that is, a melee weapon that can hit sentries.<br/>
-/// Hooks: <see cref="CanHitSentry(Player, Projectile)"/>, <see cref="OnHitSentry(Player, Projectile)"/>, <see cref="PreHitEffects(ref SoundStyle, ref int, ref int)"/> </summary>
+/// Hooks: <see cref="CanHitSentry(Player, Projectile)"/>, <see cref="OnHitSentry(Player, Projectile, ref int)"/>, <see cref="PreHitEffects(ref SoundStyle, ref int, ref int)"/> </summary>
 public interface IHitSentry
 {
 	public sealed class SentryHitProjectile : GlobalProjectile
@@ -30,7 +30,7 @@ public interface IHitSentry
 					int immuneTime = owner.itemAnimationMax - 2;
 					iHitSentry.OnHitSentry(owner, sentry, ref immuneTime);
 
-					wrenchPlayer.sentryImmune[sentry.type] = immuneTime; //Set immune time
+					wrenchPlayer.sentryImmune[sentry.whoAmI] = immuneTime; //Set immune time
 				}
 			}
 		}
@@ -53,7 +53,7 @@ public interface IHitSentry
 					int immuneTime = player.itemAnimationMax - 2;
 					iHitSentry.OnHitSentry(player, projectile, ref immuneTime);
 					
-					wrenchPlayer.sentryImmune[projectile.type] = immuneTime; //Set immune time
+					wrenchPlayer.sentryImmune[projectile.whoAmI] = immuneTime; //Set immune time
 				}
 			}
 		}
@@ -92,7 +92,7 @@ public interface IHitSentry
 	}
 
 	/// <summary> Whether the player can hit a sentry. Returns true by default. </summary>
-	public bool CanHitSentry(Player player, Projectile sentry) => player.GetModPlayer<WrenchPlayer>().StoredScrap > 0 && player.GetModPlayer<WrenchPlayer>().sentryImmune[sentry.type] == 0;
+	public bool CanHitSentry(Player player, Projectile sentry) => player.GetModPlayer<WrenchPlayer>().StoredScrap > 0 && player.GetModPlayer<WrenchPlayer>().sentryImmune[sentry.whoAmI] == 0;
 
 	/// <summary> Runs when the player hits a sentry. </summary>
 	public void OnHitSentry(Player player, Projectile sentry, ref int immuneTime) => ClientHitEffects(sentry);
@@ -104,5 +104,6 @@ public interface IHitSentry
 	/// <paramref name="isMelee"/> can be modified to make the i-frames last only as long as the current item is being used. </summary>
 	/// <param name="sentry"></param>
 	/// <param name="time"></param>
+	/// <param name="isMelee"></param>
 	public void ModifySentryImmuneTime(Projectile sentry, ref int time, ref bool isMelee) { }
 }
