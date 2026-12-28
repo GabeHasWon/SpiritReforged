@@ -138,7 +138,12 @@ public class GhostBlade : ModItem, IDrawHeld
 	public static readonly Asset<Texture2D> HeldTexture = typeof(GhostBlade).Texture("GhostBlade_Held");
 	private float _swingArc;
 
-	public override void SetStaticDefaults() => SpiritSets.IsSword[Type] = SpiritSets.IsKatana[Type] = true;
+	public override void SetStaticDefaults()
+	{
+		SpiritSets.IsSword[Type] = SpiritSets.IsKatana[Type] = true;
+		MoRHelper.AddElement(Item, MoRHelper.Shadow, true);
+		MoRHelper.AddElement(Item, MoRHelper.Arcane, true);
+	}
 
 	public override void SetDefaults()
 	{

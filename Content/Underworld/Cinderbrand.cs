@@ -217,7 +217,11 @@ public class Cinderbrand : ModItem
 		void IDrawPixelated.DrawPixelated(SpriteBatch spriteBatch) => _motionCone?.Draw(ref ParticleRenderers.OverPlayers.Settings, spriteBatch);
 	}
 
-	public override void SetStaticDefaults() => SpiritSets.IsSword[Type] = true;
+	public override void SetStaticDefaults()
+	{
+		SpiritSets.IsSword[Type] = true;
+		MoRHelper.AddElement(Item, MoRHelper.Fire, true);
+	}
 
 	public override void SetDefaults()
 	{

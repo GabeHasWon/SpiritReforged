@@ -1,4 +1,6 @@
-﻿namespace SpiritReforged.Content.Ziggurat.BeetleMinion;
+﻿using SpiritReforged.Common.ModCompat;
+
+namespace SpiritReforged.Content.Ziggurat.BeetleMinion;
 
 public class ScarabStaff : ModItem
 {
@@ -13,6 +15,8 @@ public class ScarabStaff : ModItem
 				struckTarget = true;
 		}
 	}
+
+	public override void SetStaticDefaults() => MoRHelper.AddElement(Item, MoRHelper.Poison, true);
 
 	public override void SetDefaults()
 	{

@@ -60,7 +60,11 @@ public class Vajra : ModItem, IDrawHeld
 	public static readonly Asset<Texture2D> HeldTexture = typeof(Vajra).Texture("Vajra_Held");
 	private float _swingArc;
 
-	public override void SetStaticDefaults() => SpiritSets.IsSword[Type] = SpiritSets.IsKatana[Type] = true;
+	public override void SetStaticDefaults()
+	{
+		SpiritSets.IsSword[Type] = SpiritSets.IsKatana[Type] = true;
+		MoRHelper.AddElement(Item, MoRHelper.Thunder, true);
+	}
 
 	public static readonly SoundStyle SpecialSwing = new("SpiritReforged/Assets/SFX/Item/VajraSwing", 3)
 	{

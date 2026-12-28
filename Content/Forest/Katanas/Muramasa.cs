@@ -304,6 +304,7 @@ public class Muramasa : ModItem, IDrawHeld
 	{
 		SpiritSets.IsSword[Type] = SpiritSets.IsKatana[Type] = true;
 		ItemID.Sets.ShimmerTransformToItem[Type] = ItemID.Muramasa;
+		MoRHelper.AddElement(Item, MoRHelper.Water, true);
 	}
 
 	public override void SetDefaults()

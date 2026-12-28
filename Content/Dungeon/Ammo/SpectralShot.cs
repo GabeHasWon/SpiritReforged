@@ -1,5 +1,6 @@
 ﻿using SpiritReforged.Common.Easing;
 using SpiritReforged.Common.Misc;
+using SpiritReforged.Common.ModCompat;
 using SpiritReforged.Common.Subclasses.Shotguns;
 using SpiritReforged.Common.Visuals;
 using SpiritReforged.Content.Forest.Ammo;
@@ -12,6 +13,8 @@ namespace SpiritReforged.Content.Dungeon.Ammo;
 public class SpectralShot : ModItem, IShotgunAmmo
 {
 	public StatModifiers Modifiers => new(4, 0.95f);
+
+	public override void SetStaticDefaults() => MoRHelper.AddElement(Item, MoRHelper.Arcane, true);
 
 	public override void SetDefaults()
 	{
