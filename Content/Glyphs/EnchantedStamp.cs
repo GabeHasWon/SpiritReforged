@@ -41,7 +41,7 @@ public class EnchantedStamp : ModItem
 		if (prefix is -1 or -2 && !Main.gameMenu) //Is a naturally-occuring or goblin reforge
 		{
 			EnchantedStampToggle stampToggle = ModContent.GetInstance<EnchantedStampToggle>();
-			if (stampToggle.Active() && stampToggle.CurrentState != EnchantedStampToggle.InactiveState && Main.rand.NextBool(5)) //Randomly replace prefixes with Glyph effects when active
+			if (!item.accessory && stampToggle.Active() && stampToggle.CurrentState != EnchantedStampToggle.InactiveState) //Randomly replace prefixes with Glyph effects when active
 			{
 				GlyphItem[] array = ModContent.GetContent<GlyphItem>().ToArray();
 				GlyphItem glyphItem = array[Main.rand.Next(array.Length)];
