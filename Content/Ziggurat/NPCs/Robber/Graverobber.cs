@@ -248,8 +248,12 @@ public class Graverobber : ModNPC
 	public override void FindFrame(int frameHeight)
 	{
 		bool canLoop = AnimationState is State.Walk;
-		float frameRate = AnimationState is State.Walk ? Math.Min(Math.Abs(NPC.velocity.X) / 5f, 0.2f) : 0.15f; //Rate depends on movement speed
-
+		float frameRate = AnimationState switch //Rate depends on movement speed, slower digging animation (before alerted)
+		{
+			State.Walk => Math.Min(Math.Abs(NPC.velocity.X) / 5f, 0.2f),
+			State.Idle => (_alerted ? 0.15f : 0.065f),
+			_          => 0.15f
+		};
 		NPC.frame.Width = 68;
 		NPC.frame.X = NPC.frame.Width * ((int)AnimationState + (int)(3 * VisualStyle));
 		NPC.frameCounter += frameRate;
