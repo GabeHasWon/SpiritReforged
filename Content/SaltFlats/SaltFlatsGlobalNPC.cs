@@ -1,6 +1,9 @@
-﻿using SpiritReforged.Common.Misc;
+﻿using SpiritReforged.Common.ItemCommon;
+using SpiritReforged.Common.Misc;
 using SpiritReforged.Content.SaltFlats.Biome;
+using SpiritReforged.Content.SaltFlats.Tiles.Paintings;
 using SpiritReforged.Content.SaltFlats.Tiles.Salt;
+using SpiritReforged.Content.Savanna.Tiles.Paintings;
 
 namespace SpiritReforged.Content.SaltFlats;
 
@@ -50,6 +53,15 @@ public class SaltFlatsGlobalNPC : GlobalNPC
 				pool[NPCID.Wraith] = .25f;
 				pool[NPCID.PossessedArmor] = .15f;
 			}
+		}
+	}
+
+	public override void ModifyShop(NPCShop shop)
+	{
+		if (shop.NpcType == NPCID.Painter && shop.Name == "Decor")
+		{
+			shop.Add(AutoContent.ItemType<ViciousFlamingo>(), Condition.TimeNight, SpiritConditions.InSaltFlats);
+			shop.Add(AutoContent.ItemType<Gliding>(), Condition.TimeDay, SpiritConditions.InSaltFlats);
 		}
 	}
 }
