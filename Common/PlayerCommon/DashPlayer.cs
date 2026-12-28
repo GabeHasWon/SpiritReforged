@@ -115,7 +115,7 @@ public sealed class DashPlayer : ModPlayer
 			}
 			else
 			{
-				float speed = dashInfo.MaximumSpeed * dashInfo.Easing.Ease(DashProgress);
+				float speed = dashInfo.MaximumSpeed * dashInfo.Easing.Ease(DashProgress) + Player.GetAttackSpeed(DamageClass.Melee);
 
 				if (Player.velocity.Length() < speed || DashProgress > 0.5f)
 					Player.velocity = DashDirection * speed;
