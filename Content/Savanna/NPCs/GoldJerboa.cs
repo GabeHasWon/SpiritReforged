@@ -16,7 +16,7 @@ public class GoldJerboa : Jerboa, IGoldCritter, ItemEvents.IQuickRecipeNPC
 		item =>
 		{
 			item.value = Item.sellPrice(0, 10, 0, 0);
-\\			item.rare = ItemRarityID.Orange;
+			item.rare = ItemRarityID.Orange;
 		}
 	);
 
