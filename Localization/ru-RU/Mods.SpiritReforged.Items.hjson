@@ -4400,3 +4400,8 @@ Stryker: {
 	// DisplayName: Stryker
 	// Tooltip: ""
 }
+
+FixerUpper: {
+	// DisplayName: Fixer Upper
+	// Tooltip: ""
+}

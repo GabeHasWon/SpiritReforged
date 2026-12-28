@@ -27,5 +27,7 @@ public class CustomCursor : ILoadable
 
 		if (!HideCursor)
 			orig(bonus, smart); //Skips orig
+
+		HideCursor = false;
 	}
 }

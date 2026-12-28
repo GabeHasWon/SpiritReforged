@@ -11,12 +11,8 @@ namespace SpiritReforged.Content.Forest.Wrenches;
 
 public class CopperSpanner : ModItem
 {
-	private class SpeedUpProjectile : GlobalProjectile, IWrenchGlobal
+	private class SpeedUpProjectile : WrenchGlobal
 	{
-		public override bool InstancePerEntity => true;
-
-		public int Duration { get; set; }
-
 		public override void PostAI(Projectile projectile)
 		{
 			if (Duration > 0)
@@ -24,14 +20,8 @@ public class CopperSpanner : ModItem
 				Duration--;
 				projectile.GetGlobalProjectile<SpeedModifierProjectile>().SpeedModifier += 0.2f;
 
-				IWrenchGlobal.ClientPassiveEffects(projectile, 0.5f);
+				ClientPassiveEffects(projectile, 0.5f);
 			}
-		}
-
-		public override void PostDraw(Projectile projectile, Color lightColor)
-		{
-			if (Duration > 0)
-				IWrenchGlobal.DrawDurationBar(projectile, Duration / (5 * 60f));
 		}
 	}
 
@@ -60,9 +50,9 @@ public class CopperSpanner : ModItem
 			IHitSentry.ClientHitEffects(sentry);
 
 			player.GetModPlayer<WrenchPlayer>().StoredScrap--;
-			sentry.GetGlobalProjectile<SpeedUpProjectile>().Duration = 5 * 60;
+			sentry.GetGlobalProjectile<SpeedUpProjectile>().SetDuration(10 * 60);
 
-			SetRecoil();
+			//SetRecoil();
 		}
 
 		public void SetRecoil()

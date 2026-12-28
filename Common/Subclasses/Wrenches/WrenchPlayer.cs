@@ -57,7 +57,7 @@ public sealed class WrenchPlayer : ModPlayer
 
 			if (Main.LocalPlayer.TryGetModPlayer(out WrenchPlayer wrenchPlayer))
 			{
-				float opacity = 0.2f + EaseFunction.EaseCircularOut.Ease(1f - Math.Min(wrenchPlayer._uiDisplayTime / (float)inactive_fade_time, 1)) * 0.8f;
+				float opacity = EaseFunction.EaseCircularOut.Ease(1f - Math.Min(wrenchPlayer._uiDisplayTime / (float)inactive_fade_time, 1));
 				float lerp = wrenchPlayer.scrapGrabTimer / (float)SCRAP_GRAB_MAX;
 				float rotation = EaseFunction.EaseSine.Ease((float)Main.timeForVisualEffects / 60f) * 0.1f;
 				bool increase = wrenchPlayer._lastScrapAmount < wrenchPlayer.StoredScrap;
@@ -73,8 +73,14 @@ public sealed class WrenchPlayer : ModPlayer
 					spriteBatch.Draw(solid, position + offset - iconOffset, source, Color.PaleGoldenrod.Additive() * outlineOpacity, rotation, source.Size() / 2, 1, 0, 0);
 				});
 
+				string text = wrenchPlayer.StoredScrap.ToString();
+				Vector2 textMeasurements = FontAssets.MouseText.Value.MeasureString(text);
+
+				Texture2D glowBanner = AssetLoader.LoadedTextures["Ray"].Value;
+				spriteBatch.Draw(glowBanner, position - iconOffset, null, lerpColor.Additive() * opacity, -MathHelper.PiOver2, new Vector2(glowBanner.Width / 2, 0), new Vector2(1f / glowBanner.Width * textMeasurements.Y * 0.75f, 1f / glowBanner.Height * textMeasurements.X), 0, 0);
+
 				spriteBatch.Draw(texture, position - iconOffset, source, Color.White * opacity, rotation, source.Size() / 2, 1, 0, 0);
-				Utils.DrawBorderString(spriteBatch, wrenchPlayer.StoredScrap.ToString(), position + new Vector2(6, 0), lerpColor, 1 + lerp * 0.2f, 0, 0.3f);
+				Utils.DrawBorderString(spriteBatch, text, position + new Vector2(10, 0), lerpColor, 1 + lerp * 0.2f, 0, 0.3f);
 			}
 		}
 	}

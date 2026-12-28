@@ -11,14 +11,11 @@ namespace SpiritReforged.Content.Forest.Wrenches;
 
 public class LargeWrench : ModItem
 {
-	private class LargeBoostProjectile : GlobalProjectile, IWrenchGlobal
+	private class LargeBoostProjectile : WrenchGlobal
 	{
 		public const float DAMAGE_BOOST = 0.4f; //40%
 
 		public override bool InstancePerEntity => true;
-
-		public int Duration { get; set; }
-		public int DurationMax { get; set; }
 
 		public override void PostAI(Projectile projectile)
 		{
@@ -27,14 +24,8 @@ public class LargeWrench : ModItem
 				Duration--;
 				projectile.GetGlobalProjectile<SpeedModifierProjectile>().SpeedModifier -= 0.15f;
 
-				IWrenchGlobal.ClientPassiveEffects(projectile, 0.5f);
+				ClientPassiveEffects(projectile, 0.5f);
 			}
-		}
-
-		public override void PostDraw(Projectile projectile, Color lightColor)
-		{
-			if (Duration > 0)
-				IWrenchGlobal.DrawDurationBar(projectile, Duration / (5 * 60f));
 		}
 	}
 
@@ -126,7 +117,7 @@ public class LargeWrench : ModItem
 			IHitSentry.ClientHitEffects(sentry);
 
 			player.GetModPlayer<WrenchPlayer>().StoredScrap--;
-			sentry.GetGlobalProjectile<LargeBoostProjectile>().Duration = 5 * 60;
+			sentry.GetGlobalProjectile<LargeBoostProjectile>().SetDuration(10 * 60);
 		}
 
 		public override bool PreDraw(ref Color lightColor)

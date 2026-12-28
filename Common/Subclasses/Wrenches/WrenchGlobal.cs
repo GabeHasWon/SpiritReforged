@@ -4,9 +4,31 @@ using SpiritReforged.Content.Particles;
 
 namespace SpiritReforged.Common.Subclasses.Wrenches;
 
-public interface IWrenchGlobal
+public abstract class WrenchGlobal : GlobalProjectile
 {
-	public int Duration { get; set; }
+	public override bool InstancePerEntity => true;
+
+	public int Duration { get; protected set; }
+	public int FullDuration { get; private set; }
+
+	public void SetDuration(int value) => FullDuration = Duration = value;
+
+	public override bool AppliesToEntity(Projectile entity, bool lateInstantiation) => entity.sentry;
+
+	public override void PostAI(Projectile projectile)
+	{
+		if (Duration > 0)
+		{
+			Duration--;
+			ClientPassiveEffects(projectile, 0.5f);
+		}
+	}
+
+	public override void PostDraw(Projectile projectile, Color lightColor)
+	{
+		if (Duration > 0)
+			DrawDurationBar(projectile, Duration / (float)FullDuration);
+	}
 
 	public static void ClientPassiveEffects(Projectile sentry, float intensity = 1)
 	{
