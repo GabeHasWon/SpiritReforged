@@ -4168,7 +4168,7 @@ Sabot: {
 
 WeedBurner: {
 	DisplayName: Weed Burner
-	Tooltip: ""
+	Tooltip: "Fires a short ranged stream of flame"
 }
 
 Gasoline: {
@@ -4178,12 +4178,12 @@ Gasoline: {
 
 Petroleum: {
 	DisplayName: Petroleum
-	Tooltip: ""
+	Tooltip: "Flames create damaging pops"
 }
 
 Napalm: {
 	DisplayName: Napalm
-	Tooltip: ""
+	Tooltip: "Flames create lingering napalm upon impacting tiles"
 }
 
 Paraffin: {

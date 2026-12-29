@@ -14,12 +14,10 @@ public class Gasoline : ModItem, IFlamethrowerAmmo
 	{
 		Item.DefaultToFlamethrowerAmmo();
 		Item.rare = ItemRarityID.White;
+		Item.damage = 3;
 	}
 
-	void IFlamethrowerAmmo.OnFlameHit(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
-	{
-		target.AddBuff(BuffID.OnFire, 120);
-	}
+	void IFlamethrowerAmmo.OnFlameHit(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone) => target.AddBuff(BuffID.OnFire, 120);
 
 	public override void AddRecipes() => CreateRecipe(50).AddIngredient(ItemID.Gel, 50).AddRecipeGroup(RecipeGroupID.IronBar, 5).AddTile(TileID.Bottles).Register();
 }
