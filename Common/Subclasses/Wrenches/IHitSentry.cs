@@ -89,6 +89,8 @@ public interface IHitSentry
 		ParticleRenderers.OverPlayers.Add(new PulseCircle(sentry.Center, Color.PaleGoldenrod.Additive(100), Color.Goldenrod, 0.1f, 200, 30, Easing.EaseFunction.EaseOutBack(0.2f)));
 		ParticleRenderers.OverPlayers.Add(new ImpactLinePrim(sentry.Center, Vector2.Zero, Color.PaleGoldenrod.Additive(100), new Vector2(2, 3), 20, 0)
 		{ Rotation = MathHelper.PiOver2 });
+
+		ParticleRenderers.OverPlayers.Add(new ScrapPickup.ScrapParticle(sentry.Center, (Vector2.UnitY * -Main.rand.NextFloat(4)).RotatedByRandom(1f)));
 	}
 
 	/// <summary> Whether the player can hit a sentry. Returns true by default. </summary>

@@ -5,11 +5,54 @@ using SpiritReforged.Common.PrimitiveRendering.Trail_Components;
 using SpiritReforged.Common.PrimitiveRendering.Trails;
 using SpiritReforged.Common.Visuals;
 using Terraria.Audio;
+using Terraria.Graphics.Renderers;
 
 namespace SpiritReforged.Common.Subclasses.Wrenches;
 
 public class ScrapPickup : ModItem, IDrawPixelated
 {
+	public class ScrapParticle : Particle
+	{
+		public override string TexturePath => ModContent.GetInstance<ScrapPickup>().Texture;
+
+		private readonly int _style;
+
+		public ScrapParticle(Vector2 position, Vector2 velocity)
+		{
+			Position = position;
+			Velocity = velocity;
+			Scale = Main.rand.NextFloat(0.5f, 0.75f);
+
+			_style = Main.rand.Next(STYLE_COUNT);
+		}
+
+		public override void Update(ref ParticleRendererSettings settings)
+		{
+			base.Update(ref settings);
+			Velocity.Y += 0.15f;
+			Rotation += Velocity.X * 0.1f;
+
+			if (Collision.SolidCollision(Position - new Vector2(4), 8, 8))
+				ShouldBeRemovedFromRenderer = true;
+		}
+
+		public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spritebatch)
+		{
+			Texture2D texture = WorldIcon.Value;
+			Rectangle source = texture.Frame(STYLE_COUNT, 1, _style, 0, -2, 0);
+			Vector2 position = Position + settings.AnchorPosition;
+
+			Graphics.DrawOutline((offset) =>
+			{
+				Texture2D solid = TextureColorCache.ColorSolid(texture, Color.White);
+				spritebatch.Draw(solid, position + offset * Scale, source, Color.Black * 0.25f, Rotation, source.Size() / 2, Scale, 0, 0);
+			});
+
+			spritebatch.Draw(texture, position, source, Lighting.GetColor(Position.ToTileCoordinates()).MultiplyRGB(Color), Rotation, source.Size() / 2, Scale, 0, 0);
+		}
+	}
+
+	public const int STYLE_COUNT = 7;
 	public static readonly Asset<Texture2D> WorldIcon = typeof(ScrapPickup).Texture("ScrapPickup_World");
 
 	private VertexTrail _trail;
@@ -106,7 +149,7 @@ public class ScrapPickup : ModItem, IDrawPixelated
 	public override bool PreDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, ref float rotation, ref float scale, int whoAmI)
 	{
 		Texture2D texture = WorldIcon.Value;
-		Rectangle source = texture.Frame(3, 1, whoAmI % 3, 0, -2, 0);
+		Rectangle source = texture.Frame(STYLE_COUNT, 1, whoAmI % STYLE_COUNT, 0, -2, 0);
 		Vector2 position = Item.Center - Main.screenPosition + Vector2.UnitY * EaseFunction.EaseSine.Ease(Item.timeSinceItemSpawned / 50f);
 
 		float itemRotation = rotation;

@@ -52,7 +52,7 @@ public sealed class WrenchPlayer : ModPlayer
 			SpriteBatch spriteBatch = Main.spriteBatch;
 			Texture2D texture = ScrapPickup.WorldIcon.Value;
 
-			Rectangle source = texture.Frame(3, 1, 0, 0, -2, 0);
+			Rectangle source = texture.Frame(ScrapPickup.STYLE_COUNT, 1, 0, 0, -2, 0);
 			Vector2 position = Main.MouseScreen + new Vector2(30);
 
 			if (Main.LocalPlayer.TryGetModPlayer(out WrenchPlayer wrenchPlayer))

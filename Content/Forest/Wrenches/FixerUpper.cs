@@ -4,6 +4,7 @@ using SpiritReforged.Common.ProjectileCommon;
 using SpiritReforged.Common.ProjectileCommon.Abstract;
 using SpiritReforged.Common.Subclasses.Wrenches;
 using SpiritReforged.Common.Visuals;
+using SpiritReforged.Content.Particles;
 using System.IO;
 using Terraria.DataStructures;
 using Terraria.ModLoader.IO;
@@ -12,90 +13,10 @@ namespace SpiritReforged.Content.Forest.Wrenches;
 
 public class FixerUpper : ModItem
 {
-	private class ScrapSentryPlayer : ModPlayer //Allow the player to create temporary scrap sentries
+	private class BoostProjectile : WrenchGlobal
 	{
-		public static readonly Asset<Texture2D> IconTexture = typeof(FixerUpper).Texture("WrenchIcon");
-
-		public override void Load()
-		{
-			On_Projectile.TurretShouldPersist += ForcePersist;
-			CustomCursor.DrawCustomCursor += DrawCustomCursor;
-		}
-
-		private static bool ForcePersist(On_Projectile.orig_TurretShouldPersist orig, Projectile self)
-		{
-			bool result = orig(self); //|| self.TryGetGlobalProjectile(out ScrapBoostProjectile global) && global.temporarySentry;
-			return result;
-		}
-
-		private static void DrawCustomCursor(bool thick)
-		{
-			Player player = Main.LocalPlayer;
-			if (Main.gameMenu || player.mouseInterface || !ContentSamples.ProjectilesByType[player.HeldItem.shoot].sentry || !player.HasItem(ModContent.ItemType<FixerUpper>()))
-				return;
-
-			//CustomCursor.HideCursor = true;
-			if (!thick)
-			{
-				bool sentryLimit = CountSentries(Main.LocalPlayer) == Main.LocalPlayer.maxTurrets;
-
-				Texture2D texture = IconTexture.Value;
-				Vector2 origin = new(texture.Width, 0);
-				Vector2 position = Main.MouseScreen + new Vector2(12, -12);
-
-				float scale = Main.cursorScale * 0.6f;
-				float rotation = -MathHelper.PiOver2;
-
-				//if (!Main.gameMenu && Main.LocalPlayer.hasRainbowCursor) //Rainbow cursor color
-				//	color = Main.hslToRgb(Main.GlobalTimeWrappedHourly * 0.25f % 1f, 1f, 0.5f);
-
-				Graphics.DrawOutline((offset) =>
-				Main.spriteBatch.Draw(TextureColorCache.ColorSolid(texture, Color.White), position + offset * scale, null, Main.MouseBorderColor * (sentryLimit ? 2f : 0.25f), rotation, origin, scale, 0, 0));
-
-				Main.spriteBatch.Draw(texture, position, null, Main.cursorColor * (sentryLimit ? 1f : 0.25f), rotation, origin, scale, 0, 0);
-			}
-		}
-
-		public override void ResetEffects()
-		{
-		}
-
-		public override bool CanUseItem(Item item) => base.CanUseItem(item);
-
-		public override bool Shoot(Item item, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-		{
-			if (ContentSamples.ProjectilesByType[type].sentry && Player.HasItem(ModContent.ItemType<FixerUpper>()) && CountSentries(Player) == Player.maxTurrets) //At sentry limit
-			{
-				Player.FindSentryRestingSpot(type, out int worldX, out int worldY, out int pushYUp);
-				PreNewProjectile.New(source, new Vector2(worldX, worldY - pushYUp), Vector2.Zero, type, damage, knockback, Player.whoAmI, preSpawnAction: (projectile) =>
-				{
-					if (projectile.TryGetGlobalProjectile(out ScrapBoostProjectile global))
-						global.temporarySentry = true;
-				});
-
-				Main.NewText(Player.maxTurrets);
-				return false;
-			}
-
-			return true;
-		}
-
-		public static int CountSentries(Player player)
-		{
-			int count = 0;
-			foreach (Projectile projectile in Main.ActiveProjectiles)
-			{
-				if (projectile.owner == player.whoAmI && projectile.WipableTurret)
-					count++;
-			}
-
-			return count;
-		}
-	}
-
-	private class ScrapBoostProjectile : WrenchGlobal
-	{
-		public bool temporarySentry;
+		public static readonly Asset<Texture2D> HologramTexture = typeof(FixerUpper).Texture("HologramNoise");
+		public bool TemporarySentry { get; set; }
 
 		public override void PostAI(Projectile projectile)
 		{
@@ -107,27 +28,54 @@ public class FixerUpper : ModItem
 				ClientPassiveEffects(projectile, 0.5f);
 			}
 
-			if (temporarySentry)
+			if (TemporarySentry)
 			{
-				if (Main.rand.NextBool(4))
-					Dust.NewDustDirect(projectile.position, projectile.width, projectile.height, DustID.Torch);
+				if (Main.rand.NextBool(8))
+					ParticleRenderers.UnderProjectiles.Add(new TriangleParticle(Main.rand.NextVector2FromRectangle(projectile.Hitbox), -Vector2.UnitY, Color.White, Color.Cyan, Main.rand.NextFloat(0.25f, 0.5f), 30, AddLight: false));
 
-				Main.player[projectile.owner].maxTurrets++;
+				//if (Main.rand.NextBool(20))
+				//	ParticleRenderers.OverPlayers.Add(new TriangleParticle(Main.rand.NextVector2FromRectangle(projectile.Hitbox), -Vector2.UnitY, Color.White * 0.3f, Color.LightBlue * 0.3f, Main.rand.NextFloat(0.5f, 0.75f), 30, AddLight: false));
 			}
 		}
 
 		public override bool PreDraw(Projectile projectile, ref Color lightColor)
 		{
+			if (TemporarySentry)
+			{
+				Texture2D texture = TextureAssets.Projectile[projectile.type].Value;
+				Texture2D noiseTexture = HologramTexture.Value;
+				float opacity = (float)Math.Sin(Main.timeForVisualEffects / 30f);
+
+				Effect effect = AssetLoader.LoadedShaders["HolographicGradient"].Value;
+				effect.Parameters["dimensions"].SetValue(texture.Size());
+				effect.Parameters["noiseDimensions"].SetValue(noiseTexture.Size());
+				effect.Parameters["outlineColor"].SetValue((Color.White * (1f - opacity)).ToVector4());
+				effect.Parameters["opacity"].SetValue(opacity);
+				effect.Parameters["displacement"].SetValue(new Vector2((float)(Main.timeForVisualEffects / 1200.0), 0));
+				effect.Parameters["overlayTexture"].SetValue(noiseTexture);
+
+				Main.spriteBatch.End();
+				Main.spriteBatch.Begin(SpriteSortMode.Immediate, default, SamplerState.PointClamp, DepthStencilState.Default, RasterizerState.CullNone, effect, Main.GameViewMatrix.TransformationMatrix);
+
+				lightColor = Color.White;
+			}
+
 			return true;
 		}
 
 		public override void PostDraw(Projectile projectile, Color lightColor)
 		{
+			base.PostDraw(projectile, lightColor);
 
+			if (TemporarySentry)
+			{
+				Main.spriteBatch.End();
+				Main.spriteBatch.BeginDefault();
+			}
 		}
 
-		public override void SendExtraAI(Projectile projectile, BitWriter bitWriter, BinaryWriter binaryWriter) => bitWriter.WriteBit(temporarySentry);
-		public override void ReceiveExtraAI(Projectile projectile, BitReader bitReader, BinaryReader binaryReader) => temporarySentry = bitReader.ReadBit();
+		public override void SendExtraAI(Projectile projectile, BitWriter bitWriter, BinaryWriter binaryWriter) => bitWriter.WriteBit(TemporarySentry);
+		public override void ReceiveExtraAI(Projectile projectile, BitReader bitReader, BinaryReader binaryReader) => TemporarySentry = bitReader.ReadBit();
 	}
 
 	public class FixerUpperSwing : SwungProjectile, IDrawPixelated, IHitSentry
@@ -135,6 +83,8 @@ public class FixerUpper : ModItem
 		public override LocalizedText DisplayName => ModContent.GetInstance<FixerUpper>().DisplayName;
 
 		public override string Texture => ModContent.GetInstance<FixerUpper>().Texture;
+
+		public ref float AltFunctionsUse => ref Projectile.ai[0];
 
 		public override IConfiguration SetConfiguration() => new BasicConfiguration(EaseFunction.EaseCubicOut, 40, 25);
 
@@ -150,8 +100,22 @@ public class FixerUpper : ModItem
 		{
 			IHitSentry.ClientHitEffects(sentry);
 
-			player.GetModPlayer<WrenchPlayer>().StoredScrap--;
-			sentry.GetGlobalProjectile<ScrapBoostProjectile>().SetDuration(5 * 60);
+			if (AltFunctionsUse == 2) //Spawn a temporary copy
+			{
+				player.FindSentryRestingSpot(sentry.type, out int worldX, out int worldY, out int pushYUp);
+				PreNewProjectile.New(Projectile.GetSource_FromAI(), new Vector2(worldX, worldY - pushYUp), Vector2.Zero, sentry.type, sentry.damage, sentry.knockBack, player.whoAmI, preSpawnAction: (projectile) =>
+				{
+					if (projectile.TryGetGlobalProjectile(out BoostProjectile global))
+						global.TemporarySentry = true;
+				});
+
+				player.GetModPlayer<WrenchPlayer>().StoredScrap -= 3;
+			}
+			else
+			{
+				player.GetModPlayer<WrenchPlayer>().StoredScrap--;
+				sentry.GetGlobalProjectile<BoostProjectile>().SetDuration(5 * 60);
+			}
 		}
 
 		public override bool PreDraw(ref Color lightColor)
@@ -190,6 +154,26 @@ public class FixerUpper : ModItem
 		}
 	}
 
+	public override void Load() => On_Projectile.TurretShouldPersist += ForcePersist;
+
+	private static bool ForcePersist(On_Projectile.orig_TurretShouldPersist orig, Projectile self)
+	{
+		bool result = orig(self) || self.TryGetGlobalProjectile(out BoostProjectile global) && global.TemporarySentry;
+		return result;
+	}
+
+	public static int CountSentries(Player player)
+	{
+		int count = 0;
+		foreach (Projectile projectile in Main.ActiveProjectiles)
+		{
+			if (projectile.owner == player.whoAmI && projectile.WipableTurret)
+				count++;
+		}
+
+		return count;
+	}
+
 	public override void SetDefaults()
 	{
 		Item.Size = new(38, 40);
@@ -208,7 +192,18 @@ public class FixerUpper : ModItem
 
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
 	{
-		SwungProjectile.Spawn(position, velocity, type, damage, knockback, player, 3, source);
+		SwungProjectile.Spawn(position, velocity, type, damage, knockback, player, 3, source, player.altFunctionUse);
 		return false;
+	}
+
+	public override bool AltFunctionUse(Player player)
+	{
+		foreach (Projectile projectile in Main.ActiveProjectiles)
+		{
+			if (projectile.owner == player.whoAmI && projectile.TryGetGlobalProjectile(out BoostProjectile global) && global.TemporarySentry)
+				return false;
+		}
+
+		return true;
 	}
 }
