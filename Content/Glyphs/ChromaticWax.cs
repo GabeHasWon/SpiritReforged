@@ -293,12 +293,12 @@ public abstract class GlyphItem : ModItem
 		/// <returns> Whether <paramref name="type"/> was successfully applied. </returns>
 		public bool SetGlyph(Item item, GlyphType type, IApplicationContext context)
 		{
-			if (ItemLoader.GetItem(type.ItemType) is GlyphItem g && type == default) // removing glyph
-				g.OnRemoveGlyph(item, context);
-
-			if (type.ItemType == ItemID.None)
+			if (!type.Active)
 			{
-				Glyph = type; //Remove glyph
+				if (ItemLoader.GetItem(item.GetGlyph().ItemType) is GlyphItem g)
+					g.OnRemoveGlyph(item, context); //If item currently has a glyph applied
+
+				Glyph = default; //Remove glyph
 				return true;
 			}
 			else if (ItemLoader.GetItem(type.ItemType) is GlyphItem glyphItem && glyphItem.CanApplyGlyph(item))
@@ -312,6 +312,16 @@ public abstract class GlyphItem : ModItem
 			return false;
 		}
 
+		public override void Load() => ItemEvents.OnPrefix += ItemEvents_OnPrefix;
+
+		private static bool? ItemEvents_OnPrefix(Item item, int prefix)
+		{
+			if (prefix != -3 && item.HasGlyph() && !ModContent.GetInstance<CelestialStampToggle>().Active())
+				item.SetGlyph(new(ItemID.None), new ApplyContext()); //Remove the glyph
+
+			return null;
+		}
+
 		public override void ApplyPrefix(Item item, int pre)
 		{
 			if (WorldGen.gen && WorldGen.genRand.NextBool(5)) //Randomly replace prefixes with Glyph effects on worldgen
@@ -323,15 +333,7 @@ public abstract class GlyphItem : ModItem
 			}
 		}
 
-		public override bool AllowPrefix(Item item, int pre) => !HasGlyph(out _) || ModContent.GetInstance<CelestialStampToggle>().Active();  //No glyph effect is present
-
-		public override bool CanReforge(Item item)
-		{
-			if (HasGlyph(out _) && !ModContent.GetInstance<CelestialStampToggle>().Active())
-				SetGlyph(item, default, new ApplyContext()); //Remove the glyph
-
-			return true;
-		}
+		public override bool AllowPrefix(Item item, int pre) => !HasGlyph(out _) || ModContent.GetInstance<CelestialStampToggle>().Active(); //No glyph effect is present
 
 		public override bool CanRightClick(Item item) => Main.mouseItem.ModItem is GlyphItem glyphItem && glyphItem.CanApplyGlyph(item);
 
@@ -419,13 +421,13 @@ public abstract class GlyphItem : ModItem
 
 		public override void PostDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
 		{
-			const int slotDimensions = 52;
+			const int slot_dimensions = 52;
 
 			if (HasGlyph(out var glyphItem)) //Draw glyph inventory icons
 			{
 				Texture2D texture = glyphItem.IconTexture.Value;
 				float iconScale = Main.inventoryScale;
-				Vector2 iconPosition = position + (new Vector2(slotDimensions / 2, slotDimensions / 2) - texture.Size() / 2 - new Vector2(4)) * iconScale;
+				Vector2 iconPosition = position + (new Vector2(slot_dimensions / 2, slot_dimensions / 2) - texture.Size() / 2 - new Vector2(4)) * iconScale;
 
 				Graphics.DrawOutline(spriteBatch, texture, iconPosition, Color.White, (offset) =>
 					spriteBatch.Draw(texture, iconPosition + offset, null, Color.White.Additive() * ((1f + (float)Math.Sin(Main.timeForVisualEffects / 30f)) * 0.1f), 0, texture.Size() / 2, iconScale, 0, 0));
@@ -564,14 +566,13 @@ public abstract class GlyphItem : ModItem
 			item.prefix = 0; //Don't clear prefix if the celestial stamp is active
 
 		item.ClearNameOverride();
-
 		string itemName = item.Name;
 
 		if (CrossMod.RussianLocalizable)
 			itemName = itemName.ToLowerInvariant();
 
-		string key = "Mods.SpiritReforged.Items.ChromaticWax.GlyphPrefixing";
-		string newName = Language.GetTextValue(key, GenderItemEffect(item, this.GetLocalizationKey("")), itemName);
+		const string key = "Mods.SpiritReforged.Items.ChromaticWax.GlyphPrefixing";
+		string newName = Language.GetTextValue(key, GenderItemEffect(item, this.GetLocalizationKey(string.Empty)), itemName);
 		item.SetNameOverride(newName);
 
 		if (item.rare < ItemRarityID.Purple)
@@ -581,7 +582,13 @@ public abstract class GlyphItem : ModItem
 			item.Refresh(false); //Always prompts a netsync
 	}
 
-	protected virtual void OnRemoveGlyph(Item item, IApplicationContext context) { }
+	protected virtual void OnRemoveGlyph(Item item, IApplicationContext context)
+	{
+		item.ClearNameOverride();
+
+		//if (context is not SyncContext)
+		//	item.Refresh(false); //Always prompts a netsync
+	}
 
 	private static string GenderItemEffect(Item item, string baseKey)
 	{

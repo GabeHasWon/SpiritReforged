@@ -166,7 +166,12 @@ public class MoonlightGlyph : GlyphItem
 
 		base.OnApplyGlyph(item, context);
 	}
-	protected override void OnRemoveGlyph(Item item, IApplicationContext context) => MoRHelper.OverrideElement(item, MoRHelper.Arcane, -1);
+
+	protected override void OnRemoveGlyph(Item item, IApplicationContext context)
+	{
+		MoRHelper.OverrideElement(item, MoRHelper.Arcane, -1);
+		base.OnRemoveGlyph(item, context);
+	}
 
 	public override void DrawHeldItem(ref PlayerDrawSet drawInfo, DrawData input)
 	{

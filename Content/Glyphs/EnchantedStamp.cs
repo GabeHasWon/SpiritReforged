@@ -36,7 +36,7 @@ public class EnchantedStamp : ModItem
 
 	public override void Load() => ItemEvents.OnPrefix += ReplacePrefixes;
 
-	private static bool ReplacePrefixes(Item item, int prefix)
+	private static bool? ReplacePrefixes(Item item, int prefix)
 	{
 		if (prefix is -1 or -2 && !Main.gameMenu) //Is a naturally-occuring or goblin reforge
 		{
@@ -53,7 +53,7 @@ public class EnchantedStamp : ModItem
 			}
 		}
 
-		return true;
+		return null;
 	}
 
 	public override void SetDefaults()

@@ -12,7 +12,7 @@ internal sealed class ItemEvents : GlobalItem
 
 	public delegate void DefaultsDelegate(Item item);
 	/// <returns> True to continue vanilla behaviour. </returns>
-	public delegate bool PrefixDelegate(Item item, int prefix);
+	public delegate bool? PrefixDelegate(Item item, int prefix);
 
 	public static event PrefixDelegate OnPrefix;
 
@@ -20,11 +20,10 @@ internal sealed class ItemEvents : GlobalItem
 
 	private static bool PreventPrefix(On_Item.orig_Prefix orig, Item self, int prefixWeWant)
 	{
-		if (OnPrefix?.Invoke(self, prefixWeWant) == false)
-			return false;
+		if (OnPrefix?.Invoke(self, prefixWeWant) is bool value)
+			return value;
 
-		orig(self, prefixWeWant);
-		return true;
+		return orig(self, prefixWeWant);
 	}
 
 	#region defaults

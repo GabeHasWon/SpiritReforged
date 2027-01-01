@@ -35,7 +35,7 @@ public class CelestialStamp : ModItem
 
 	public override void Load() => ItemEvents.OnPrefix += ReplacePrefixes;
 
-	private static bool ReplacePrefixes(Item item, int prefix)
+	private static bool? ReplacePrefixes(Item item, int prefix)
 	{
 		if (prefix == -1 && !Main.gameMenu) //Is a naturally-occuring reforge
 		{
@@ -45,12 +45,12 @@ public class CelestialStamp : ModItem
 				GlyphItem[] array = ModContent.GetContent<GlyphItem>().ToArray();
 				GlyphItem glyphItem = array[Main.rand.Next(array.Length)];
 
-				if (item.SetGlyph(new(glyphItem.Type), new GlyphItem.ApplyContext(Main.LocalPlayer)) && item.TryGetGlobalItem(out GlyphItem.GlyphGlobalItem glyphGlobalItem))
-					glyphGlobalItem.StartAnimation();
+				item.SetGlyph(new(glyphItem.Type), new GlyphItem.ApplyContext(Main.LocalPlayer));
+				return true;
 			}
 		}
 
-		return true;
+		return null;
 	}
 
 	public override void SetDefaults()

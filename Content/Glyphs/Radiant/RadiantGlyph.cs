@@ -33,10 +33,14 @@ public class RadiantGlyph : GlyphItem
 	protected override void OnApplyGlyph(Item item, IApplicationContext context)
 	{
 		MoRHelper.OverrideElement(item, MoRHelper.Holy);
-
 		base.OnApplyGlyph(item, context);
 	}
-	protected override void OnRemoveGlyph(Item item, IApplicationContext context) => MoRHelper.OverrideElement(item, MoRHelper.Holy, -1);
+
+	protected override void OnRemoveGlyph(Item item, IApplicationContext context)
+	{
+		MoRHelper.OverrideElement(item, MoRHelper.Holy, -1);
+		base.OnRemoveGlyph(item, context);
+	}
 
 	public override void SetStaticDefaults()
 	{

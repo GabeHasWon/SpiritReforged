@@ -193,11 +193,14 @@ public class BlazeGlyph : GlyphItem
 	protected override void OnApplyGlyph(Item item, IApplicationContext context)
 	{
 		MoRHelper.OverrideElement(item, MoRHelper.Fire);
-
 		base.OnApplyGlyph(item, context);
 	}
 
-	protected override void OnRemoveGlyph(Item item, IApplicationContext context) => MoRHelper.OverrideElement(item, MoRHelper.Fire, -1);
+	protected override void OnRemoveGlyph(Item item, IApplicationContext context)
+	{
+		MoRHelper.OverrideElement(item, MoRHelper.Fire, -1);
+		base.OnRemoveGlyph(item, context);
+	}
 
 	public override void DrawHeldItem(ref PlayerDrawSet drawInfo, DrawData input)
 	{
