@@ -14,9 +14,14 @@ public class EnchantedStamp : ModItem
 		public override int NumberOfStates => 2;
 		public override string HoverTexture => Texture + "_Hover";
 
+		/// <summary> Checks whether <see cref="BuilderToggle.Active"/> and <see cref="BuilderToggle.CurrentState"/> are enabled. </summary>
+		public bool Enabled() => Active() && CurrentState != InactiveState;
+
 		//Deactivate if the player has used the celestial stamp
 		public override bool Active() => Main.LocalPlayer.GetModPlayer<StampPlayer>().usedStamp && !Main.LocalPlayer.GetModPlayer<CelestialStamp.CelestialStampPlayer>().usedCelestialStamp;
+
 		public override string DisplayValue() => Language.GetTextValue("Mods.SpiritReforged.Items.EnchantedStamp." + (CurrentState == InactiveState ? "Inactive" : "Active"));
+
 		public override bool Draw(SpriteBatch spriteBatch, ref BuilderToggleDrawParams drawParams)
 		{
 			if (CurrentState == InactiveState)
@@ -41,15 +46,21 @@ public class EnchantedStamp : ModItem
 		if (prefix is -1 or -2 && !Main.gameMenu) //Is a naturally-occuring or goblin reforge
 		{
 			EnchantedStampToggle stampToggle = ModContent.GetInstance<EnchantedStampToggle>();
-			if (!item.accessory && stampToggle.Active() && stampToggle.CurrentState != EnchantedStampToggle.InactiveState) //Randomly replace prefixes with Glyph effects when active
+			if (stampToggle.Active() && stampToggle.CurrentState != EnchantedStampToggle.InactiveState) //Randomly replace prefixes with Glyph effects when active
 			{
 				GlyphItem[] array = ModContent.GetContent<GlyphItem>().ToArray();
-				GlyphItem glyphItem = array[Main.rand.Next(array.Length)];
 
-				if (item.SetGlyph(new(glyphItem.Type), new GlyphItem.ApplyContext(Main.LocalPlayer)) && item.TryGetGlobalItem(out GlyphItem.GlyphGlobalItem glyphGlobalItem))
-					glyphGlobalItem.StartAnimation();
+				for (int attempt = 0; attempt < 10; attempt++) //Reroll a number of times until a duplicate is not given
+				{
+					GlyphItem glyphItem = array[Main.rand.Next(array.Length)];
+					if (item.GetGlyph().ItemType != glyphItem.Type && item.SetGlyph(new(glyphItem.Type), new GlyphItem.ApplyContext(Main.LocalPlayer)))
+					{
+						if (item.TryGetGlobalItem(out GlyphItem.GlyphGlobalItem glyphGlobalItem))
+							glyphGlobalItem.StartAnimation(); //Handle animation
 
-				return false;
+						return false;
+					}
+				}
 			}
 		}
 

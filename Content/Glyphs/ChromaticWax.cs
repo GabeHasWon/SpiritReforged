@@ -20,7 +20,6 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader.IO;
-using static SpiritReforged.Content.Glyphs.CelestialStamp;
 
 namespace SpiritReforged.Content.Glyphs;
 
@@ -316,7 +315,7 @@ public abstract class GlyphItem : ModItem
 
 		private static bool? ItemEvents_OnPrefix(Item item, int prefix)
 		{
-			if (prefix != -3 && item.HasGlyph() && !ModContent.GetInstance<CelestialStampToggle>().Active())
+			if (prefix != -3 && item.HasGlyph() && !ModContent.GetInstance<CelestialStamp.CelestialStampToggle>().Enabled() && !ModContent.GetInstance<EnchantedStamp.EnchantedStampToggle>().Enabled())
 				item.SetGlyph(new(ItemID.None), new ApplyContext()); //Remove the glyph
 
 			return null;
@@ -333,7 +332,7 @@ public abstract class GlyphItem : ModItem
 			}
 		}
 
-		public override bool AllowPrefix(Item item, int pre) => !HasGlyph(out _) || ModContent.GetInstance<CelestialStampToggle>().Active(); //No glyph effect is present
+		public override bool AllowPrefix(Item item, int pre) => !HasGlyph(out _) || ModContent.GetInstance<CelestialStamp.CelestialStampToggle>().Active(); //No glyph effect is present
 
 		public override bool CanRightClick(Item item) => Main.mouseItem.ModItem is GlyphItem glyphItem && glyphItem.CanApplyGlyph(item);
 
@@ -562,7 +561,7 @@ public abstract class GlyphItem : ModItem
 		if (context is ApplyContext)
 			SoundEngine.PlaySound(EnchantSound);
 
-		if (!ModContent.GetInstance<CelestialStampToggle>().Active())
+		if (!ModContent.GetInstance<CelestialStamp.CelestialStampToggle>().Active())
 			item.prefix = 0; //Don't clear prefix if the celestial stamp is active
 
 		item.ClearNameOverride();
